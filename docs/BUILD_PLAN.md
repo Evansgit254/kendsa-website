@@ -197,14 +197,14 @@ Checks:
 
 Spec sections: 11, 12.
 
-- [ ] Page titles, descriptions, canonical URLs and share images (spec section 11.1)
-- [ ] Structured data (spec section 11.2)
-- [ ] Sitemap, and a final check of the indexing switch (spec sections 11.3 and 11.4)
-- [ ] Analytics loading rule and the Search Console verification tag (spec section 11.5)
-- [ ] Response headers (spec section 12.4)
-- [ ] Run axe on every route in both themes and fix every serious or critical issue
-- [ ] Run Lighthouse on Home, the News listing and one notice, and fix what keeps a score under target
-- [ ] Run `npm audit` and resolve high and critical issues
+- [x] Page titles, descriptions, canonical URLs and share images (spec section 11.1)
+- [x] Structured data (spec section 11.2)
+- [x] Sitemap, and a final check of the indexing switch (spec sections 11.3 and 11.4)
+- [x] Analytics loading rule and the Search Console verification tag (spec section 11.5)
+- [x] Response headers (spec section 12.4)
+- [x] Run axe on every route in both themes and fix every serious or critical issue
+- [ ] Run Lighthouse on Home, the News listing and one notice, and fix what keeps a score under target. Run on this machine on 1 Dec 2026: Performance, Accessibility and Best Practices meet their targets on all three pages. SEO does not yet: see the progress log. Run it again on the Vercel address, and once more after launch
+- [x] Run `npm audit` and resolve high and critical issues
 
 Checks:
 
@@ -417,6 +417,10 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: On the Contact page, a block with no content is left out. Until the client sends its Google Maps link, the placeholder shows as text under the map image instead of a broken link. Whether the client has an office at all is still an open question.
 - 2026-12-01: The headings of the About Us parts that the content shapes do not name (Functions, Vision, Mission, Goal, Core values, Leadership) are interface labels in `ui.ts`.
 - 2026-12-01: The error page uses the `retry` prop, which this Next.js version provides in place of `reset`.
+- 2026-12-01: Every page builds its metadata with `pageMetadata()` in `src/lib/seo.ts`, which names the default share image. A page that sets its own share preview fields loses the ones inherited from the layout, the image included, so they cannot be left to the layout.
+- 2026-12-01: Text that is still a placeholder is left out of descriptions, share previews and structured data. A missing description is better than one that reads "[[TODO: ...]]" in a search result or a shared link.
+- 2026-12-01: Share images are drawn with `next/og` in its default typeface. The three colours they use are repeated in `src/lib/share-image.tsx`, because the stylesheet's tokens cannot be read there.
+- 2026-12-01: Google Analytics uses `GoogleAnalytics` from `@next/third-parties`, as the bundled docs recommend, and is rendered only when `NEXT_PUBLIC_GA_ID` is set and `ALLOW_INDEXING` is `true`. The consent question (D4) is still open, so no ID is set anywhere.
 
 ## Waiting on Evans or the client
 
@@ -446,3 +450,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: Phase 3 built: the data functions on sample data, the nine home page sections and the Services page, with 47 end-to-end tests passing. The design review with the client has not happened: it needs the Vercel address and Evans. Next: Phase 4.
 - 2026-12-01: Phase 4 built without a database: both migrations, the migration and seed scripts, real queries behind the data functions, the notices list, notice pages and Downloads. 145 unit tests and 83 end-to-end tests pass. The SQL has run against PGlite only. Not done: the Evans tasks, so nothing has run against Neon. Next: Phase 5.
 - 2026-12-01: Phase 5 built: About Us, Contact Us, Search, and the not-found and error pages. 153 unit tests and 117 end-to-end tests pass, including search and navigation with JavaScript off. Next: Phase 6.
+- 2026-12-01: Phase 6 built: metadata, share images, structured data, sitemap, the analytics rule, response headers, and axe on every route in both themes with no serious or critical issue. 169 unit tests and 147 end-to-end tests pass; `npm audit` reports nothing. Lighthouse 13.6 on a phone profile, against the production build on this machine: Home 99 Performance, 100 Accessibility, 100 Best Practices, 61 SEO (LCP 0.9 s, CLS 0); News listing 100, 100, 100, 69 (LCP 0.8 s, CLS 0); the call for abstracts notice 100, 100, 100, 69 (LCP 0.9 s, CLS 0). SEO is under its target of 95 for two reasons only: every page is marked noindex until launch, by design, and the home page has no description because the client has not supplied one. Every other SEO check passes. Next: Phase 7.
