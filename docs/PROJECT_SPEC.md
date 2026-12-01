@@ -613,7 +613,9 @@ Queries use `@neondatabase/serverless`. There is no ORM. Schema changes are numb
 -- db/migrations/001_init.sql
 create table notices (
   id               bigint generated always as identity primary key,
-  slug             text not null unique,
+  slug             text not null default '' unique
+                     constraint notices_slug_format
+                     check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and slug <> 'page'),
   title            text not null,
   category         text not null default 'Notice',
   summary          text,
@@ -657,6 +659,7 @@ create index downloads_category_idx on downloads (category_id, sort_order, title
 Also in the first migration:
 
 - A trigger that fills an empty `notices.slug` from the title, in lowercase with hyphens, and adds a number when that slug is taken. It never changes a slug that is already set, so a published address never moves. It rejects the slug `page`
+- The slug defaults to empty, so a row added in the Neon console without one gets its slug from the title. A slug typed by hand must be lowercase letters, numbers and hyphens, or the database refuses the row
 - A trigger that sets `updated_at` on every update, on `notices` and `downloads`
 
 What visitors can see:
@@ -686,6 +689,7 @@ Every query is parameterised. Rows are mapped to plain TypeScript types before t
 - Pages that read the database are prerendered and served from cache. They refresh in the background no more than every 10 minutes, with no redeploy
 - A notice the client adds therefore appears within about 10 minutes
 - Use the caching approach that the installed Next.js version recommends, and read its bundled docs first. Record the choice under "Decisions made" in the build plan
+- As built: Cache Components. Each data function is marked `use cache` with the `content` lifetime from `next.config.ts`: refreshed at most every 10 minutes and kept for 30 days. Notice pages and list pages set `ensureStatic = 'navigation'`, so a page that was not built ahead is built whole on its first visit, and an address with nothing behind it returns a real 404
 - Search results are rendered on each request and are not cached
 
 Neon's free plan pauses the database after a few minutes without queries, and the first query after
@@ -696,7 +700,7 @@ a pause is slower. Caching keeps that delay away from ordinary page views.
 - When `DATABASE_URL` is not set, the data functions return the sample rows in `db/sample-data.ts` and log one warning. This lets the site be built and reviewed before the database exists, and lets the build run in CI
 - Sample rows are plainly samples, with titles such as "Sample notice: office closure dates". They never say anything that could pass as a real statement by the client
 - The fallback data also holds the two real notices in section 7.2, so the home page callout has a page to open before the database exists
-- On a production deployment a missing `DATABASE_URL` is an error that fails the build. Sample data is never served there
+- On the launched site, which is any build where `ALLOW_INDEXING` is `true`, a missing `DATABASE_URL` is an error that fails the build. Sample data is never served there. Before launch the same Vercel environment serves the staging site, which runs on sample data until the database is added
 
 ### 8.6 How the client updates content
 

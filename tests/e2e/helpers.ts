@@ -13,6 +13,17 @@ export const staticRoutes = [
   "/styleguide",
 ];
 
+/** Notice pages from the sample data, picked to cover the awkward cases. */
+export const noticeRoutes = [
+  "/news/page/2",
+  "/news/call-for-abstracts-2027",
+  "/news/sample-notice-with-a-table",
+  "/news/sample-notice-with-a-long-title",
+  "/news/sample-event-notice",
+];
+
+export const allRoutes = [...staticRoutes, ...noticeRoutes];
+
 export const themes = ["light", "dark"] as const;
 export type Theme = (typeof themes)[number];
 

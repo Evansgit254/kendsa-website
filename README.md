@@ -32,6 +32,8 @@ No set-up is needed to run the site. To set environment variables, copy `.env.ex
 | `npm test` | Unit tests, with Vitest |
 | `npm run test:e2e` | End-to-end tests, with Playwright, against a production build on port 3100 |
 | `npm run content:check` | Lists the content the client has not supplied yet. Must pass before launch |
+| `npm run db:migrate` | Applies new SQL files in `db/migrations/` to the database in `.env.local` |
+| `npm run db:seed -- --yes` | Loads sample notices and downloads into that database. They must be deleted before launch |
 
 The first time you run the end-to-end tests, download their browser with
 `npx playwright install chromium`.
@@ -50,6 +52,30 @@ The first time you run the end-to-end tests, download their browser with
 | `docs/PROJECT_SPEC.md` | What the site is and how it should behave |
 | `docs/BUILD_PLAN.md` | The order of work, decisions made and the progress log |
 | `CLAUDE.md` | The rules every change follows |
+
+## Database
+
+Notices and downloads live in a Neon Postgres database. Without one, the site shows the sample rows
+in `db/sample-data.ts`, so it runs and builds with no set-up.
+
+To use a real database, put its two connection strings in `.env.local` (see `.env.example`), then
+run `npm run db:migrate`. The first migration creates the tables. The second adds the client's two
+conference notices.
+
+A schema change is a new numbered SQL file in `db/migrations/`. Each file runs once.
+
+`db/seed.sql` holds sample rows for testing. It is made from `db/sample-data.ts` by
+`node scripts/make-seed.mjs`, so change the sample rows there. To remove the sample rows from a
+database, run this in the Neon console's SQL editor:
+
+```sql
+delete from notices where title like 'Sample notice:%';
+delete from downloads where title like 'Sample document:%';
+delete from download_categories where name like 'Sample %';
+```
+
+The unit tests run the migrations, the seed file and every query against PGlite, a Postgres that
+runs inside the test process, so the SQL is checked without a database server.
 
 ## Text that is still missing
 

@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import {
+  allRoutes,
   expectNoSeriousViolations,
   gotoInTheme,
-  staticRoutes,
   themes,
 } from "./helpers";
 
@@ -220,7 +220,7 @@ test.describe("accessibility of the style guide", () => {
 });
 
 test.describe("page structure", () => {
-  for (const route of staticRoutes) {
+  for (const route of allRoutes) {
     test(`${route} has one H1 and one main landmark`, async ({ page }) => {
       await page.goto(route);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
@@ -234,7 +234,7 @@ test.describe("page structure", () => {
 test.describe("layout at 360px", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  for (const route of staticRoutes) {
+  for (const route of allRoutes) {
     test(`${route} does not scroll sideways`, async ({ page }) => {
       await page.goto(route);
       const overflow = await page.evaluate(

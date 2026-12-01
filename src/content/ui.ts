@@ -32,6 +32,13 @@ export const ui = {
   readNotice: "Read notice",
   viewAllNotices: "View all notices",
   downloadAttachment: "Download attachment",
+  olderNotice: "Older notice",
+  newerNotice: "Newer notice",
+  backToNotices: "Back to all notices",
+  noticeNav: "More notices",
+  pageLabel: "Page",
+  of: "of",
+  categories: "Categories",
   noNotices: "There are no notices yet.",
   noDownloads: "There are no documents yet.",
 } as const;

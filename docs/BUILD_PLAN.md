@@ -148,16 +148,16 @@ Spec sections: 6.4, 6.5, 8, 9.3.
 
 - [ ] **Evans:** add a Neon database to the Vercel project from the Vercel Marketplace. Choose the free plan. Choose the region on offer that is nearest to Kenya, and set the Vercel project's function region to the same place. Switch off the optional extras, Auth and Realtime, because the site does not use them
 - [ ] **Evans:** run `vercel link`, then `vercel env pull .env.local`. If a variable is stored as Sensitive it cannot be pulled, so copy the two connection strings from the Neon console into `.env.local` by hand
-- [ ] Write `db/migrations/001_init.sql` from spec section 8.2, with both triggers
-- [ ] Write the migration runner and `db/seed.sql`, and wire up `db:migrate` and `db:seed`
-- [ ] Write `db/migrations/002_conference_notices.sql`, which adds the two conference notices in spec section 7.2 as published rows
-- [ ] Replace the sample-only data functions with real queries. Keep the sample fallback and the production guard from spec section 8.5
-- [ ] Apply the caching in spec section 8.4 and record the approach under "Decisions made"
-- [ ] Build `/news`, `/news/page/[page]` and `/news/[slug]`
-- [ ] Switch the home page's latest notices to the database
-- [ ] Build `/downloads`
-- [ ] Unit tests: excerpt, date format, pagination arithmetic and the mapping of rows to types
-- [ ] End-to-end tests: from the listing to a notice and back, pagination, an unknown slug, and documents grouped by category
+- [x] Write `db/migrations/001_init.sql` from spec section 8.2, with both triggers
+- [x] Write the migration runner and `db/seed.sql`, and wire up `db:migrate` and `db:seed`
+- [x] Write `db/migrations/002_conference_notices.sql`, which adds the two conference notices in spec section 7.2 as published rows
+- [x] Replace the sample-only data functions with real queries. Keep the sample fallback and the production guard from spec section 8.5. The queries have run against PGlite in the unit tests, not yet against Neon
+- [x] Apply the caching in spec section 8.4 and record the approach under "Decisions made"
+- [x] Build `/news`, `/news/page/[page]` and `/news/[slug]`
+- [x] Switch the home page's latest notices to the database
+- [x] Build `/downloads`
+- [x] Unit tests: excerpt, date format, pagination arithmetic and the mapping of rows to types
+- [x] End-to-end tests: from the listing to a notice and back, pagination, an unknown slug, and documents grouped by category
 - [ ] **Evans:** say when to run `npm run db:migrate` and `npm run db:seed` against the database
 
 Checks:
@@ -405,12 +405,20 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: A notice's `previous` neighbour is the one published before it and `next` the one after. The links are labelled "Older notice" and "Newer notice" so that the direction is clear.
 - 2026-12-01: On the Services page the jump menu below 1024px is a `details` element, closed until wanted, and works without JavaScript.
 - 2026-12-01: The logo is not preloaded. Only the hero photo is, as spec section 9.1 asks.
+- 2026-12-01: Caching (spec section 8.4): Cache Components, with every data function marked `use cache` and given the `content` lifetime in `next.config.ts`: 5 minutes in the browser, refreshed in the background at most every 10 minutes, kept for 30 days. Search is not cached.
+- 2026-12-01: Notice pages and list pages set `ensureStatic = 'navigation'`. A page that was not built ahead is built whole on its first visit and then cached, and an unknown, unpublished or future-dated address returns a real 404 status instead of a 200 with a not-found message.
+- 2026-12-01: The guard against sample data on a live site now keys on `ALLOW_INDEXING` being `true`, not on Vercel's Production environment. This replaces the earlier decision to add it once the database was connected. Until launch, Vercel's Production environment is the staging site, and the Neon database can only be added after the Vercel project exists, so a guard on the environment would fail the first deployment. Spec section 8.5 is updated.
+- 2026-12-01: `notices.slug` gained a default of empty and a check that it is lowercase letters, numbers and hyphens. The default lets a row be added in the Neon console with no slug. The check refuses a hand-typed slug that would make a bad address. Spec section 8.2 is updated.
+- 2026-12-01: The SQL is tested against PGlite, a Postgres that runs inside the test process (a dev dependency), because no database is connected yet. The tests apply both migrations and the seed file, and check that every query gives the same answer as the sample data.
+- 2026-12-01: `db/seed.sql` is made from `db/sample-data.ts` by `scripts/make-seed.mjs`. `npm run db:seed` refuses to run without `-- --yes`, and both database scripts print the database's host name, never the connection string.
+- 2026-12-01: A notice's image attachment is shown with a starting shape of 3 by 4, a portrait poster, and takes its own proportions once loaded, because the database does not hold image sizes. A Cloudinary address is asked for a compressed copy no wider than 1400px.
 
 ## Waiting on Evans or the client
 
 Claude keeps this list current: what is needed, who from, and which task it blocks.
 
 - The reference screenshots in Appendix B, from Evans. Phases 2 and 3 were built without them, so the layout has not been compared with the reference site
+- The Neon database, from Evans (Phase 4): add it to the Vercel project, pull the variables into `.env.local`, then say when to run `npm run db:migrate`. Until then the site runs on sample data, and the queries have only run against the test database
 - Which Vercel account or team holds the project, Hobby or Pro, and who pays, from Evans (spec section 14, D5). The client may also need a seat to reach the Neon console (spec section 8.6). Blocks the last task of Phase 1
 - Whether Contact Us becomes a sixth top-level menu item, from Evans. The spec's default keeps it in the About Us submenu. Needed by Phase 2
 - The official form of the conference theme, from the client. The spec has "Climate-Resilient" and "Future-Ready", and both posters have no hyphens. Needed by Phase 4
@@ -431,3 +439,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: Phase 1 built and committed on Evans's machine: scaffold, tooling and npm scripts, content files, indexing switch, README and CI workflow. `npm run check` and `npm run test:e2e` pass and `npm audit` reports nothing. Not pushed yet, because Git is not signed in to GitHub, so CI has not run and the Vercel project does not exist. Next: Evans signs in, the push, the Vercel project, then Phase 2.
 - 2026-12-01: Phase 1 pushed over SSH, which was already signed in to GitHub as the repository's owner. Phase 2 built: design tokens, interface components, the site shell with dark mode, the style guide, stub pages and 24 end-to-end tests. Built without reference screenshots. Next: Phase 3.
 - 2026-12-01: Phase 3 built: the data functions on sample data, the nine home page sections and the Services page, with 47 end-to-end tests passing. The design review with the client has not happened: it needs the Vercel address and Evans. Next: Phase 4.
+- 2026-12-01: Phase 4 built without a database: both migrations, the migration and seed scripts, real queries behind the data functions, the notices list, notice pages and Downloads. 145 unit tests and 83 end-to-end tests pass. The SQL has run against PGlite only. Not done: the Evans tasks, so nothing has run against Neon. Next: Phase 5.
