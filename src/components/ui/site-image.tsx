@@ -1,6 +1,18 @@
 import Image from "next/image";
 import { CldImage } from "next-cloudinary";
 import type { Img } from "@/content/types";
+import { cx } from "@/lib/cx";
+
+let warned = false;
+
+/** Says once, on the server, why Cloudinary photos are missing. */
+function warnOnce() {
+  if (warned) return;
+  warned = true;
+  console.warn(
+    "NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME is not set, so Cloudinary photos are shown as plain blocks.",
+  );
+}
 
 type Props = {
   image: Img;
@@ -40,6 +52,20 @@ export function SiteImage({
         // The image optimiser does not handle SVG, and has no need to.
         unoptimized={image.id.endsWith(".svg")}
         className={className}
+      />
+    );
+  }
+
+  // A Cloudinary photo cannot be shown until the cloud name is set. A plain
+  // block of the same shape keeps the page whole instead of failing.
+  if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) {
+    warnOnce();
+    return (
+      <div
+        role={image.alt ? "img" : undefined}
+        aria-label={image.alt || undefined}
+        aria-hidden={image.alt ? undefined : true}
+        className={cx("bg-surface", className)}
       />
     );
   }

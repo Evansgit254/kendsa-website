@@ -109,13 +109,13 @@ export default function AboutPage() {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {leadership.map((person) => (
                 <li key={`${person.name}-${person.title}`}>
-                  <Card className="h-full p-0">
+                  <div className="h-full overflow-hidden rounded-lg border border-border bg-surface">
                     <SiteImage
                       image={person.image}
                       width={600}
                       height={600}
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="aspect-square w-full rounded-t-lg object-cover"
+                      className="aspect-square w-full object-cover"
                     />
                     <div className="p-5">
                       <h3 className="text-lg leading-snug font-semibold">
@@ -123,7 +123,7 @@ export default function AboutPage() {
                       </h3>
                       <p className="mt-1 text-text-muted">{person.title}</p>
                     </div>
-                  </Card>
+                  </div>
                 </li>
               ))}
             </ul>

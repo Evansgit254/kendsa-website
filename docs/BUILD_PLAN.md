@@ -226,7 +226,7 @@ Spec sections: 9, 13. Target: Thu 24 Dec 2026.
 - [ ] **Evans:** if documents will be served from Cloudinary, switch on "Allow delivery of PDF and ZIP files" in its Security settings (spec section 9.3)
 - [ ] Replace placeholder images with the Cloudinary public IDs, and write `alt` text for each with Evans
 - [ ] Check the logo, the favicon and the share image on the Vercel address, with the device set to light and then to dark
-- [ ] Walk through every page at 360px, 768px and 1280px in both themes and fix what is off
+- [x] Walk through every page at 360px, 768px and 1280px in both themes and fix what is off. Done on this machine with sample data and placeholder images. Walk through again once the client's photos and text are in
 - [ ] **Evans:** send the client the Vercel address for review
 
 Checks:
@@ -248,7 +248,7 @@ Spec sections: 7, 12.3. Dates: 4 to 8 Jan 2027.
 - [ ] `npm run content:check` passes
 - [ ] Proofread every page against the text the client supplied
 - [ ] **Evans:** test by hand on an Android phone and an iPhone, and in Chrome, Edge, Firefox and Safari
-- [ ] Click every link in the header, footer and pages. Check every phone and email link
+- [x] Click every link in the header, footer and pages. Check every phone and email link. An end-to-end test now follows every link on the site and checks each phone and email link. Links to other sites are checked for form only, so open those by hand
 - [ ] **Evans:** client review. One round of fixes is included
 - [ ] **Evans:** get the client's approval in writing, by Fri 8 Jan 2027
 
@@ -276,7 +276,7 @@ The switch:
 
 Handover:
 
-- [ ] Write `docs/CLIENT_GUIDE.md`: how to add, edit and take down a notice and a document, how to replace a photo, and who to contact. Use screenshots of the client's own Neon and Cloudinary screens
+- [ ] Write `docs/CLIENT_GUIDE.md`: how to add, edit and take down a notice and a document, how to replace a photo, and who to contact. Use screenshots of the client's own Neon and Cloudinary screens. A draft is written, without screenshots and untested on the real screens. It says so at its top, and lists what to check before it goes to the client
 - [ ] **Evans:** hold the training session with the client and give them the guide as a PDF
 - [ ] Update `README.md` with the live address and how deployments work
 - [ ] Tag the release `v1.0.0`. From here on, every change goes through a branch and a pull request
@@ -421,14 +421,21 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: Text that is still a placeholder is left out of descriptions, share previews and structured data. A missing description is better than one that reads "[[TODO: ...]]" in a search result or a shared link.
 - 2026-12-01: Share images are drawn with `next/og` in its default typeface. The three colours they use are repeated in `src/lib/share-image.tsx`, because the stylesheet's tokens cannot be read there.
 - 2026-12-01: Google Analytics uses `GoogleAnalytics` from `@next/third-parties`, as the bundled docs recommend, and is rendered only when `NEXT_PUBLIC_GA_ID` is set and `ALLOW_INDEXING` is `true`. The consent question (D4) is still open, so no ID is set anywhere.
+- 2026-12-01: A Cloudinary photo shows as a plain block of the same shape while `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` is not set, with one warning on the server, so a public ID entered before Cloudinary is set up cannot break a page.
+- 2026-12-01: The parts of Phases 7 to 9 that need no account were done ahead: the walk-through at three widths, the link-following test, and a draft of the client guide. Everything else in those phases waits for Evans or the client, and is listed below.
 
 ## Waiting on Evans or the client
 
 Claude keeps this list current: what is needed, who from, and which task it blocks.
 
 - The reference screenshots in Appendix B, from Evans. Phases 2 and 3 were built without them, so the layout has not been compared with the reference site
+- The Vercel project, from Evans (Phase 1): import the GitHub repository. No environment variables are needed for the first deployment. Then check that the site loads and that `/robots.txt` says `Disallow: /`. Blocks everything on the Vercel address: the design review, the staging review and launch
 - The Neon database, from Evans (Phase 4): add it to the Vercel project, pull the variables into `.env.local`, then say when to run `npm run db:migrate`. Until then the site runs on sample data, and the queries have only run against the test database
 - Which Vercel account or team holds the project, Hobby or Pro, and who pays, from Evans (spec section 14, D5). The client may also need a seat to reach the Neon console (spec section 8.6). Blocks the last task of Phase 1
+- The Cloudinary account, the client's photos and their public IDs, and the two posters uploaded and attached to their notices, from Evans (Phase 7). Until then every photo is a placeholder and the call for abstracts notice has no poster
+- The design review with the client on Home, Services and `/styleguide`, and its written approval, from Evans (Phase 3). The site was built past this point without it, so changes the client asks for will touch finished pages. Up to two rounds are included
+- Lighthouse run again on the Vercel address, and once more after launch, by Claude when Evans asks (Phase 6). The SEO score cannot reach its target while the site is marked noindex
+- The client guide checked against the real Neon and Cloudinary screens, with screenshots added, by Evans and Claude (Phase 9)
 - Whether Contact Us becomes a sixth top-level menu item, from Evans. The spec's default keeps it in the About Us submenu. Needed by Phase 2
 - The official form of the conference theme, from the client. The spec has "Climate-Resilient" and "Future-Ready", and both posters have no hyphens. Needed by Phase 4
 - The dates the two conference announcements were first posted, from the client. Recommended, because otherwise both notices carry the date Phase 4 runs, which is neither the announcement date nor launch day. Needed by Phase 4
@@ -451,3 +458,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: Phase 4 built without a database: both migrations, the migration and seed scripts, real queries behind the data functions, the notices list, notice pages and Downloads. 145 unit tests and 83 end-to-end tests pass. The SQL has run against PGlite only. Not done: the Evans tasks, so nothing has run against Neon. Next: Phase 5.
 - 2026-12-01: Phase 5 built: About Us, Contact Us, Search, and the not-found and error pages. 153 unit tests and 117 end-to-end tests pass, including search and navigation with JavaScript off. Next: Phase 6.
 - 2026-12-01: Phase 6 built: metadata, share images, structured data, sitemap, the analytics rule, response headers, and axe on every route in both themes with no serious or critical issue. 169 unit tests and 147 end-to-end tests pass; `npm audit` reports nothing. Lighthouse 13.6 on a phone profile, against the production build on this machine: Home 99 Performance, 100 Accessibility, 100 Best Practices, 61 SEO (LCP 0.9 s, CLS 0); News listing 100, 100, 100, 69 (LCP 0.8 s, CLS 0); the call for abstracts notice 100, 100, 100, 69 (LCP 0.9 s, CLS 0). SEO is under its target of 95 for two reasons only: every page is marked noindex until launch, by design, and the home page has no description because the client has not supplied one. Every other SEO check passes. Next: Phase 7.
+- 2026-12-01: Phases 7 to 9, the parts that need no account: Cloudinary fallback, a test that follows every link, the walk-through of 14 pages at 360px, 768px and 1280px in both themes (one fault found and fixed, on the About Us leadership cards), and a draft of `docs/CLIENT_GUIDE.md`. 172 unit tests and 148 end-to-end tests pass. The code for Phases 1 to 6 is complete. Nothing has been deployed, no database or Cloudinary account exists, the client has not reviewed anything, and 85 content placeholders remain. Next: Evans creates the Vercel project and the database, then the design review.
