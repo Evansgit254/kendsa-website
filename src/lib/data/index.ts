@@ -1,11 +1,15 @@
-// The only code that reads notices and downloads (spec section 8.3). Pages
-// call these functions and never touch a query or a row.
+// The only code that reads notices, downloads and page content for the public
+// site (spec section 8.3). Pages call these functions and never touch a query
+// or a row.
 //
 // Every function here is cached and refreshed in the background, so a change
 // in the database shows on the site within about 10 minutes with no redeploy
-// (spec section 8.4). The "content" lifetime is set in next.config.ts.
+// (spec section 8.4). The "content" lifetime is set in next.config.ts. A save
+// in the admin dashboard marks the data as out of date at once (spec section
+// 15.5), which is what the tags are for.
 
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import type { Content } from "@/content/types";
 import {
   sampleDownloadCategories,
   sampleDownloads,
@@ -17,8 +21,10 @@ import {
   isLaunchedWithoutDatabase,
   MISSING_DATABASE_MESSAGE,
 } from "../env";
+import { resolveContent } from "./content";
 import { createMemorySource } from "./memory";
 import { createSqlSource } from "./sql";
+import { CONTENT_TAG, DOWNLOADS_TAG, NOTICES_TAG } from "./tags";
 import type {
   DataSource,
   DownloadGroup,
@@ -46,7 +52,7 @@ function source(): DataSource {
   if (!warned) {
     warned = true;
     console.warn(
-      "No database is connected, so the site is showing the sample data in db/sample-data.ts.",
+      "No database is connected, so the site is showing the sample data in db/sample-data.ts and its built-in content.",
     );
   }
   return createMemorySource({
@@ -56,12 +62,24 @@ function source(): DataSource {
   });
 }
 
+/**
+ * The wording, links and image IDs of every page: each document as saved in
+ * the admin dashboard, or its built-in version (spec section 15.4).
+ */
+export async function getContent(): Promise<Content> {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CONTENT_TAG);
+  return resolveContent(await source().storedContent());
+}
+
 /** The newest published notices, for the home page. */
 export async function getLatestNotices(
   limit: number,
 ): Promise<NoticeListItem[]> {
   "use cache";
   cacheLife("content");
+  cacheTag(NOTICES_TAG);
   return source().latestNotices(limit);
 }
 
@@ -72,6 +90,7 @@ export async function getNoticesPage(
 ): Promise<NoticesPage> {
   "use cache";
   cacheLife("content");
+  cacheTag(NOTICES_TAG);
   return source().noticesPage(page, pageSize);
 }
 
@@ -81,6 +100,7 @@ export async function getNoticeBySlug(
 ): Promise<NoticeWithNeighbours | null> {
   "use cache";
   cacheLife("content");
+  cacheTag(NOTICES_TAG);
   return source().noticeBySlug(slug);
 }
 
@@ -88,6 +108,7 @@ export async function getNoticeBySlug(
 export async function getAllNoticeSlugs(): Promise<NoticeSlug[]> {
   "use cache";
   cacheLife("content");
+  cacheTag(NOTICES_TAG);
   return source().allNoticeSlugs();
 }
 
@@ -95,6 +116,7 @@ export async function getAllNoticeSlugs(): Promise<NoticeSlug[]> {
 export async function getDownloadsByCategory(): Promise<DownloadGroup[]> {
   "use cache";
   cacheLife("content");
+  cacheTag(DOWNLOADS_TAG);
   return source().downloadsByCategory();
 }
 

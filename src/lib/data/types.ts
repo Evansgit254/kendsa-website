@@ -1,6 +1,8 @@
 // The plain types the rest of the site works with. Nothing outside
 // src/lib/data/ sees a database row.
 
+import type { ContentKey } from "@/content/types";
+
 /** A notice as it appears in a list: the home page, the listing and search. */
 export type NoticeListItem = {
   slug: string;
@@ -57,8 +59,15 @@ export type DownloadGroup = {
 
 export type DownloadSearchResult = DownloadFile & { category: string };
 
+/**
+ * The content documents saved in the admin dashboard, as stored. A document
+ * that has not been saved is missing. Nothing here has been checked yet.
+ */
+export type StoredContent = Partial<Record<ContentKey, unknown>>;
+
 /** Where the data comes from: the database, or the sample rows without one. */
 export interface DataSource {
+  storedContent(): Promise<StoredContent>;
   latestNotices(limit: number): Promise<NoticeListItem[]>;
   noticesPage(page: number, pageSize: number): Promise<NoticesPage>;
   noticeBySlug(slug: string): Promise<NoticeWithNeighbours | null>;

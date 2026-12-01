@@ -92,7 +92,7 @@ Features:
 
 ### 3.2 Not included
 
-- Admin dashboard or any sign-in. Content is edited in the Neon console (section 8.6)
+- ~~Admin dashboard or any sign-in~~ Added on 1 December 2026 at Evans's request: see section 15. Public sign-up, roles and file upload are still not included
 - Online services portal: registration, licence renewal, practitioner or business look-ups
 - Payments of any kind, including M-Pesa
 - Contact, enquiry or application forms
@@ -155,7 +155,7 @@ navigation items, four of which open a submenu when clicked. Navigation labels a
 
 - The logo from `public/brand/` (section 9.2), 48px high from 1024px and 40px below that, with "KENDSA" set as text beside it. From 1024px the full name sits under "KENDSA" in smaller text, as on the client's own posters. Logo and text link to the home page
 - Search form: a `GET` form to `/search` with one field named `q`. It works without JavaScript
-- Navigation from `mainNav` in `src/content/navigation.ts`. Default items: Home, About Us (menu), Services (menu), News & Notices, Downloads
+- Navigation from `buildNavigation()` in `src/content/navigation.ts`. Default items: Home, About Us (menu), Services (menu), News & Notices, Downloads
 - Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). Services holds one link per service (`/services#slug`) and All Services
 - A submenu opens from a button with `aria-expanded` and `aria-controls`. It closes on Escape, on a click outside, and when focus leaves it. Only one is open at a time
 - The current page's link carries `aria-current="page"`
@@ -320,9 +320,11 @@ and for checking changes. It is never indexed and is not linked from the site.
 
 ## 7. Content files
 
-All client wording, links and image IDs live in `src/content/`. The shapes below are the starting
-point, and `src/content/types.ts` holds them as code. They may be refined in code, as long as this
-section is updated in the same commit.
+The built-in version of all client wording, links and image IDs lives in `src/content/`. The admin
+dashboard saves changed versions in the database (section 15.4), and pages read whichever applies
+with `getContent()`. The shapes below are the starting point, and `src/content/types.ts` holds them
+as code. They may be refined in code, as long as this section and `src/content/schema.ts`, which
+describes every field for the dashboard, are updated in the same commit.
 
 ```ts
 // Shared
@@ -345,10 +347,14 @@ type Site = {
   socials: { platform: "facebook" | "x" | "instagram" | "linkedin" | "youtube" | "tiktok"; href: string }[];
 };
 
-// navigation.ts exports `mainNav: NavItem[]`, `quickLinks: Link[]` (up to 4) and `footer: Footer`
+// navigation.ts exports `buildNavigation(content)`, which works out `mainNav: NavItem[]`,
+// `quickLinks: Link[]` (up to 4) and `footer: Footer` from the content.
+// footer.ts exports `footer`, of type FooterContent: the button, the links under it and the
+// second list. The first list follows the pages.
+// defaults.ts exports `defaultContent`, of type Content: all six documents together.
 type NavItem = Link | { label: string; children: Link[] };
 type Footer = {
-  cta: Link;
+  cta?: Link;                   // left out when the client wants no button
   featuredLinks: Link[];        // up to 3
   columns: [{ heading: string; links: Link[] }, { heading: string; links: Link[] }];
 };
@@ -594,7 +600,8 @@ Taking submissions or payments on the site is outside the scope (section 3.2).
 - Where Evans asks for it, Claude writes draft wording in place of a placeholder, so that the pages can be reviewed as a whole. Each piece is wrapped in `draft()` from `src/content/draft.ts`, which returns the text unchanged. Evans asked for this on 1 December 2026, for every text placeholder
 - A draft says only what the client's own material or public sources support, in Claude's own words. It never gives a person's name, a number, a founding date, an address, a legal status or a quotation. Where the layout needs one of these, the draft is a stand-in such as "Name to be confirmed"
 - When the client approves a draft, take the wrapper off. When the client sends its own wording, replace the whole call
-- `npm run content:check` lists every placeholder and draft left in `src/content/` and exits with an error if there are any. It counts `[[TODO: ...]]` text, image IDs that still point at `/placeholders`, and calls to `draft()`. It must pass before launch
+- `npm run content:check` lists every placeholder and draft left in `src/content/` and exits with an error if there are any. It counts `[[TODO: ...]]` text, image IDs that still point at `/placeholders`, and calls to `draft()`
+- Before launch, each of the six content documents must either have been saved in the admin dashboard by the client (section 15.4), which replaces its file, or pass `content:check`. The dashboard's overview lists the documents that are still the built-in draft
 - A section the client may not want, such as the featured links, starts with placeholders so that it shows at the design review. If the client does not want it, set it to `null` or delete it
 - Placeholder images are plain, neutral shapes in `public/placeholders/`. Do not use stock photos of people, and do not use images from the reference site
 
@@ -708,14 +715,11 @@ a pause is slower. Caching keeps that delay away from ordinary page views.
 
 ### 8.6 How the client updates content
 
-There is no admin dashboard. The client, or Evans during the support period, edits rows in the Neon
-console, which opens from the database's page under Storage in the Vercel project.
+The client's officers sign in to the admin dashboard at `/admin` (section 15) and change notices,
+documents and page wording there. A change shows on the site at once.
 
-- Add a notice: add a row to `notices` with a title, body and date, then set `is_published` to true
-- Add a document: upload the file (section 9.3), then add a row to `downloads` with its title, category and `file_url`, and set `is_published` to true
-- Take something down: set `is_published` to false
-
-`docs/CLIENT_GUIDE.md`, written in Phase 9, explains these steps with screenshots.
+`docs/CLIENT_GUIDE.md` explains the steps. The Neon console is for Evans only, for migrations and
+repairs.
 
 ## 9. Images and documents
 
@@ -914,6 +918,8 @@ The target is WCAG 2.2 level AA.
 | `GOOGLE_SITE_VERIFICATION` | Vercel, Production only | Search Console verification tag. Optional |
 
 The Neon integration adds other variables too, such as the `PG*` set. The site does not use them.
+`LOCAL_DATABASE_URL` and `LOCAL_DATABASE_TOKEN` are set by `npm run dev` itself when it starts the
+local database (section 15.6). They are never written in a file.
 `.env.example` lists the names above with a comment each and no values.
 
 ## 14. Open decisions
@@ -931,3 +937,71 @@ These are Evans's to settle, mostly with the client. None of them blocks the sta
 | D7 | The domain name | The Vercel address | Launch |
 | D8 | Whether to go live earlier than planned. The call for abstracts in section 7.2 closes on 30 January 2027, 15 days after the agreed go-live date | Go live on 15 January 2027 as agreed | Design review |
 | D9 | The association's name. Its logo and posters use one name and its payment accounts another (section 7.1). **Decided on 1 December 2026:** the name on the logo and posters | The name on the logo and posters | Decided |
+
+## 15. Admin dashboard
+
+Added on 1 December 2026 at Evans's request. The proposal lists it as an optional extra (section
+3.2), so it is outside the signed scope and is agreed with the client separately.
+
+### 15.1 What it does
+
+Officers sign in at `/admin` and change everything the public site shows:
+
+- Notices: add, edit, publish, take down, and delete one that is not published
+- Downloads: add, edit, publish, take down and delete documents, and add, rename and order their categories
+- Page content: the wording, links and image IDs of Home, About Us, Services, Contact Us, the footer and each page's title, introduction and description
+- Their own password
+
+Not included: public sign-up, roles (every officer can change everything), uploading files from the
+dashboard (an officer pastes a Cloudinary link or public ID, section 9), a rich-text editor (long
+text is Markdown), and a history of changes beyond who saved last and when.
+
+### 15.2 Routes
+
+| Route | Shows |
+| - | - |
+| `/admin/login` | The sign-in form |
+| `/admin` | Overview: counts, and which page content is still the built-in draft |
+| `/admin/notices`, `/admin/notices/new`, `/admin/notices/[id]` | The list of all notices, and the form for one |
+| `/admin/downloads`, `/admin/downloads/new`, `/admin/downloads/[id]` | Categories and documents, and the form for one document |
+| `/admin/content`, `/admin/content/[key]` | The six content documents, and the form for one |
+| `/admin/account` | Change password |
+
+Every admin page is marked noindex and is left out of the sitemap. The dashboard needs JavaScript.
+It uses the site's design tokens and works at 360px, in both themes, and by keyboard.
+
+### 15.3 Sign-in
+
+- An account is an email address, a name and a password, in the `admin_users` table. There is no sign-up page. Evans creates an account with `npm run admin:create`, which asks for the password without showing it
+- A password is at least 12 characters. It is stored as a salted scrypt hash, never as text
+- Signing in creates a random session token. The browser holds it in a cookie that scripts cannot read, that is sent only over HTTPS on the live site, and that is sent only to `/admin`. The database holds a SHA-256 hash of the token, so a copy of the database cannot be used to sign in. A session ends after 7 days, at sign-out, or when the password changes
+- After 5 failed attempts for one email address, or 20 from one network address, in 15 minutes, sign-in is refused for the rest of that time. The message never says whether the email address exists
+- Every admin page and every Server Action checks the session itself, on the server, before it reads or changes anything. A layout check alone is not relied on
+- No auth library or outside service is used. The session code follows the bundled Next.js authentication guide
+
+### 15.4 Page content in the database
+
+- The `site_content` table holds up to six documents as JSON: `site`, `pages`, `home`, `about`, `services` and `footer`. Each has the shape given in section 7
+- The files in `src/content/` are the built-in version of each document. A document that has never been saved in the dashboard comes from its file, so the site still builds and runs with no database
+- `src/content/schema.ts` describes every field: its label, its length limit and whether it is required. The dashboard's forms are drawn from it, and the server checks every save against it. A link must be a site path, an `https` or `http` address, or a `mailto:` or `tel:` link
+- A stored document is checked again when it is read. One that no longer fits the schema is ignored, with a warning in the server log, and its built-in version is used
+- The navigation and the footer's first list are worked out from the documents, as before
+
+### 15.5 Refreshing the site
+
+Saving in the dashboard marks the cached data as out of date (`updateTag`), so the change shows on
+the public site at once. The timed refresh in section 8.4 stays as a fallback for changes made in the
+Neon console.
+
+### 15.6 Local database
+
+When `DATABASE_URL` is not set, `npm run dev` starts a local Postgres (PGlite) that keeps its data
+in the gitignored `.data/` folder, applies the migrations, loads the sample rows the first time, and
+points the site at it. It listens on this machine only and needs a token made at start-up. The
+end-to-end tests run against a fresh copy. `npm run build` on its own, as in CI, still uses the
+sample data in memory and has no dashboard to sign in to.
+
+### 15.7 Tables
+
+Migration `003_admin.sql` adds `admin_users`, `admin_sessions`, `admin_login_attempts` and
+`site_content`.

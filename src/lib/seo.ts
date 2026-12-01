@@ -2,7 +2,6 @@
 // name at run time, which does not work in code sent to the browser.
 
 import type { Metadata } from "next";
-import { site } from "@/content/site";
 
 type Env = Record<string, string | undefined>;
 
@@ -71,6 +70,8 @@ export function realText(text: string | null | undefined): string | undefined {
 type PageMetadata = {
   /** The page's name. The layout adds " | KENDSA". */
   title: string;
+  /** The organisation's full name, from the site content. */
+  siteName: string;
   description?: string;
   /** The page's own address on the site, such as /about. */
   path: string;
@@ -88,7 +89,6 @@ const defaultShareImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: site.name,
 };
 
 /**
@@ -98,6 +98,7 @@ const defaultShareImage = {
  */
 export function pageMetadata({
   title,
+  siteName,
   description,
   path,
   openGraph,
@@ -107,7 +108,9 @@ export function pageMetadata({
   // The layout's share image is dropped along with its other share preview
   // fields, so it is named again here. A page with its own image file must not
   // have the field at all, or its file is passed over.
-  const images = hasOwnShareImage ? {} : { images: [defaultShareImage] };
+  const images = hasOwnShareImage
+    ? {}
+    : { images: [{ ...defaultShareImage, alt: siteName }] };
   return {
     title,
     description: text,
@@ -116,7 +119,7 @@ export function pageMetadata({
       title,
       description: text,
       url: path,
-      siteName: site.name,
+      siteName,
       locale: "en_KE",
       type: "website",
       ...images,

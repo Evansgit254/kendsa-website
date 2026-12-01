@@ -15,7 +15,13 @@ import {
   type DownloadRow,
   type NoticeRow,
 } from "./rows";
-import { SEARCH_LIMIT, type DataSource, type DownloadGroup } from "./types";
+import { contentKeys, type ContentKey } from "@/content/types";
+import {
+  SEARCH_LIMIT,
+  type DataSource,
+  type DownloadGroup,
+  type StoredContent,
+} from "./types";
 
 /**
  * A tagged-template query function, as the Neon driver provides: each ${value}
@@ -37,8 +43,31 @@ type DownloadWithCategoryRow = DownloadRow & {
   category_name: string;
 };
 
+/** The Postgres code for a table that does not exist. */
+const UNDEFINED_TABLE = "42P01";
+
 export function createSqlSource(sql: Sql): DataSource {
   return {
+    async storedContent() {
+      let rows: Record<string, unknown>[];
+      try {
+        rows = await sql`select key, data from site_content`;
+      } catch (error) {
+        // A database that has not had migration 003 yet has no saved content.
+        // The site then shows its built-in content instead of failing.
+        if ((error as { code?: string }).code !== UNDEFINED_TABLE) throw error;
+        return {};
+      }
+      const stored: StoredContent = {};
+      for (const row of rows) {
+        const key = String(row.key);
+        if (contentKeys.includes(key as ContentKey)) {
+          stored[key as ContentKey] = row.data;
+        }
+      }
+      return stored;
+    },
+
     async latestNotices(limit) {
       const rows = await sql`
         select slug, title, category, summary, body, published_at

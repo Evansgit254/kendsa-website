@@ -44,6 +44,11 @@ export function createMemorySource(
   }
 
   return {
+    // Nothing is saved without a database, so every document is built in.
+    async storedContent() {
+      return {};
+    },
+
     async latestNotices(limit) {
       return visibleNotices().slice(0, limit).map(toNoticeListItem);
     },

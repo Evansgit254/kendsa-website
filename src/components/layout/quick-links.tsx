@@ -1,15 +1,15 @@
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/ui/app-link";
 import { Container } from "@/components/ui/container";
-import { quickLinks } from "@/content/navigation";
+import type { Link } from "@/content/types";
 import { ui } from "@/content/ui";
 
 /**
  * The slim row of shortcuts under the header. On a narrow screen it scrolls
  * sideways instead of wrapping (spec section 5.4).
  */
-export function QuickLinks() {
-  const links = quickLinks.slice(0, 4);
+export function QuickLinks({ links: all }: { links: Link[] }) {
+  const links = all.slice(0, 4);
   if (links.length === 0) return null;
 
   return (

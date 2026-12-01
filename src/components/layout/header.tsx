@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Container } from "@/components/ui/container";
-import { mainNav, quickLinks } from "@/content/navigation";
+import type { Link, NavItem, Site } from "@/content/types";
 import { ui } from "@/content/ui";
 import { Logo } from "./logo";
 import { MainNav, MainNavView } from "./main-nav";
@@ -18,7 +18,15 @@ import { SearchForm } from "./search-form";
  * keeps the header from jumping and works with JavaScript switched off, and
  * the marked version takes its place.
  */
-export function Header() {
+export function Header({
+  site,
+  mainNav,
+  quickLinks,
+}: {
+  site: Site;
+  mainNav: NavItem[];
+  quickLinks: Link[];
+}) {
   const menuLabels = {
     menu: ui.menu,
     mainNav: ui.mainNav,
@@ -28,7 +36,7 @@ export function Header() {
   return (
     <header className="relative border-b border-border bg-bg">
       <Container className="flex items-center justify-between gap-4 py-3 lg:py-4">
-        <Logo />
+        <Logo site={site} />
         <div className="hidden w-full max-w-sm lg:block">
           <SearchForm id="header-search" />
         </div>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildPageIndex, searchPages } from "@/lib/search-index";
+import { defaultContent } from "@/content/defaults";
+import { buildPageIndex, indexSource, searchPages } from "@/lib/search-index";
 
 const index = buildPageIndex({
   home: { title: "Example Association", description: "A students' body." },
@@ -38,7 +39,7 @@ describe("buildPageIndex", () => {
   });
 
   it("builds from the real content without failing", () => {
-    const real = buildPageIndex();
+    const real = buildPageIndex(indexSource(defaultContent));
     expect(real[0].href).toBe("/");
     expect(real.map((entry) => entry.href)).toContain("/contact");
   });

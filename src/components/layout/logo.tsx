@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/content/site";
+import type { Site } from "@/content/types";
 import logo from "../../../public/brand/logo-192.png";
 
 /**
@@ -8,7 +8,7 @@ import logo from "../../../public/brand/logo-192.png";
  * inside the badge cannot be read at this size, so the name is set as text
  * (spec section 9.2). From 1024px the full name sits under it.
  */
-export function Logo() {
+export function Logo({ site }: { site: Pick<Site, "name" | "shortName"> }) {
   return (
     <Link href="/" className="flex items-center gap-3 rounded-md">
       <Image

@@ -10,7 +10,8 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // The admin dashboard is nothing a crawler needs to fetch.
+    rules: { userAgent: "*", allow: "/", disallow: "/admin" },
     sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

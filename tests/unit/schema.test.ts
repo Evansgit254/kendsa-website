@@ -1,0 +1,178 @@
+import { describe, expect, it } from "vitest";
+import { defaultContent } from "@/content/defaults";
+import { checkContent, emptyGroup, isSafeHref } from "@/content/schema";
+import type { ObjectField } from "@/content/schema";
+import { contentSchema } from "@/content/schema";
+
+const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+
+describe("isSafeHref", () => {
+  it("accepts site paths, web addresses and contact links", () => {
+    for (const href of [
+      "/about",
+      "/services#membership",
+      "#top",
+      "https://example.org/page?x=1",
+      "http://example.org",
+      "mailto:someone@example.org",
+      "tel:+254700000000",
+    ]) {
+      expect(isSafeHref(href), href).toBe(true);
+    }
+  });
+
+  it("refuses anything that could run a script or leave the site unseen", () => {
+    for (const href of [
+      "javascript:alert(1)",
+      "JavaScript:alert(1)",
+      " javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "vbscript:msgbox(1)",
+      "//evil.example",
+      "about",
+      "https://example.org/a b",
+      'https://example.org/"onmouseover="alert(1)',
+      "https://example.org/<script>",
+      `https://example.org/${"a".repeat(600)}`,
+    ]) {
+      expect(isSafeHref(href), href).toBe(false);
+    }
+  });
+});
+
+describe("checkContent", () => {
+  it("trims text and keeps only the fields the schema describes", () => {
+    const site = {
+      ...copy(defaultContent.site),
+      name: "  Example Association  ",
+      isAdmin: true,
+      socials: [
+        {
+          platform: "instagram",
+          href: "https://www.instagram.com/example/",
+          onclick: "alert(1)",
+        },
+      ],
+    };
+    const result = checkContent("site", site);
+    expect(result.ok).toBe(true);
+    expect(result.value.name).toBe("Example Association");
+    expect(result.value).not.toHaveProperty("isAdmin");
+    expect(result.value.socials[0]).toEqual({
+      platform: "instagram",
+      href: "https://www.instagram.com/example/",
+    });
+  });
+
+  it("reports a missing field under its own path", () => {
+    const home = copy(defaultContent.home);
+    home.hero.headline = "   ";
+    home.trust.cards[1].title = "";
+    const result = checkContent("home", home);
+    expect(result.ok).toBe(false);
+    expect(result.ok ? {} : result.errors).toEqual({
+      "hero.headline": "This is needed.",
+      "trust.cards.1.title": "This is needed.",
+    });
+  });
+
+  it("refuses a link that is not a safe address", () => {
+    const home = copy(defaultContent.home);
+    home.hero.primary.href = "javascript:alert(1)";
+    const result = checkContent("home", home);
+    expect(result.ok ? {} : result.errors).toHaveProperty("hero.primary.href");
+  });
+
+  it("refuses text over its limit and a list over its limit", () => {
+    const home = copy(defaultContent.home);
+    home.hero.headline = "a".repeat(91);
+    home.trust.cards.push(home.trust.cards[0]);
+    const result = checkContent("home", home);
+    const errors = result.ok ? {} : result.errors;
+    expect(errors["hero.headline"]).toContain("The most is 90");
+    expect(errors["trust.cards"]).toContain("The most is 3");
+  });
+
+  it("keeps a section that is switched off as null", () => {
+    const home = {
+      ...copy(defaultContent.home),
+      callout: null,
+      featured: null,
+    };
+    const result = checkContent("home", home);
+    expect(result.ok).toBe(true);
+    expect(result.value.callout).toBeNull();
+    expect(result.value.featured).toBeNull();
+  });
+
+  it("leaves out an optional button that is switched off", () => {
+    const services = copy(defaultContent.services);
+    delete services[0].link;
+    const result = checkContent("services", services);
+    expect(result.ok).toBe(true);
+    expect(result.value[0]).not.toHaveProperty("link");
+  });
+
+  it("drops empty lines from a list, and marks a problem on the right entry", () => {
+    const about = copy(defaultContent.about);
+    about.functions = ["First", "   ", "b".repeat(241)];
+    const result = checkContent("about", about);
+    expect(result.value.functions).toHaveLength(2);
+    // The long entry was third in the form, so that is where it is marked.
+    expect(result.ok ? {} : result.errors).toHaveProperty("functions.2");
+  });
+
+  it("refuses two services with the same short name, and a short name with spaces", () => {
+    const services = copy(defaultContent.services);
+    services[1].slug = services[0].slug;
+    services[2].slug = "Not A Slug";
+    const result = checkContent("services", services);
+    const errors = result.ok ? {} : result.errors;
+    expect(errors["1.slug"]).toContain("another entry");
+    expect(errors["2.slug"]).toContain("lower-case");
+  });
+
+  it("needs at least one phone number and a real email address", () => {
+    const site = { ...copy(defaultContent.site), phones: [], email: "nope" };
+    const result = checkContent("site", site);
+    const errors = result.ok ? {} : result.errors;
+    expect(errors.phones).toContain("At least one");
+    expect(errors.email).toContain("not an email");
+  });
+
+  it("refuses an image address on a site other than Cloudinary", () => {
+    const home = copy(defaultContent.home);
+    home.hero.image.id = "https://example.org/photo.jpg";
+    expect(checkContent("home", home).ok).toBe(false);
+    home.hero.image.id = "site/hero";
+    expect(checkContent("home", home).ok).toBe(true);
+    home.hero.image.id =
+      "https://res.cloudinary.com/demo/image/upload/v1/site/hero.jpg";
+    expect(checkContent("home", home).ok).toBe(true);
+  });
+
+  it("copes with a value of the wrong kind altogether", () => {
+    for (const value of [null, "text", 42, [], { hero: "no" }]) {
+      const result = checkContent("home", value);
+      expect(result.ok).toBe(false);
+      expect(result.value.hero.headline).toBe("");
+    }
+    expect(checkContent("services", { not: "a list" }).ok).toBe(false);
+  });
+});
+
+describe("emptyGroup", () => {
+  it("gives every field of a new entry an empty value", () => {
+    const card = (
+      (contentSchema.home.field as ObjectField).fields.trust as ObjectField
+    ).fields.cards;
+    if (card.kind !== "list" || card.item.kind !== "object") {
+      throw new Error("The schema changed: update this test.");
+    }
+    expect(emptyGroup(card.item)).toEqual({
+      title: "",
+      text: "",
+      link: { label: "", href: "" },
+    });
+  });
+});

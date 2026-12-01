@@ -34,7 +34,8 @@ export type Site = {
 export type NavItem = Link | { label: string; children: Link[] };
 
 export type Footer = {
-  cta: Link;
+  /** Left out when the client wants no button. */
+  cta?: Link;
   /** Up to 3. */
   featuredLinks: Link[];
   columns: [
@@ -119,3 +120,39 @@ export type About = {
   values?: { label: string; text: string }[];
   leadership?: { name: string; title: string; image: Img }[];
 };
+
+/**
+ * The part of the footer that is content. Its first list of links is worked
+ * out from the pages, so it is not here.
+ */
+export type FooterContent = {
+  cta?: Link;
+  /** Up to 3. */
+  featuredLinks: Link[];
+  second: { heading: string; links: Link[] };
+};
+
+/**
+ * Everything the public pages show that is not a notice or a document. Each
+ * part is one content file in this folder, and one document in the admin
+ * dashboard (spec section 15.4).
+ */
+export type Content = {
+  site: Site;
+  pages: Pages;
+  home: Home;
+  about: About;
+  services: Service[];
+  footer: FooterContent;
+};
+
+export type ContentKey = keyof Content;
+
+export const contentKeys: ContentKey[] = [
+  "site",
+  "pages",
+  "home",
+  "about",
+  "services",
+  "footer",
+];

@@ -120,9 +120,12 @@ describe("placeholders in text for search engines", () => {
   });
 });
 
+const SITE_NAME = "Example Students Association";
+
 describe("pageMetadata", () => {
   it("sets the title, description, canonical address and share preview", () => {
     const metadata = pageMetadata({
+      siteName: SITE_NAME,
       title: "Downloads",
       description: "Documents and forms.",
       path: "/downloads",
@@ -135,12 +138,14 @@ describe("pageMetadata", () => {
       description: "Documents and forms.",
       url: "/downloads",
       type: "website",
+      siteName: SITE_NAME,
     });
     expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
   });
 
   it("leaves out a description that is still a placeholder", () => {
     const metadata = pageMetadata({
+      siteName: SITE_NAME,
       title: "About Us",
       description: "[[TODO: one sentence]]",
       path: "/about",
@@ -150,13 +155,18 @@ describe("pageMetadata", () => {
   });
 
   it("names the default share image, unless the page has its own", () => {
-    const usual = pageMetadata({ title: "Downloads", path: "/downloads" });
+    const usual = pageMetadata({
+      siteName: SITE_NAME,
+      title: "Downloads",
+      path: "/downloads",
+    });
     expect(usual.openGraph?.images).toMatchObject([
       { url: "/opengraph-image" },
     ]);
     expect(usual.twitter?.images).toMatchObject([{ url: "/opengraph-image" }]);
 
     const notice = pageMetadata({
+      siteName: SITE_NAME,
       title: "A notice",
       path: "/news/a-notice",
       hasOwnShareImage: true,
@@ -169,6 +179,7 @@ describe("pageMetadata", () => {
 
   it("lets a page add to the share preview", () => {
     const metadata = pageMetadata({
+      siteName: SITE_NAME,
       title: "A notice",
       path: "/news/a-notice",
       openGraph: { type: "article", publishedTime: "2026-12-01T06:00:00Z" },

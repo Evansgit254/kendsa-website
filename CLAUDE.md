@@ -53,7 +53,8 @@ Phase 1 creates these scripts. Keep the names.
 
 | Command | Does |
 | - | - |
-| `npm run dev` | Dev server on http://localhost:3000 |
+| `npm run dev` | Dev server on http://localhost:3000. Without `DATABASE_URL` it starts a local database first (spec section 15.6) |
+| `npm run admin:create` | Makes an account for the admin dashboard, or resets its password. It asks for the password without showing it |
 | `npm run check` | Lint, typecheck, unit tests and production build. Must pass before every commit |
 | `npm run lint`, `npm run typecheck`, `npm test` | The parts of `check`, run separately |
 | `npm run test:e2e` | Playwright smoke and accessibility tests. Run before every **Stop and report** from Phase 2 on |
@@ -64,19 +65,23 @@ Phase 1 creates these scripts. Keep the names.
 ## Layout
 
 ```text
-src/app/                 routes: /, about, services, news, news/page/[page], news/[slug],
+src/app/(site)/          the public routes: /, about, services, news, news/page/[page], news/[slug],
                          downloads, contact, search, styleguide
+src/app/admin/           the admin dashboard: login, overview, notices, downloads, content, account
 src/components/layout/   top bar, header, navigation, mobile menu, quick links, breadcrumbs, footer, theme switch
 src/components/home/     one component per home page section
 src/components/ui/       button, container, section, cards, page header, prose, pagination, image wrapper
-src/content/             all client wording, links and image IDs: site, navigation, pages, home, services,
-                         about, ui, their types, and the draft() marker
-src/lib/data/            the only code that talks to the database
+src/components/admin/    the dashboard's shell, form controls, forms and content editor
+src/content/             the built-in page content: site, pages, home, services, about, footer; the
+                         navigation builder, interface labels (ui), types, the schema of every field,
+                         and the draft() marker
+src/lib/data/            the only code that talks to the database: public reads, and admin.ts for the dashboard
+src/lib/admin/           sign-in and sessions, form checks, and the dashboard's Server Actions
 src/lib/                 database client, formatting, search engine helpers
 db/migrations/           numbered SQL files
 db/seed.sql              sample rows for a real database
 db/sample-data.ts        fallback data when no database is connected
-scripts/                 migrate, seed, content-check
+scripts/                 migrate, seed, content-check, admin-create, and the local database
 tests/                   unit and end-to-end tests
 public/brand/            logo and favicon sources
 docs/                    spec, build plan, client guide
@@ -84,8 +89,10 @@ docs/                    spec, build plan, client guide
 
 ## Always
 
-- Use Server Components by default. Add `"use client"` only where there is interaction: menus, the theme switch, and the image wrapper if the library needs it.
-- Take client-facing wording, links and image IDs from `src/content/`. Components receive them as props.
+- Use Server Components by default. Add `"use client"` only where there is interaction: menus, the theme switch, the admin dashboard's forms, and the image wrapper if the library needs it.
+- Read client-facing wording, links and image IDs with `getContent()` from `src/lib/data`. It returns what was saved in the admin dashboard, or the built-in version in `src/content/`. Components receive them as props.
+- Start every admin page and every Server Action with `requireAdmin()` from `src/lib/admin/session.ts`, and check everything a form sends on the server.
+- When a content shape changes, change `src/content/types.ts`, `src/content/schema.ts` and spec section 7 in the same commit.
 - Take colours, fonts, spacing and radius from the design tokens. No hex colours in components.
 - Reach the database only through `src/lib/data/`, with parameterised queries.
 - Make every page work at 360px wide, in light and dark mode, and by keyboard alone.
@@ -100,7 +107,7 @@ docs/                    spec, build plan, client guide
 - State facts about the client that Evans did not supply, except as `draft()` wording. That covers legal status, mandate, services, statistics, staff and testimonials. Even in a draft, never invent a person's name, a number, a date, an address, a legal status or a testimonial.
 - Redraw, recolour or crop KENDSA's logo, or add effects to it.
 - Type bank, M-Pesa or other payment details into code, content files or docs. They come only from the client's own text, entered by Evans.
-- Build anything on the "Not included" list in spec section 3.2: admin dashboard, sign-in, forms, payments, registration, licence renewal, practitioner look-up, newsletter, extra pages. If a task seems to need one, stop and ask.
+- Build anything on the "Not included" list in spec section 3.2: forms for visitors, payments, registration, licence renewal, practitioner look-up, newsletter, extra pages. If a task seems to need one, stop and ask. The admin dashboard and its sign-in were added on 1 December 2026 (spec section 15). Do not add public sign-up, roles or file upload to it without asking.
 - Put a real key, password or connection string anywhere except `.env.local`. That includes commits, log lines and chat messages. `.env.example` holds names only.
 - Commit `.env*` files other than `.env.example`, or anything in `docs/reference/`.
 - Add a UI kit, CMS, ORM or auth library. Add any other dependency only when the spec needs it, and say why in the commit message.

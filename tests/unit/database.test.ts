@@ -59,6 +59,7 @@ describe("migrations", () => {
     expect(listMigrations(migrationsDir)).toEqual([
       "001_init.sql",
       "002_conference_notices.sql",
+      "003_admin.sql",
     ]);
   });
 
@@ -70,9 +71,13 @@ describe("migrations", () => {
     );
     const second = await applyMigrations(db, migrationsDir, () => {});
 
-    expect(first).toEqual(["001_init.sql", "002_conference_notices.sql"]);
+    expect(first).toEqual([
+      "001_init.sql",
+      "002_conference_notices.sql",
+      "003_admin.sql",
+    ]);
     expect(second).toEqual([]);
-    expect(log).toHaveLength(2);
+    expect(log).toHaveLength(3);
     const recorded = await db.query(
       "select name from schema_migrations order by name",
       [],

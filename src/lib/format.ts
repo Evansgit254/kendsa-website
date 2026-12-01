@@ -95,3 +95,34 @@ export function excerpt(summary: string | null, body: string): string {
 export function isImageUrl(url: string): boolean {
   return /\.(avif|gif|jpe?g|png|webp)$/i.test(url.split(/[?#]/)[0]);
 }
+
+// Nairobi is three hours ahead of UTC all year, with no daylight saving.
+const NAIROBI_OFFSET_MS = 3 * 60 * 60 * 1000;
+
+/** A date as "2026-12-01T09:00" in Nairobi time, for a date-and-time field. */
+export function toNairobiInput(value: string | Date): string {
+  return new Date(new Date(value).getTime() + NAIROBI_OFFSET_MS)
+    .toISOString()
+    .slice(0, 16);
+}
+
+/**
+ * The ISO date and time for what a date-and-time field holds, read as Nairobi
+ * time. Null when it is not a date.
+ */
+export function fromNairobiInput(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}:00+03:00`);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+/** A date and time as "4 Dec 2026, 09:00", in Nairobi time. */
+export function formatDateTime(value: string | Date): string {
+  const time = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Africa/Nairobi",
+  }).format(new Date(value));
+  return `${formatDate(value)}, ${time}`;
+}

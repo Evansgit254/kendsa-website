@@ -1,11 +1,8 @@
 // The index of pages for site search (spec section 6.7). It is built from the
-// content files: each page's title and description, and each service's title
+// page content: each page's title and description, and each service's title
 // and summary. Notices and documents are searched in the database instead.
 
-import { pages } from "@/content/pages";
-import { services } from "@/content/services";
-import { site } from "@/content/site";
-import type { PageText, Service } from "@/content/types";
+import type { Content, PageText, Service } from "@/content/types";
 
 export type PageEntry = {
   title: string;
@@ -28,14 +25,21 @@ const pageRoutes: Record<string, string> = {
   contact: "/contact",
 };
 
-/** Every entry the page search looks through. The search page is left out. */
-export function buildPageIndex(
-  source: IndexSource = {
+/** What the index is built from, taken from the page content. */
+export function indexSource({
+  site,
+  pages,
+  services,
+}: Pick<Content, "site" | "pages" | "services">): IndexSource {
+  return {
     home: { title: site.name, description: site.description },
     pages,
     services,
-  },
-): PageEntry[] {
+  };
+}
+
+/** Every entry the page search looks through. The search page is left out. */
+export function buildPageIndex(source: IndexSource): PageEntry[] {
   return [
     { ...source.home, href: "/" },
     ...Object.entries(pageRoutes).flatMap(([key, href]) => {

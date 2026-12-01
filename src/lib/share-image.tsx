@@ -9,7 +9,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { site } from "@/content/site";
 
 const FOOTER_BG = "#050807";
 const FOOTER_TEXT = "#e8efe9";
@@ -25,6 +24,8 @@ const logoSrc = `data:image/png;base64,${await readFile(
 )}`;
 
 type Props = {
+  /** The organisation's names, from the site content. */
+  site: { name: string; shortName: string };
   /** The main line. Long text is cut so that it fits. */
   title: string;
   /** A small line above the title, such as a notice's category and date. */
@@ -37,7 +38,7 @@ function fit(text: string, limit: number): string {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
-export function shareImage({ title, label }: Props): ImageResponse {
+export function shareImage({ site, title, label }: Props): ImageResponse {
   const text = fit(title, 150);
   const fontSize = text.length > 90 ? 48 : text.length > 50 ? 58 : 72;
 

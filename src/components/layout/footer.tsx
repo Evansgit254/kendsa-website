@@ -4,8 +4,7 @@ import Image from "next/image";
 import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { footer } from "@/content/navigation";
-import { site } from "@/content/site";
+import type { Footer as FooterLinks, Site } from "@/content/types";
 import { ui } from "@/content/ui";
 import { nairobiYear, telHref } from "@/lib/format";
 import logo from "../../../public/brand/logo-192.png";
@@ -26,7 +25,7 @@ async function CopyrightYear() {
   return nairobiYear(new Date());
 }
 
-function LinkColumn({ column }: { column: (typeof footer.columns)[number] }) {
+function LinkColumn({ column }: { column: FooterLinks["columns"][number] }) {
   if (column.links.length === 0) return null;
 
   return (
@@ -49,7 +48,7 @@ function LinkColumn({ column }: { column: (typeof footer.columns)[number] }) {
  * The footer (spec section 5.6): brand block, two lists of links, contact
  * details, and a bottom bar. A block with nothing in it is left out.
  */
-export function Footer() {
+export function Footer({ site, footer }: { site: Site; footer: FooterLinks }) {
   const featuredLinks = footer.featuredLinks.slice(0, 3);
   const physicalAddress = site.physicalAddress.filter((line) => line.trim());
 
@@ -79,7 +78,7 @@ export function Footer() {
               {site.description}
             </p>
           )}
-          {footer.cta.label && (
+          {footer.cta?.label && (
             <ButtonLink
               href={footer.cta.href}
               variant="onDark"

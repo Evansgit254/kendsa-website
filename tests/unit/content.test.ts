@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { home } from "@/content/home";
-import { footer, mainNav, quickLinks } from "@/content/navigation";
-import { services } from "@/content/services";
-import { site } from "@/content/site";
+import { defaultContent } from "@/content/defaults";
+import { buildNavigation } from "@/content/navigation";
+import { checkContent } from "@/content/schema";
+import { contentKeys } from "@/content/types";
+
+const { home, services, site } = defaultContent;
+const { footer, mainNav, quickLinks } = buildNavigation(defaultContent);
 
 // The limits the layout is designed for (spec sections 5 to 7).
 describe("content limits", () => {
@@ -48,4 +51,22 @@ describe("navigation", () => {
       expect(link.href).toMatch(/^(\/|https?:\/\/|mailto:|tel:)/);
     }
   });
+});
+
+// The dashboard checks every save against the schema (spec section 15.4), so
+// the content the site starts with has to pass it too.
+describe("built-in content", () => {
+  for (const key of contentKeys) {
+    it(`"${key}" fits its schema`, () => {
+      const result = checkContent(key, defaultContent[key]);
+      expect(result.ok ? {} : result.errors).toEqual({});
+    });
+
+    it(`"${key}" is unchanged by the check, apart from empty fields`, () => {
+      const cleaned = checkContent(key, defaultContent[key]).value;
+      expect(cleaned).toMatchObject(
+        JSON.parse(JSON.stringify(defaultContent[key])),
+      );
+    });
+  }
 });

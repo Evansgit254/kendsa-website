@@ -44,6 +44,9 @@ yarn-error.log*
 # screenshots of this site, made for review by scripts/screenshots.mjs
 /screenshots/
 
+# the local database that `npm run dev` starts
+/.data/
+
 # vercel
 .vercel
 

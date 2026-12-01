@@ -1,6 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { site } from "@/content/site";
+import type { Site } from "@/content/types";
 import { ui } from "@/content/ui";
 import { telHref } from "@/lib/format";
 import { ThemeSwitch } from "./theme-switch";
@@ -12,7 +12,7 @@ const contactLink =
  * The contact bar above the header. Below 640px the phone and email show as
  * icons, with their text kept for screen readers.
  */
-export function TopBar() {
+export function TopBar({ site }: { site: Site }) {
   return (
     <div id="top" className="on-dark bg-footer-bg text-sm text-footer-text">
       <Container className="flex items-center justify-between gap-2">
