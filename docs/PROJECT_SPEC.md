@@ -320,7 +320,8 @@ and for checking changes. It is never indexed and is not linked from the site.
 ## 7. Content files
 
 All client wording, links and image IDs live in `src/content/`. The shapes below are the starting
-point. They may be refined in code, as long as this section is updated in the same commit.
+point, and `src/content/types.ts` holds them as code. They may be refined in code, as long as this
+section is updated in the same commit.
 
 ```ts
 // Shared
@@ -349,6 +350,18 @@ type Footer = {
   cta: Link;
   featuredLinks: Link[];        // up to 3
   columns: [{ heading: string; links: Link[] }, { heading: string; links: Link[] }];
+};
+
+// pages.ts exports `pages`, of type Pages: the text each inner page needs for its
+// header, its metadata and site search. The home page uses `site` instead
+type PageText = {
+  title: string;                // the H1, the breadcrumb label and the first part of the page title
+  intro?: string;               // one line under the H1
+  description: string;          // one sentence for search engines, share previews and site search
+};
+type Pages = {
+  about: PageText; services: PageText; news: PageText;
+  downloads: PageText; contact: PageText; search: PageText;
 };
 
 // home.ts exports `home`, of type Home
@@ -577,7 +590,8 @@ Taking submissions or payments on the site is outside the scope (section 3.2).
 ### 7.3 Placeholders
 
 - Text the client has not supplied is written as `[[TODO: what is needed]]`, for example `[[TODO: hero headline, up to 10 words]]`
-- `npm run content:check` lists every placeholder left in `src/content/` and exits with an error if there are any. It must pass before launch
+- `npm run content:check` lists every placeholder left in `src/content/` and exits with an error if there are any. It counts `[[TODO: ...]]` text and image IDs that still point at `/placeholders`. It must pass before launch
+- A section the client may not want, such as the featured links, starts with placeholders so that it shows at the design review. If the client does not want it, set it to `null` or delete it
 - Placeholder images are plain, neutral shapes in `public/placeholders/`. Do not use stock photos of people, and do not use images from the reference site
 
 ## 8. Database

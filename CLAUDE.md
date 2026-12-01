@@ -57,7 +57,7 @@ Phase 1 creates these scripts. Keep the names.
 | `npm run check` | Lint, typecheck, unit tests and production build. Must pass before every commit |
 | `npm run lint`, `npm run typecheck`, `npm test` | The parts of `check`, run separately |
 | `npm run test:e2e` | Playwright smoke and accessibility tests. Run before every **Stop and report** from Phase 2 on |
-| `npm run content:check` | Fails if a `[[TODO: ...]]` placeholder is left in `src/content/` |
+| `npm run content:check` | Fails if a `[[TODO: ...]]` placeholder or a placeholder image is left in `src/content/` |
 | `npm run db:migrate` | Applies new SQL files in `db/migrations/` |
 | `npm run db:seed` | Loads sample notices and downloads. Only on Evans's say-so once a real database is connected |
 
@@ -69,7 +69,8 @@ src/app/                 routes: /, about, services, news, news/page/[page], new
 src/components/layout/   top bar, header, navigation, mobile menu, quick links, breadcrumbs, footer, theme switch
 src/components/home/     one component per home page section
 src/components/ui/       button, container, section, cards, page header, prose, pagination, image wrapper
-src/content/             all client wording, links and image IDs: site, navigation, home, services, about, ui
+src/content/             all client wording, links and image IDs: site, navigation, pages, home, services,
+                         about, ui, and their types
 src/lib/data/            the only code that talks to the database
 src/lib/                 database client, formatting, search engine helpers
 db/migrations/           numbered SQL files
