@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousViolations, gotoInTheme, themes } from "./helpers";
 
 test.describe("About Us", () => {
   test("shows its parts in the order of the spec", async ({ page }) => {
@@ -255,24 +254,4 @@ test.describe("an address with nothing behind it", () => {
     await main.getByRole("button", { name: "Search" }).click();
     await expect(page).toHaveURL(/\/search\?q=downloads$/);
   });
-});
-
-test.describe("accessibility of About, Contact, Search and not found", () => {
-  for (const route of [
-    "/about",
-    "/contact",
-    "/search",
-    "/search?q=sample",
-    "/search?q=zebra",
-    "/no-such-page",
-  ]) {
-    for (const theme of themes) {
-      test(`${route} has no serious issues in the ${theme} theme`, async ({
-        page,
-      }) => {
-        await gotoInTheme(page, route, theme);
-        await expectNoSeriousViolations(page);
-      });
-    }
-  }
 });

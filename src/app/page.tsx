@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Callout } from "@/components/home/callout";
 import { ContactCta } from "@/components/home/contact-cta";
 import { FeaturedLinks } from "@/components/home/featured-links";
@@ -9,12 +10,26 @@ import { TrustCards } from "@/components/home/trust-cards";
 import { Values } from "@/components/home/values";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
+import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
+import { getSiteUrl, pageMetadata, realText } from "@/lib/seo";
+import { organizationLd } from "@/lib/structured-data";
+
+// The home page's title is the organisation's name and its tagline (spec
+// section 11.1), without the " | KENDSA" that other pages end with.
+const tagline = realText(site.tagline);
+const title = tagline ? `${site.name} | ${tagline}` : site.name;
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title, description: site.description, path: "/" }),
+  title: { absolute: title },
+};
 
 // The nine sections of the home page, in the order of spec section 6.1.
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={organizationLd(site, getSiteUrl())} />
       <Hero hero={home.hero} />
       <ImageBand band={home.band} />
       <Callout callout={home.callout} />

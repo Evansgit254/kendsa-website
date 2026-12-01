@@ -4,6 +4,7 @@ import { pages } from "@/content/pages";
 import { ui } from "@/content/ui";
 import { getNoticesPage } from "@/lib/data";
 import { NOTICES_PER_PAGE, pageCount, parsePageParam } from "@/lib/pagination";
+import { pageMetadata } from "@/lib/seo";
 import { NoticesListing } from "../../notices-listing";
 
 // Each page of the list is a complete, cached page. A page number that was not
@@ -28,9 +29,11 @@ type Props = PageProps<"/news/page/[page]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = parsePageParam((await params).page);
   if (page === null) return {};
-  return {
+  return pageMetadata({
     title: `${pages.news.title}, ${ui.pageLabel.toLowerCase()} ${page}`,
-  };
+    description: pages.news.description,
+    path: `/news/page/${page}`,
+  });
 }
 
 export default async function NewsListPage({ params }: Props) {

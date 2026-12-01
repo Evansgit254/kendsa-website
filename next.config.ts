@@ -23,6 +23,23 @@ const nextConfig: NextConfig = {
       expire: 60 * 60 * 24 * 30,
     },
   },
+  async headers() {
+    return [
+      {
+        // Response headers for every route (spec section 12.4).
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Page 1 of the notices list is the list itself (spec section 4).

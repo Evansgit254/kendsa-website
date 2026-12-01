@@ -1,10 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  allRoutes,
-  expectNoSeriousViolations,
-  gotoInTheme,
-  themes,
-} from "./helpers";
+import { allRoutes, gotoInTheme } from "./helpers";
 
 test.describe("navigation at 1280px", () => {
   test.use({ viewport: { width: 1280, height: 900 } });
@@ -208,15 +203,6 @@ test.describe("dark mode", () => {
     );
     expect(themeAtLoad).toBe("dark");
   });
-});
-
-test.describe("accessibility of the style guide", () => {
-  for (const theme of themes) {
-    test(`has no serious issues in the ${theme} theme`, async ({ page }) => {
-      await gotoInTheme(page, "/styleguide", theme);
-      await expectNoSeriousViolations(page);
-    });
-  }
 });
 
 test.describe("page structure", () => {

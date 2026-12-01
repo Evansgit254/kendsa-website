@@ -5,13 +5,17 @@ import { notFound } from "next/navigation";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClasses } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pages } from "@/content/pages";
+import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 import { getAllNoticeSlugs, getNoticeBySlug } from "@/lib/data";
 import { formatDate, isImageUrl } from "@/lib/format";
 import { cloudinaryDisplayUrl, isRemoteUrl } from "@/lib/images";
+import { getSiteUrl, pageMetadata } from "@/lib/seo";
+import { newsArticleLd } from "@/lib/structured-data";
 import { CategoryLabel } from "../notices-listing";
 
 // Each notice is a complete, cached page. A notice added after the last build
@@ -32,7 +36,18 @@ type Props = PageProps<"/news/[slug]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getNoticeBySlug((await params).slug);
   if (!found) return {};
-  return { title: found.notice.title, description: found.notice.excerpt };
+  const { notice } = found;
+  return pageMetadata({
+    title: notice.title,
+    description: notice.excerpt,
+    path: `/news/${notice.slug}`,
+    hasOwnShareImage: true,
+    openGraph: {
+      type: "article",
+      publishedTime: notice.publishedAt,
+      modifiedTime: notice.updatedAt,
+    },
+  });
 }
 
 const neighbourLink =
@@ -48,6 +63,7 @@ export default async function NoticePage({ params }: Props) {
 
   return (
     <article>
+      <JsonLd data={newsArticleLd(notice, site, getSiteUrl())} />
       <PageHeader
         title={notice.title}
         crumbs={[

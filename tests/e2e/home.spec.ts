@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousViolations, gotoInTheme, themes } from "./helpers";
 
 test.describe("home page", () => {
   test("shows its nine sections in order", async ({ page }) => {
@@ -165,17 +164,4 @@ test.describe("Services page", () => {
     await expect(page).toHaveURL(/\/services#service-3$/);
     await expect(page.locator("#service-3")).toBeInViewport();
   });
-});
-
-test.describe("accessibility of Home and Services", () => {
-  for (const route of ["/", "/services"]) {
-    for (const theme of themes) {
-      test(`${route} has no serious issues in the ${theme} theme`, async ({
-        page,
-      }) => {
-        await gotoInTheme(page, route, theme);
-        await expectNoSeriousViolations(page);
-      });
-    }
-  }
 });

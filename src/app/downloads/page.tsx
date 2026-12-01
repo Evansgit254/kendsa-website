@@ -4,13 +4,18 @@ import { AppLink } from "@/components/ui/app-link";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 import { ui } from "@/content/ui";
 import { getDownloadsByCategory } from "@/lib/data";
 import { fileDetails } from "@/lib/format";
 
 const page = pages.downloads;
 
-export const metadata: Metadata = { title: page.title };
+export const metadata: Metadata = pageMetadata({
+  title: page.title,
+  description: page.description,
+  path: "/downloads",
+});
 
 // One section per category that has published documents (spec section 6.5).
 // Each document is a link showing its title, with its file type and size when

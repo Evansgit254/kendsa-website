@@ -13,6 +13,7 @@ import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { SiteImage } from "@/components/ui/site-image";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 import { telHref } from "@/lib/format";
@@ -20,7 +21,11 @@ import { isRemoteUrl } from "@/lib/images";
 
 const page = pages.contact;
 
-export const metadata: Metadata = { title: page.title };
+export const metadata: Metadata = pageMetadata({
+  title: page.title,
+  description: page.description,
+  path: "/contact",
+});
 
 const icon = "size-5 shrink-0";
 const term = "text-text-muted flex items-center gap-3 text-sm font-semibold";

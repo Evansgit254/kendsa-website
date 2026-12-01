@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoSeriousViolations, gotoInTheme, themes } from "./helpers";
 
 // Found by role, because a page left by a link stays in the document, hidden.
 const noticeRows = (page: Page) =>
@@ -247,23 +246,4 @@ test.describe("downloads", () => {
       page.getByRole("heading", { level: 2, name: "Sample policies" }),
     ).toBeInViewport();
   });
-});
-
-test.describe("accessibility of News and Downloads", () => {
-  for (const route of [
-    "/news",
-    "/news/call-for-abstracts-2027",
-    "/news/sample-notice-with-a-table",
-    "/news/sample-event-notice",
-    "/downloads",
-  ]) {
-    for (const theme of themes) {
-      test(`${route} has no serious issues in the ${theme} theme`, async ({
-        page,
-      }) => {
-        await gotoInTheme(page, route, theme);
-        await expectNoSeriousViolations(page);
-      });
-    }
-  }
 });

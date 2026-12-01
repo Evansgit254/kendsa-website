@@ -6,13 +6,18 @@ import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 import { services } from "@/content/services";
 import type { Service } from "@/content/types";
 import { ui } from "@/content/ui";
 
 const page = pages.services;
 
-export const metadata: Metadata = { title: page.title };
+export const metadata: Metadata = pageMetadata({
+  title: page.title,
+  description: page.description,
+  path: "/services",
+});
 
 const jumpLink =
   "hover:text-primary flex min-h-11 items-center gap-3 py-1.5 font-medium underline-offset-4 hover:underline";

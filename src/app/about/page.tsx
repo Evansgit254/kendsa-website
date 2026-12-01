@@ -7,11 +7,16 @@ import { Prose } from "@/components/ui/prose";
 import { SiteImage } from "@/components/ui/site-image";
 import { about } from "@/content/about";
 import { pages } from "@/content/pages";
+import { pageMetadata } from "@/lib/seo";
 import { ui } from "@/content/ui";
 
 const page = pages.about;
 
-export const metadata: Metadata = { title: page.title };
+export const metadata: Metadata = pageMetadata({
+  title: page.title,
+  description: page.description,
+  path: "/about",
+});
 
 const sectionGap = "mt-12 lg:mt-16";
 

@@ -1,6 +1,9 @@
 import { ChevronRight } from "lucide-react";
 import { AppLink } from "@/components/ui/app-link";
+import { JsonLd } from "@/components/ui/json-ld";
 import { ui } from "@/content/ui";
+import { getSiteUrl } from "@/lib/seo";
+import { breadcrumbLd } from "@/lib/structured-data";
 
 export type Crumb = { label: string; href: string };
 
@@ -10,6 +13,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
   return (
     <nav aria-label={ui.breadcrumb}>
+      <JsonLd data={breadcrumbLd(trail, getSiteUrl())} />
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-text-muted">
         {trail.map((crumb, index) => {
           const isLast = index === trail.length - 1;
