@@ -11,10 +11,18 @@ import {
   sampleDownloads,
   sampleNotices,
 } from "../../../db/sample-data";
+import { getSql } from "../db";
+import {
+  hasDatabase,
+  isLaunchedWithoutDatabase,
+  MISSING_DATABASE_MESSAGE,
+} from "../env";
 import { createMemorySource } from "./memory";
+import { createSqlSource } from "./sql";
 import type {
   DataSource,
   DownloadGroup,
+  DownloadSearchResult,
   NoticeListItem,
   NoticeSlug,
   NoticesPage,
@@ -25,8 +33,16 @@ export type * from "./types";
 
 let warned = false;
 
-/** Until Phase 4 connects the database, everything comes from the sample rows. */
+/**
+ * The database when DATABASE_URL is set. Without it, the sample rows, so that
+ * the site can be built and reviewed before the database exists (spec section
+ * 8.5). A launched site refuses to fall back to samples.
+ */
 function source(): DataSource {
+  if (hasDatabase()) return createSqlSource(getSql());
+
+  if (isLaunchedWithoutDatabase()) throw new Error(MISSING_DATABASE_MESSAGE);
+
   if (!warned) {
     warned = true;
     console.warn(
@@ -80,4 +96,18 @@ export async function getDownloadsByCategory(): Promise<DownloadGroup[]> {
   "use cache";
   cacheLife("content");
   return source().downloadsByCategory();
+}
+
+// Search runs on every request and is not cached (spec section 8.4).
+
+/** Published notices that match a query, best match first, up to 20. */
+export async function searchNotices(query: string): Promise<NoticeListItem[]> {
+  return source().searchNotices(query);
+}
+
+/** Published documents whose title holds the query, up to 20. */
+export async function searchDownloads(
+  query: string,
+): Promise<DownloadSearchResult[]> {
+  return source().searchDownloads(query);
 }

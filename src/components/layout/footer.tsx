@@ -15,10 +15,14 @@ const heading = "text-nav text-footer-text";
 const footerLink =
   "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline";
 
-/** The year changes once a year, so it is worked out once a day at most. */
+/**
+ * The year changes once a year, so it is worked out once a day at most. It is
+ * kept for 30 days, like the notices, so that the footer never shortens how
+ * long a page stays available when the database cannot be reached.
+ */
 async function CopyrightYear() {
   "use cache";
-  cacheLife("days");
+  cacheLife({ stale: 3600, revalidate: 86400, expire: 2592000 });
   return nairobiYear(new Date());
 }
 

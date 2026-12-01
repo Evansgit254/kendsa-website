@@ -198,9 +198,12 @@ export const sampleNotices: NoticeRow[] = [
   }),
   notice(8, {
     slug: "sample-event-notice",
-    title: "Sample notice: an event",
+    title: "Sample notice: an event with a poster",
     category: "Event",
-    summary: "A sample notice in the Event category.",
+    summary:
+      "A sample notice whose attachment is an image, shown under the text.",
+    attachment_url: "/downloads/sample-poster.png",
+    attachment_label: "Sample poster",
     published_at: "2026-10-20T10:00:00+03:00",
   }),
   notice(9, {

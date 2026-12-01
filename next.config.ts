@@ -1,4 +1,14 @@
 import type { NextConfig } from "next";
+import {
+  isLaunchedWithoutDatabase,
+  MISSING_DATABASE_MESSAGE,
+} from "./src/lib/env";
+
+// A launched site must never show sample data (spec section 8.5), so the build
+// stops here if it would.
+if (isLaunchedWithoutDatabase()) {
+  throw new Error(MISSING_DATABASE_MESSAGE);
+}
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -12,6 +22,12 @@ const nextConfig: NextConfig = {
       revalidate: 600,
       expire: 60 * 60 * 24 * 30,
     },
+  },
+  async redirects() {
+    return [
+      // Page 1 of the notices list is the list itself (spec section 4).
+      { source: "/news/page/1", destination: "/news", permanent: true },
+    ];
   },
   turbopack: {
     rules: {
