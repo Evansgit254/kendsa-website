@@ -1,0 +1,406 @@
+# Build plan
+
+The order of work for the client website. `docs/PROJECT_SPEC.md` says what to build and `CLAUDE.md`
+holds the standing rules.
+
+Each phase lists the spec sections to read, the tasks, the checks, and a **Stop and report** line.
+Tasks marked **Evans** need a person, because they involve accounts, sign-ins, keys or the client.
+Everything else is for Claude Code.
+
+## How to run this plan
+
+For Evans.
+
+1. Unzip `kendsa-website.zip`. The `kendsa-website` folder it creates is the project folder. It holds `CLAUDE.md` and a `docs` folder with the spec, this plan, the logo and the client's posters.
+2. Open the project folder in VS Code and start Claude Code there.
+3. Paste the kick-off prompt. Read the answer before any code is written.
+4. For each phase, start a new Claude Code conversation and paste the phase prompt. A new conversation per phase keeps the instructions and the phase in focus.
+5. At every **Stop and report**, look at the site yourself, on your machine or on the Vercel link, before going on.
+
+**Kick-off prompt**
+
+> Read CLAUDE.md, docs/PROJECT_SPEC.md and docs/BUILD_PLAN.md in full. Do not write any code yet. Tell me in your own words what we are building and what we are not building. List anything that is unclear, contradictory or missing. Then say what you need from me before Phase 1.
+
+**Phase prompt**
+
+> Do Phase N of docs/BUILD_PLAN.md and nothing beyond it. Read the spec sections the phase lists before you write code. Tick tasks off in the plan as you finish them, run the checks, commit, and stop at "Stop and report" with what you built, how I can view it, and what you need from me.
+
+**Change prompt**, for use after a client review
+
+> The client asked for these changes: (list them). Check each one against docs/PROJECT_SPEC.md and tell me which are inside the agreed scope and which are not. Do not change anything yet.
+
+**Friday update prompt**
+
+> From the progress log in docs/BUILD_PLAN.md, draft a short progress update for the client: what was done this week, what comes next week, and anything we need from them. Plain language, no technical terms.
+
+## Client milestones
+
+| Date | Milestone | Reached at the end of |
+| - | - | - |
+| Fri 11 Dec 2026 | Design approved | Phase 3 |
+| Thu 24 Dec 2026 | Staging site ready for review | Phase 7 |
+| 25 Dec 2026 to 3 Jan 2027 | Holiday break | |
+| Fri 8 Jan 2027 | Testing complete and client approval | Phase 8 |
+| Fri 15 Jan 2027 | Website goes live | Phase 9 |
+| Mon 15 Mar 2027 | Free support ends; handover | Phase 10 |
+
+The build can run ahead of these dates. The dates are the latest the client should see each stage.
+
+---
+
+## Phase 0: Before any code
+
+All **Evans**. None of this blocks Phase 1 except the first two items.
+
+- [x] Node.js (current LTS) and Git are installed. `node -v` shows 20.9 or newer
+- [x] A GitHub account is ready. Optional: the GitHub CLI is installed and signed in with `gh auth login`
+- [ ] Decide which accounts will hold the project until handover (spec section 14, D5)
+- [ ] Take the reference screenshots listed in Appendix B and save them in `docs/reference/`
+- [ ] Start collecting the content in Appendix A from the client
+
+---
+
+## Phase 1: Project set-up and GitHub
+
+Spec sections: 4, 11.4, 13. Also the Stack, Commands and Layout parts of `CLAUDE.md`.
+
+- [ ] Scaffold with `npx create-next-app@latest`, choosing TypeScript, Tailwind CSS, ESLint, the App Router, a `src/` directory, the import alias `@/*` and npm. Say no to the React Compiler. The folder already holds `CLAUDE.md` and `docs/`. If the tool refuses a folder that is not empty, scaffold into a temporary sub-folder, move everything up one level including dotfiles, and delete the sub-folder
+- [ ] Keep this project's `CLAUDE.md`. Keep the `AGENTS.md` that the scaffold writes. Add a first line to `CLAUDE.md` containing only `@AGENTS.md`, so the Next.js docs rule loads in every session. If the scaffold wrote its own `CLAUDE.md`, discard that one
+- [ ] Read the index of `node_modules/next/dist/docs/`. Record the installed versions of Next.js, React and Tailwind under "Decisions made"
+- [ ] Add Prettier with Tailwind class sorting, Vitest, Playwright and `@axe-core/playwright`
+- [ ] Add the npm scripts named in `CLAUDE.md`. `check` runs lint, typecheck, unit tests and build, in that order
+- [ ] Create `.env.example` with every name in spec section 13, a comment for each and no values
+- [ ] Make `.gitignore` cover `.env*` except `.env.example`, and `docs/reference/`
+- [ ] Create the folders in the Layout part of `CLAUDE.md`
+- [ ] Create the content files in `src/content/` with the shapes in spec section 7. Fill in what is known so far and use `[[TODO: ...]]` placeholders for the rest. Write `scripts/content-check`
+- [ ] Add the indexing switch from spec section 11.4, so the first deployment is already hidden from search engines
+- [ ] Write `README.md`: what the project is, how to run it, where the docs are
+- [ ] Add `.github/workflows/ci.yml`: on every push and pull request, install, then run `npm run check`
+- [ ] Run `git init` and make the first commit
+- [ ] **Evans:** create a private GitHub repository named for the client, for example `kendsa-website`, and push `main`. Either create it on github.com and give Claude the address, or approve `gh repo create <name> --private --source=. --remote=origin --push`
+- [ ] **Evans:** in Vercel, create a project by importing the GitHub repository. Use a Pro team for the client's live site, because Vercel's Hobby plan is for personal, non-commercial use
+
+Checks:
+
+- `npm run check` passes locally and the CI run on GitHub is green
+- The Vercel address shows the starter page
+- `/robots.txt` on the Vercel address disallows everything
+
+**Stop and report.**
+
+---
+
+## Phase 2: Design system and site shell
+
+Spec sections: 5, 6.9, 10.
+
+- [ ] Study the screenshots in `docs/reference/` for spacing and proportions. Settle every *check screenshots* note in the spec sections for this phase and record what you found under "Decisions made". If the folder is empty, tell Evans and build from the written description
+- [ ] Put the colour tokens for both themes in `src/app/globals.css` and map them into Tailwind
+- [ ] Copy `docs/kendsa-logo.png` to `public/brand/logo.png`. From it, generate the sizes the header and footer need, the favicon and the app icons (spec section 9.2)
+- [ ] Load the typeface through `next/font` and set the type scale and spacing
+- [ ] Build the interface components in spec section 10.4, including the image component with placeholder images
+- [ ] Build the shell: skip link, top bar, main header with logo, search form and navigation, mobile menu, quick-links row, breadcrumbs and footer
+- [ ] Build dark mode: the switch, remembering the choice, and no flash on load
+- [ ] Create every route in spec section 4 as a page with only its page header, so the navigation can be followed end to end
+- [ ] Build `/styleguide`
+- [ ] Unit tests for the navigation helpers
+- [ ] End-to-end tests: the menu and submenus by mouse and by keyboard, the mobile menu at 390px, the theme switch, and axe on `/styleguide` in both themes
+
+Checks:
+
+- Tab through the header at 1280px and at 390px. Every control can be reached, opened and closed
+- No sideways scrolling at 360px on any route
+- `npm run check` and `npm run test:e2e` pass
+
+**Stop and report.** Evans compares the shell with the screenshots in `docs/reference/` and notes any layout differences to fix.
+
+---
+
+## Phase 3: Home and Services, then the design review
+
+Spec sections: 6.1, 6.3, 7, 8.5.
+
+- [ ] Study the home page screenshots in `docs/reference/` and settle the *check screenshots* notes in spec section 6.1
+- [ ] Create `src/lib/data/` with the functions in spec section 8.3, returning sample data only for now (spec section 8.5)
+- [ ] Build the nine home page sections, one component each, in the order of spec section 6.1
+- [ ] Build the Services page
+- [ ] Put the content recorded in spec sections 7.1 and 7.2, and anything else Evans has supplied, into `src/content/`. Leave `[[TODO: ...]]` placeholders for the rest
+- [ ] Save Playwright screenshots of Home and Services at 390px and 1440px, in both themes, to a gitignored folder for Evans to review
+- [ ] End-to-end tests: all nine sections render, each service card lands on its block on the Services page, and axe passes on both pages in both themes
+
+Checks:
+
+- Sections that are hidden when their content is empty do hide, and leave no gap
+- The hero photo is the only image loaded with priority
+- `npm run check` and `npm run test:e2e` pass
+
+**Stop and report: design review.**
+
+- [ ] **Evans:** show the client Home, Services and `/styleguide` on the Vercel address, on a phone and a computer. Settle decisions D2, D3 and D6 in spec section 14, and get the client's answer on the colours in spec section 10.2
+- [ ] Apply the client's changes. Up to two rounds are included. Record each round in the progress log
+- [ ] **Evans:** get the client's approval in writing, by Fri 11 Dec 2026
+
+---
+
+## Phase 4: Database, News & Notices and Downloads
+
+Spec sections: 6.4, 6.5, 8, 9.3.
+
+- [ ] **Evans:** add a Neon database to the Vercel project from the Vercel Marketplace. Choose the free plan. Choose the region on offer that is nearest to Kenya, and set the Vercel project's function region to the same place. Switch off the optional extras, Auth and Realtime, because the site does not use them
+- [ ] **Evans:** run `vercel link`, then `vercel env pull .env.local`. If a variable is stored as Sensitive it cannot be pulled, so copy the two connection strings from the Neon console into `.env.local` by hand
+- [ ] Write `db/migrations/001_init.sql` from spec section 8.2, with both triggers
+- [ ] Write the migration runner and `db/seed.sql`, and wire up `db:migrate` and `db:seed`
+- [ ] Write `db/migrations/002_conference_notices.sql`, which adds the two conference notices in spec section 7.2 as published rows
+- [ ] Replace the sample-only data functions with real queries. Keep the sample fallback and the production guard from spec section 8.5
+- [ ] Apply the caching in spec section 8.4 and record the approach under "Decisions made"
+- [ ] Build `/news`, `/news/page/[page]` and `/news/[slug]`
+- [ ] Switch the home page's latest notices to the database
+- [ ] Build `/downloads`
+- [ ] Unit tests: excerpt, date format, pagination arithmetic and the mapping of rows to types
+- [ ] End-to-end tests: from the listing to a notice and back, pagination, an unknown slug, and documents grouped by category
+- [ ] **Evans:** say when to run `npm run db:migrate` and `npm run db:seed` against the database
+
+Checks:
+
+- A row added in the Neon console appears on the site within 10 minutes, with no deployment
+- A row with `is_published` false never appears, and neither does a notice dated in the future
+- Without `DATABASE_URL`, the site builds and shows sample data. On a production deployment without it, the build fails
+- `npm run check` and `npm run test:e2e` pass
+
+**Stop and report.**
+
+---
+
+## Phase 5: About Us, Contact Us and Search
+
+Spec sections: 6.2, 6.6, 6.7, 6.8.
+
+- [ ] Build the About Us page
+- [ ] Build the Contact Us page
+- [ ] Build the search index for pages and services, and the search queries for notices and documents
+- [ ] Build `/search`
+- [ ] Build the not-found and error pages
+- [ ] Unit tests for the query clean-up and the page index
+- [ ] End-to-end tests: a search that finds a page, a notice and a document; a search that finds nothing; a one-character query; the not-found page
+
+Checks:
+
+- The header search works with JavaScript switched off
+- A query containing quotes, percent signs or SQL keywords returns results or nothing, and never an error
+- `npm run check` and `npm run test:e2e` pass
+
+**Stop and report.**
+
+---
+
+## Phase 6: Search engines, analytics, accessibility and performance
+
+Spec sections: 11, 12.
+
+- [ ] Page titles, descriptions, canonical URLs and share images (spec section 11.1)
+- [ ] Structured data (spec section 11.2)
+- [ ] Sitemap, and a final check of the indexing switch (spec sections 11.3 and 11.4)
+- [ ] Analytics loading rule and the Search Console verification tag (spec section 11.5)
+- [ ] Response headers (spec section 12.4)
+- [ ] Run axe on every route in both themes and fix every serious or critical issue
+- [ ] Run Lighthouse on Home, the News listing and one notice, and fix what keeps a score under target
+- [ ] Run `npm audit` and resolve high and critical issues
+
+Checks:
+
+- Every target in spec sections 12.1 and 12.2 is met. Record the Lighthouse scores in the progress log
+- Viewing the page source of a notice shows its own title, description and share image
+- `npm run check` and `npm run test:e2e` pass
+
+**Stop and report.**
+
+---
+
+## Phase 7: Staging ready for the client
+
+Spec sections: 9, 13. Target: Thu 24 Dec 2026.
+
+- [ ] **Evans:** create the Cloudinary account and add `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to Vercel and to `.env.local`
+- [ ] **Evans:** upload the client's photos to Cloudinary and give Claude their public IDs
+- [ ] **Evans:** upload the two posters in `docs/client-material/` to Cloudinary and set each as the attachment of its notice, in the Neon console
+- [ ] **Evans:** if documents will be served from Cloudinary, switch on "Allow delivery of PDF and ZIP files" in its Security settings (spec section 9.3)
+- [ ] Replace placeholder images with the Cloudinary public IDs, and write `alt` text for each with Evans
+- [ ] Check the logo, the favicon and the share image on the Vercel address, with the device set to light and then to dark
+- [ ] Walk through every page at 360px, 768px and 1280px in both themes and fix what is off
+- [ ] **Evans:** send the client the Vercel address for review
+
+Checks:
+
+- No image request goes to the default Next.js optimiser for a Cloudinary photo
+- A PDF link on the Downloads page opens
+- `npm run check` and `npm run test:e2e` pass
+
+**Stop and report.**
+
+---
+
+## Phase 8: Final content and testing
+
+Spec sections: 7, 12.3. Dates: 4 to 8 Jan 2027.
+
+- [ ] Replace every remaining placeholder in `src/content/` with the client's final text
+- [ ] **Evans:** enter the client's other notices and its documents in the database. The two conference notices in spec section 7.2 went in during Phase 4
+- [ ] `npm run content:check` passes
+- [ ] Proofread every page against the text the client supplied
+- [ ] **Evans:** test by hand on an Android phone and an iPhone, and in Chrome, Edge, Firefox and Safari
+- [ ] Click every link in the header, footer and pages. Check every phone and email link
+- [ ] **Evans:** client review. One round of fixes is included
+- [ ] **Evans:** get the client's approval in writing, by Fri 8 Jan 2027
+
+**Stop and report.**
+
+---
+
+## Phase 9: Launch and handover
+
+Spec sections: 8.6, 11.4, 11.5, 14. Go-live: Fri 15 Jan 2027.
+
+Before the switch:
+
+- [ ] `npm run content:check` passes and no sample rows are left in the database
+- [ ] Decisions D4 and D7 in spec section 14 are settled
+- [ ] **Evans:** add the domain to the Vercel project and set the DNS records Vercel asks for at the domain registrar. Wait until the certificate is issued and the site loads over HTTPS on the domain
+
+The switch:
+
+- [ ] **Evans:** on the Production environment in Vercel, set `NEXT_PUBLIC_SITE_URL` to the final address and `ALLOW_INDEXING` to `true`, then redeploy
+- [ ] Check `/robots.txt` and `/sitemap.xml` on the live domain
+- [ ] **Evans:** verify the domain in Google Search Console and submit the sitemap
+- [ ] **Evans:** if analytics is going ahead, create the Google Analytics 4 property, set `NEXT_PUBLIC_GA_ID` and confirm visits are recorded
+- [ ] Check a share preview of the home page and of one notice
+
+Handover:
+
+- [ ] Write `docs/CLIENT_GUIDE.md`: how to add, edit and take down a notice and a document, how to replace a photo, and who to contact. Use screenshots of the client's own Neon and Cloudinary screens
+- [ ] **Evans:** hold the training session with the client and give them the guide as a PDF
+- [ ] Update `README.md` with the live address and how deployments work
+- [ ] Tag the release `v1.0.0`. From here on, every change goes through a branch and a pull request
+
+**Stop and report.**
+
+---
+
+## Phase 10: Support
+
+Until Mon 15 Mar 2027.
+
+For each request from the client:
+
+1. Check it against spec section 3. If it is outside the scope, tell Evans before doing anything
+2. Make a branch, make the change and open a pull request. Vercel builds a preview for it
+3. **Evans** reviews the preview and merges
+
+At the end of the support period:
+
+- [ ] Update the docs and the client guide so they match the site as it stands
+- [ ] **Evans:** transfer the repository and the accounts to the client. This is done by Evans, on his instruction, and not before
+
+---
+
+## Appendix A: Content to collect from the client
+
+For Evans. Tick each item as it arrives and pass it to Claude.
+
+Identity and brand:
+
+- [x] Full name and short name. Received 1 Dec 2026: Kenya Nutrition and Dietetics Students Association (KENDSA)
+- [x] Logo. Received 1 Dec 2026 as a PDF. The web version is `docs/kendsa-logo.png`
+- [ ] Confirmation of the name. The logo and posters say Kenya Nutrition and Dietetics Students Association, and the site uses that. The payment accounts on one poster say Association of Nutrition and Dietetics Students of Kenya
+- [ ] The original logo artwork, if the client has it. The centre of the PDF version is a small bitmap
+- [ ] Approval of the colours taken from the logo (spec section 10.2), or the client's own brand colours
+- [ ] Tagline and a one-sentence description
+- [ ] Domain name wanted, or access to an existing one
+
+Contact:
+
+- [x] Email address and one phone number. Received 1 Dec 2026, on the conference poster
+- [ ] Postal address and physical address, and a second phone number if there is one
+- [ ] Google Maps link for the office
+- [ ] Opening hours, if they want them shown
+- [x] Instagram handle, `@KENDSA`. Received 1 Dec 2026, in the conference announcement
+- [ ] Any other social media accounts
+
+Home page:
+
+- [ ] Hero headline, introduction and the two buttons
+- [ ] Hero photo, image band photo and its two-line tagline, and the values photo
+- [ ] The highlight callout: heading, one line of text and where its button goes
+- [ ] Three trust cards
+- [ ] Up to three featured links
+- [ ] Three values, each with a heading and one line
+
+Services:
+
+- [ ] Up to eight services, each with a title, a one-line summary, a description and a link if there is one
+
+About Us:
+
+- [ ] Who they are, their history and their mandate
+- [ ] Vision, mission and goal
+- [ ] Core values
+- [ ] Leadership: names, titles and photos, if they want this shown
+
+News and downloads:
+
+- [x] Two notices: the 2027 conference theme and the call for abstracts. Posters and announcement texts received 1 Dec 2026 (spec section 7.2)
+- [ ] At least one more notice, with its date, so the home page can show three
+- [ ] Documents and forms for the Downloads page, and the headings to group them under
+
+---
+
+## Appendix B: Reference screenshots
+
+For Evans. Save these in `docs/reference/`. They are for studying layout and are never committed or published.
+
+- [ ] Home page, full length, at desktop width and at phone width
+- [ ] Home page in dark mode at desktop width
+- [ ] Header with one submenu open
+- [ ] Mobile menu open
+- [ ] About, News listing, one notice, Downloads and Contact pages at desktop width
+- [ ] Footer at desktop width and at phone width
+
+---
+
+## Decisions made
+
+Claude adds a dated line here whenever it settles something the spec left open.
+
+- 2026-12-01: Colour tokens taken from the logo. The accent `#11a24a` is the green of its ring and the light-theme primary `#026b09` is the green of its map. Contrast was checked by calculation. Waiting for the client's approval at the design review.
+- 2026-12-01: The GitHub repository is https://github.com/Evansgit254/kendsa-website, under Evans's own account (D5, GitHub part). It was empty at kick-off. Evans approved it being public during development, which publishes the docs and the client's posters with the code.
+- 2026-12-01: The production guard in spec section 8.5 is added in Phase 4, when the database is connected. Until then `main` deploys to Vercel's Production environment with sample data, so the site for the Phase 3 design review still builds.
+- 2026-12-01: Each inner page's title, one-line introduction and description live in a new `src/content/pages.ts`, because the shapes in spec section 7 have no place for them. Phase 1 adds it and updates spec section 7 in the same commit.
+- 2026-12-01: Phase 1 adds every npm script except `db:migrate` and `db:seed`. Phase 4 adds those with the runner they call.
+- 2026-12-01: The footer's Instagram icon is Instagram's own glyph as one inline SVG, because interface icon sets no longer carry brand logos.
+- 2026-12-01: The footer button gets its own style. The light-theme primary on the footer background is 2.98 to 1 and nearly disappears. Every text pairing in spec section 10.2 was rechecked and passes.
+- 2026-12-01: A submenu link to a section of a page is hidden when that section has no content, such as History when `about` has no history.
+- 2026-12-01: Notice pages are built in Phase 4, so at the Phase 3 design review the notice links open placeholder pages. Evans tells the client that only Home and Services are under review.
+- 2026-12-01: Before installing `next-cloudinary` in Phase 2, check that it supports the installed Next.js version. If it does not, ask Evans.
+- 2026-12-01: The client's spellings in the conference sub-themes, such as "Personalized" and "Mobilization", are kept as supplied, because they are official titles.
+
+## Waiting on Evans or the client
+
+Claude keeps this list current: what is needed, who from, and which task it blocks.
+
+- Sign Git in to GitHub on this machine, from Evans: run `gh auth login` and choose HTTPS and "Authenticate Git with your GitHub credentials". Blocks the push at the end of Phase 1
+- Which Vercel account or team holds the project, Hobby or Pro, and who pays, from Evans (spec section 14, D5). The client may also need a seat to reach the Neon console (spec section 8.6). Blocks the last task of Phase 1
+- Whether Contact Us becomes a sixth top-level menu item, from Evans. The spec's default keeps it in the About Us submenu. Needed by Phase 2
+- The official form of the conference theme, from the client. The spec has "Climate-Resilient" and "Future-Ready", and both posters have no hyphens. Needed by Phase 4
+- The dates the two conference announcements were first posted, from the client. Recommended, because otherwise both notices carry the date Phase 4 runs, which is neither the announcement date nor launch day. Needed by Phase 4
+- Whether the client has an office, and where the Contact page's map image comes from, from Evans and the client. Google's Static Maps needs a key and a billing account; an OpenStreetMap image needs a credit line. If there is no office, the address and map fields in spec section 7 become optional. Needed by Phase 5
+- How readers who cannot see the call for abstracts poster get the payment details, from Evans. Suggested: Evans copies them from the client's own text into the notice in the Neon console in Phase 7. Claude never types them
+- Content for the design review, from the client, by about 8 Dec 2026: hero text, the list of services and a few photos. Without them the design is approved on placeholders
+- Confirmation of the association's name, from the client (spec section 14, D9). Needed before final wording (Phase 8)
+- Approval of the colours in spec section 10.2, from the client. Due at the design review (Phase 3)
+- Whether to go live before 15 January 2027, from Evans and the client (spec section 14, D8). The call for abstracts closes 15 days after the agreed date
+
+## Progress log
+
+One dated line per session: what was finished and what comes next.
+
+- 2026-12-01: Spec and build plan written. Client confirmed as KENDSA; logo received and prepared as `docs/kendsa-logo.png`; two conference posters and their announcement texts received and recorded in spec section 7.2. No code yet. Next: Phase 0 and Phase 1.
+- 2026-12-01: Kick-off review. Posters checked against spec section 7.2 and matched, apart from the hyphens in the theme; colour contrasts rechecked. Open questions moved to "Waiting on Evans or the client" and defaults to "Decisions made". Evans created the GitHub repository; it is public and empty. No code yet. Next: Phase 1.

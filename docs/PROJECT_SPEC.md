@@ -1,0 +1,907 @@
+# Project specification
+
+| | |
+| - | - |
+| Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
+| Spec version | 1.3, 1 December 2026. Adds the client's name, logo, colours, contacts and first two notices |
+| Scope source | Signed proposal, version 1.1, 30 November 2026 |
+| Developer | Evans |
+
+This file says what to build. `docs/BUILD_PLAN.md` gives the order of work. `CLAUDE.md` holds the
+rules that apply to every task. If this file and the code disagree, fix one of them in the same commit.
+
+## 1. Summary
+
+The client is the Kenya Nutrition and Dietetics Students Association (KENDSA). It wants a website with
+the structure and features of kndi.institute, the site of the Kenya Nutritionists and Dieticians
+Institute (KNDI), under its own name, branding and content.
+
+KENDSA and KNDI are different organisations whose names look alike. In these documents KENDSA is
+always the client and KNDI is always the owner of the reference site.
+
+The site has six pages, a header with site search and a dark mode switch, news and notices that the
+client can update without a developer, and a page of documents to download. It is built with
+Next.js, hosted on Vercel, and uses a Neon Postgres database and Cloudinary for images.
+
+Client milestones:
+
+| Date | Milestone |
+| - | - |
+| Mon 30 Nov 2026 | Project start |
+| Fri 11 Dec 2026 | Design approved: Home and Services, on phone and desktop |
+| Thu 24 Dec 2026 | Staging site ready for the client's review |
+| 25 Dec 2026 to 3 Jan 2027 | Holiday break |
+| Fri 8 Jan 2027 | Testing complete and client approval |
+| Fri 15 Jan 2027 | Website goes live |
+| Mon 15 Mar 2027 | Free support ends; handover |
+
+## 2. Using the reference site
+
+kndi.institute is a reference for layout and features. KENDSA is a different organisation, and a
+visitor must never be able to mistake one site for the other.
+
+**Carry over:** page structure, the order and layout of sections, navigation behaviour, and the
+features listed in section 3.1.
+
+**Do not carry over:**
+
+- The reference organisation's name, logo, photos, documents, domain or metadata
+- Its wording, including headings, taglines and button labels
+- Its list of services, its statistics, or anything it says about itself, such as legal status, mandate or powers
+- Its colours as a brand identity. The site uses KENDSA's own colours, taken from its logo (section 10.2)
+- Its HTML, CSS or JavaScript. All code is written fresh
+
+Everything the site says about the client comes from content Evans supplies, held in `src/content/`
+and the database. Section 7.1 lists what has arrived so far. Where content has not arrived,
+use a `[[TODO: ...]]` placeholder that says what is needed. Do not fill gaps with invented facts.
+
+Sections 5 and 6 describe the reference layout from a review on 30 November and 1 December 2026.
+That review read the pages as text, so structure and order are reliable but spacing, colours, fonts
+and exact column layouts are not. Lines marked *check screenshots* need confirming against the
+images in `docs/reference/`.
+
+## 3. Scope
+
+### 3.1 Included
+
+Pages:
+
+| # | Page | Main content |
+| - | - | - |
+| 1 | Home | Hero with calls to action, image band, highlight callout, services grid, trust cards, latest notices, featured links, values section, contact call to action |
+| 2 | About Us | Who the client is, history, mandate, vision and mission |
+| 3 | Services | The client's services, each with a short description and a link |
+| 4 | News & Notices | A listing page and a page for each notice, managed from the database |
+| 5 | Downloads | Documents and forms for visitors to download |
+| 6 | Contact Us | Phone, email, postal and physical address, and a map |
+
+Features:
+
+- Responsive design for phones, tablets and computers
+- Header with contact bar, logo, search and dropdown menu
+- Footer with quick links, contact details and social media links
+- Dark mode switch
+- Site search across pages, notices and downloads
+- News and notices stored in the database
+- Optimised images, delivered through Cloudinary
+- Search engine basics: titles, descriptions, share previews and sitemap
+- Google Search Console and Google Analytics set-up
+- HTTPS
+- Vercel hosting, Neon database and domain connection
+- Handover: account access, a training session and a short written guide
+
+### 3.2 Not included
+
+- Admin dashboard or any sign-in. Content is edited in the Neon console (section 8.6)
+- Online services portal: registration, licence renewal, practitioner or business look-ups
+- Payments of any kind, including M-Pesa
+- Contact, enquiry or application forms
+- Email newsletter sign-up
+- Inner pages beyond the six, such as governance, departments or programme pages
+- Comments, user accounts, a rich-text editor, or more than one language
+
+Each of these is an optional extra in the proposal and is quoted separately. If Evans asks for one,
+update this spec before building it.
+
+### 3.3 Limits agreed with the client
+
+- Up to six pages. Search results, the not-found page and the style guide do not count
+- Up to two rounds of design revisions
+- One round of fixes after testing
+- Support until 15 March 2027 covers things that do not work as agreed, and small text and image edits
+
+## 4. Site map and routes
+
+| Route | Page | Content comes from |
+| - | - | - |
+| `/` | Home | `src/content/` and the three latest notices |
+| `/about` | About Us | `src/content/about.ts` |
+| `/services` | Services | `src/content/services.ts` |
+| `/news` and `/news/page/[page]` | News & Notices listing | Database |
+| `/news/[slug]` | A single notice | Database |
+| `/downloads` | Downloads | Database |
+| `/contact` | Contact Us | `src/content/site.ts` |
+| `/search?q=` | Search results | Content files and database |
+| `/styleguide` | Style guide for design review. Not linked from the site | Design tokens |
+| `/sitemap.xml`, `/robots.txt` | Generated | Routes and database |
+
+Rules:
+
+- Lowercase, hyphenated URLs with no trailing slash
+- `/news/page/1` redirects to `/news`. The slug `page` is reserved and cannot be used for a notice
+- Any other address shows the not-found page (section 6.8)
+
+## 5. Site shell
+
+The shell is everything shared between pages.
+
+### 5.1 Order of elements
+
+Skip link, top bar, main header, quick-links row, then the page, then the footer. Inner pages start
+with breadcrumbs and a page header.
+
+### 5.2 Top bar
+
+*Reference:* two phone links, one email link and a dark mode switch.
+
+- Up to two phone numbers and one email address from `site`, as `tel:` and `mailto:` links with icons
+- Theme switch at the far end (section 5.7)
+- Below 640px, show the phone and email as icons with accessible names, and keep the switch
+
+### 5.3 Main header and navigation
+
+*Reference:* logo at the left linking to the home page; a search field with a button; six primary
+navigation items, four of which open a submenu when clicked. Navigation labels are in capitals.
+
+- The logo from `public/brand/` (section 9.2), 48px high from 1024px and 40px below that, with "KENDSA" set as text beside it. From 1024px the full name sits under "KENDSA" in smaller text, as on the client's own posters. Logo and text link to the home page
+- Search form: a `GET` form to `/search` with one field named `q`. It works without JavaScript
+- Navigation from `mainNav` in `src/content/navigation.ts`. Default items: Home, About Us (menu), Services (menu), News & Notices, Downloads
+- Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). Services holds one link per service (`/services#slug`) and All Services
+- A submenu opens from a button with `aria-expanded` and `aria-controls`. It closes on Escape, on a click outside, and when focus leaves it. Only one is open at a time
+- The current page's link carries `aria-current="page"`
+- Below 1024px the navigation collapses behind a menu button. The panel that opens holds the search form, the navigation with submenus as accordions, and the quick links. It closes on Escape and after a link is followed
+
+### 5.4 Quick-links row
+
+*Reference:* a slim row of four shortcut links under the header. *Check screenshots* for whether
+it shows at every width.
+
+- Up to four links from `quickLinks`. Defaults: Services, News & Notices, Downloads, Contact Us
+- Scrolls sideways on narrow screens instead of wrapping
+
+### 5.5 Breadcrumbs and page header
+
+*Reference:* inner pages open with a breadcrumb trail and the page title.
+
+- Breadcrumbs in a `nav` labelled "Breadcrumb". The last item is plain text with `aria-current="page"`
+- One H1 per page, with an optional one-line introduction under it
+
+### 5.6 Footer
+
+*Reference:* a brand block with logo, tagline, a short description, one button and three links
+marked with arrows; a list of eight links; a list of three links; and a contact block. Below
+them, a bar with the copyright line and a back-to-top link. *Check screenshots* for the column
+arrangement.
+
+Four columns at 1024px and above, two at 640px, one below:
+
+1. Brand: logo, `site.tagline`, `site.description`, the `footer.cta` button, up to three `footer.featuredLinks` with arrow icons, and social media icons when `site.socials` has entries
+2. First link list: a heading and up to eight links
+3. Second link list: a heading and up to three links
+4. Get in touch: physical address, phone numbers, email and postal address
+
+The bottom bar shows the copyright symbol, the current year and `site.name`, and a "Back to top"
+link. Hide any block whose content is empty. External links open in a new tab and say so to
+screen readers.
+
+### 5.7 Dark mode
+
+- A switch in the top bar that names the mode it will change to
+- The first visit follows the device setting. A choice made with the switch is remembered on that device
+- The right theme is applied before the page paints, with no flash of the other one
+- Every token in section 10.2 has a dark value. Photos and the logo are the same in both themes
+
+## 6. Pages
+
+### 6.1 Home
+
+Nine sections in this order. Each takes its wording from `src/content/home.ts` unless stated.
+
+| # | Section | Reference pattern | Build |
+| - | - | - | - |
+| 1 | Hero | Large headline, short introduction and two buttons to internal pages. It appears to be a split layout with a photo. *Check screenshots* | H1, introduction of up to 40 words, a primary and a secondary button. Photo beside the text from 1024px, under it below that. Load this photo with priority |
+| 2 | Image band | Full-width photo carrying a two-line tagline, the first line in italics and the second in bold | Photo with a dark overlay so the text passes contrast. About 21:9 on desktop and 4:3 on phones |
+| 3 | Highlight callout | One heading, a line of text and one button, which opens one of the organisation's online services | Tinted panel. The link may be internal or external. Hidden when `home.callout` is `null` |
+| 4 | Services grid | A heading phrased as a question, then eight cards in four columns and two rows. Each card has a number from 01 to 08, a title and one line of text, and the whole card is a link. No icons or photos | Cards from the first eight entries in `services`. Each links to `/services#slug`. Four columns from 1024px, two from 640px, one below. With five or six services, use three columns |
+| 5 | Trust cards | Three numbered cards, each with a title, short text and a button | Three cards from `home.trust`. Three columns from 768px |
+| 6 | Latest notices | Three cards showing date, linked title and a "read" link. The first is labelled as the newest. A link leads to the full list | The three newest published notices from the database. "View all notices" goes to `/news`. Hidden when there are none |
+| 7 | Featured links | Three columns, each with a small label, title, subtitle, description and one or two links, mostly to the organisation's other websites | Up to three items from `home.featured`. Hidden when it is `null` |
+| 8 | Values | Full-width photo with a caption band, then three numbered cards with a heading and one line each, and one button | From `home.values`. The button goes to `/about` |
+| 9 | Contact call to action | Heading, short text and one button that starts an email | The button is a `mailto:` link to `site.email`. Show the main phone number as a link beside it |
+
+"Read notice" links include the notice title for screen readers, so no two links on the page have the same accessible name.
+
+### 6.2 About Us
+
+*Reference:* a long, single-column text page: history, mandate, a numbered list of functions,
+then vision, mission and goal as three short blocks, a list of core values, and two profile cards
+with a photo, name and title. Several blocks are repeated on the reference page. Do not repeat them.
+
+- Page header, then sections from `src/content/about.ts` in this order: introduction, history (`#history`), mandate (`#mandate`), functions as a numbered list, vision, mission and goal, core values, leadership
+- A section with no content is not rendered
+- Body text is Markdown, set at a comfortable reading width of about 70 characters
+- Vision, mission and goal sit side by side from 768px
+- Leadership is a grid of cards with a photo, name and title
+- Ends with a link to Contact Us
+
+### 6.3 Services
+
+The reference site has no single services page. Its services grid links to separate inner pages,
+which are outside this scope. This page takes their place.
+
+- Page header with a one-line introduction
+- One block per entry in `services`, in order, each with its number (matching the home grid), title, description, an optional bullet list, and an optional link
+- Each block has `id` equal to its slug, and enough scroll margin that the header does not cover it
+- From 1024px, a side list of links to the services that stays in view while the page scrolls. Below that width, a jump menu at the top instead
+
+### 6.4 News & Notices
+
+**Listing** at `/news`
+
+*Reference:* breadcrumb, title and a one-line introduction, then a single column of ten rows per
+page. Each row has the date, a short label naming the kind of post, the title as a link and a
+truncated excerpt. No thumbnails, authors or tags. Numbered pagination with a next link.
+
+- Each row: date, category label, title as an H2 link, excerpt
+- The excerpt is `summary` when set. Otherwise it is the first 160 characters of the body as plain text, cut at a word boundary, with an ellipsis
+- Ten rows per page. Page 1 is `/news` and later pages are `/news/page/2` and so on. A page number past the end shows the not-found page
+- Pagination with previous, numbered pages with long runs collapsed, and next, in a `nav` labelled "Pagination"
+- With no notices, show one line saying there are none yet
+
+**Single notice** at `/news/[slug]`
+
+- Breadcrumb: Home, News & Notices, the notice title
+- H1 title, then the date and category
+- Body rendered from Markdown: headings, paragraphs, lists, links, bold, italics and tables. Raw HTML in the body is not rendered
+- A download button when `attachment_url` is set, labelled with `attachment_label` or "Download attachment"
+- When the attachment is an image, also show it under the body, no wider than the text, with `attachment_label` as its alternative text
+- Links to the previous and next notices, and back to the listing
+- An unknown, unpublished or future-dated slug shows the not-found page
+
+### 6.5 Downloads
+
+*Reference:* breadcrumb, title and a one-line introduction, then about fifty documents grouped
+under bold headings. Each document is a plain text link showing only its title. Most are PDFs.
+There is no filter or pagination.
+
+- Page header with a one-line introduction
+- One section per category that has published documents, ordered by `sort_order` then name
+- Each document: its title as a link, followed by the file type and size when known, for example "PDF, 240 KB"
+- Links open in a new tab
+- With more than four categories, add a jump list of category names at the top
+- With no documents, show one line saying there are none yet
+
+### 6.6 Contact Us
+
+*Reference:* two blocks, one for the physical address and one for contact details (postal address,
+telephone, and email as a link), and a small map image that opens Google Maps. No contact form
+and no opening hours. A sidebar of recent posts on the reference page is a leftover of its
+platform and is not copied.
+
+- Page header
+- "Visit us": the physical address
+- "Contact details": postal address, phone numbers as `tel:` links, email as a `mailto:` link, and opening hours when `site.hours` is set
+- Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map
+- No form
+
+### 6.7 Search
+
+- Results page at `/search?q=`, reached from the header form
+- Trim the query and limit it to 80 characters. Under two characters, show the form with a prompt
+- Results in three groups, each with a count: Pages, Notices, Documents
+  - Pages: matches against an index built from the content files, covering each page's title and description and each service's title and summary
+  - Notices: Postgres full-text search on title, summary and body, published rows only, best match first, up to 20
+  - Documents: match on title, published rows only, up to 20
+- Each result shows a linked title and a line of context. Notices also show their date
+- No results: say so, and offer links to News & Notices, Downloads and Contact Us
+- The page is never indexed by search engines
+
+### 6.8 Not found and errors
+
+- Not-found page: a short message, the search form, and links to Home, News & Notices and Contact Us
+- Error page: a short apology and a retry button. Never show a stack trace or database message to visitors
+
+### 6.9 Style guide
+
+`/styleguide` shows the colour tokens, type scale, buttons, links, cards, numbered cards, the page
+header, pagination and the search field, in both themes. It exists for the client's design review
+and for checking changes. It is never indexed and is not linked from the site.
+
+## 7. Content files
+
+All client wording, links and image IDs live in `src/content/`. The shapes below are the starting
+point. They may be refined in code, as long as this section is updated in the same commit.
+
+```ts
+// Shared
+type Link = { label: string; href: string };   // a site path, a full URL, a mailto: or a tel: link
+type Img = { id: string; alt: string };        // Cloudinary public ID, or a path under /placeholders
+
+// site.ts exports `site`, of type Site
+type Site = {
+  name: string;                 // full name of the organisation
+  shortName: string;            // short name or acronym, used in page titles
+  tagline: string;
+  description: string;          // one sentence, used by search engines and the footer
+  phones: string[];             // one or two
+  email: string;
+  physicalAddress: string[];    // one entry per line
+  postalAddress: string;
+  hours?: string;
+  mapUrl: string;               // Google Maps link
+  mapImage: Img;
+  socials: { platform: "facebook" | "x" | "instagram" | "linkedin" | "youtube" | "tiktok"; href: string }[];
+};
+
+// navigation.ts exports `mainNav: NavItem[]`, `quickLinks: Link[]` (up to 4) and `footer: Footer`
+type NavItem = Link | { label: string; children: Link[] };
+type Footer = {
+  cta: Link;
+  featuredLinks: Link[];        // up to 3
+  columns: [{ heading: string; links: Link[] }, { heading: string; links: Link[] }];
+};
+
+// home.ts exports `home`, of type Home
+type Home = {
+  hero: { headline: string; intro: string; primary: Link; secondary: Link; image: Img };
+  band: { lineOne: string; lineTwo: string; image: Img };
+  callout: { heading: string; text: string; link: Link } | null;
+  servicesHeading: string;
+  trust: { heading: string; cards: { title: string; text: string; link: Link }[] };
+  noticesHeading: string;
+  featured: {
+    heading: string;
+    items: { label: string; title: string; subtitle?: string; text: string; links: Link[] }[];
+  } | null;
+  values: { heading: string; image: Img; caption: string; cards: { title: string; text: string }[]; link: Link };
+  cta: { heading: string; text: string; buttonLabel: string };
+};
+
+// services.ts exports `services: Service[]`
+type Service = {
+  slug: string;
+  title: string;
+  summary: string;              // one line, for the home grid and search
+  description: string;          // Markdown
+  points?: string[];
+  link?: Link;
+};
+
+// about.ts exports `about`, of type About
+type About = {
+  intro: string;                                                // Markdown
+  sections: { id: string; heading: string; body: string }[];    // history, mandate
+  functions?: string[];
+  statements: { vision?: string; mission?: string; goal?: string };
+  values?: { label: string; text: string }[];
+  leadership?: { name: string; title: string; image: Img }[];
+};
+
+// ui.ts exports generic interface labels such as "Search", "Read notice", "Back to top" and "Menu"
+```
+
+### 7.1 Known so far
+
+From the client's logo and the heading of its conference poster, received on 1 December 2026:
+
+- `site.name` is "Kenya Nutrition and Dietetics Students Association". The poster writes it with "and"; the lettering inside the logo uses an ampersand
+- `site.shortName` is "KENDSA"
+
+From the client's two conference posters and the announcement texts that went out with them, received the same day:
+
+- `site.email` is `kendsaofficial@gmail.com`. The announcement gives it for enquiries and for abstract submissions
+- `site.phones` holds one number, `+254 733 973 038`, which the announcement writes as 0733 973 038
+- `site.socials` holds one entry: Instagram, handle `@KENDSA`, link `https://www.instagram.com/kendsa/`. Evans checks that the link opens the association's profile
+
+One poster gives the name on the association's payment accounts as "Association of Nutrition and
+Dietetics Students of Kenya". The site uses the name above, which is the one on the logo and the
+posters, unless Evans says otherwise (section 14, D9). Everything not listed here or in section 7.2
+is still a placeholder.
+
+### 7.2 The 2027 conference
+
+The client has announced its 2027 conference twice: first the theme, then a call for abstracts.
+Each announcement is a poster with a short text. They are the first real content for the site. The
+poster files are in `docs/client-material/`. The facts:
+
+| | |
+| - | - |
+| Event | The 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027 |
+| Dates | 3 and 4 March 2027 |
+| Venue | Kisii University, also named as the collaborating institution |
+| Theme | Nutrition in Transition: Advancing Climate-Resilient Food Systems, Precision Therapeutics, Sustainable Financing, and Future-Ready Practice |
+| Abstract submission deadline | 30 January 2027 |
+| Notification of acceptance | 20 February 2027 |
+| Full paper submission | 27 February 2027 |
+| Abstract submission fee | Students KES 200, professionals KES 1,000 |
+| Condition | Every abstract must come with proof of payment: an M-Pesa or Equity Bank confirmation message |
+| Enquiries and submissions | `kendsaofficial@gmail.com`, 0733 973 038, and Instagram `@KENDSA` |
+
+Sub-themes, in the poster's wording:
+
+1. Climate Resilient Food Systems and Sustainable Agri-Nutrition
+2. Precision Nutrition, Nutrigenomics and Personalized Care
+3. Metabolic Therapeutics, Pharmacology and Medical Nutrition Therapy
+4. Nutrition Financing, Domestic Resource Mobilization and Health Economics
+5. Food Environment Reform, Ultra Processed Foods and Regulatory Policy
+6. Professional Readiness for Future Nutrition Practice
+
+**The notices.** Each announcement becomes a notice. The texts below are the client's own, with
+the emoji and hashtags removed, the shouted capitals lowered and the sub-themes added from the
+poster. The client's posts place the ampersand in the event's name in different spots, so the site
+uses one form throughout. Phase 4 writes both as `db/migrations/002_conference_notices.sql`,
+published and in the category "Conference", so the staging site shows them. The client checks them
+at the staging review.
+
+Each notice is dated the day it goes onto the site, with the theme notice set one minute earlier so
+that the call for abstracts lists first. If the client wants the original announcement dates shown,
+Evans supplies them.
+
+**Notice 1: the theme.**
+
+- Title: Theme announced for the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027
+- Slug: `conference-theme-2027`
+- Summary: The theme of the 2027 conference is Nutrition in Transition. The conference is at Kisii University on 3 and 4 March 2027.
+- Attachment: `docs/client-material/conference-theme-poster.jpg`, labelled "Conference theme poster". Evans uploads it in Phase 7
+- Body:
+
+```markdown
+The wait is over! The theme is here!
+
+The future of food, nutrition and dietetics is evolving—and we are ready to be part of the
+conversation!
+
+The 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027 is officially
+unveiling its theme:
+
+> Nutrition in Transition: Advancing Climate-Resilient Food Systems, Precision Therapeutics,
+> Sustainable Financing, and Future-Ready Practice
+
+From resilient food systems and personalized nutrition to metabolic therapeutics, nutrition
+financing, food policy and the future of our profession, this year's conference brings together
+six powerful subthemes shaping the next frontier of nutrition and dietetics.
+
+- **Venue:** Kisii University
+- **Conference:** 3 and 4 March 2027
+
+## Sub-themes
+
+1. Climate Resilient Food Systems and Sustainable Agri-Nutrition
+2. Precision Nutrition, Nutrigenomics and Personalized Care
+3. Metabolic Therapeutics, Pharmacology and Medical Nutrition Therapy
+4. Nutrition Financing, Domestic Resource Mobilization and Health Economics
+5. Food Environment Reform, Ultra Processed Foods and Regulatory Policy
+6. Professional Readiness for Future Nutrition Practice
+
+The conversations we start today. The innovations we champion tomorrow. The future we transform
+together.
+
+Save the date, spread the word, and get ready to research, innovate and transform!
+
+## Contact
+
+- Email: kendsaofficial@gmail.com
+- Phone: 0733 973 038
+```
+
+The theme poster misspells two words in the sub-themes. The list above uses the spellings from the
+call for abstracts poster.
+
+**Notice 2: the call for abstracts.**
+
+- Title: Call for abstracts: 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027
+- Slug: `call-for-abstracts-2027`
+- Summary: Abstracts are invited for the conference at Kisii University on 3 and 4 March 2027. The submission deadline is 30 January 2027.
+- Attachment: `docs/client-material/call-for-abstracts-poster.jpg`, labelled "Call for abstracts poster". Evans uploads it in Phase 7
+- Body:
+
+```markdown
+Do you have research, innovative ideas, or evidence-based insights that can shape the future of
+food and nutrition? This is your opportunity to share your work.
+
+The 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027 invites students,
+researchers, nutrition professionals and practitioners to submit abstracts under the theme:
+
+> Nutrition in Transition: Advancing Climate-Resilient Food Systems, Precision Therapeutics,
+> Sustainable Financing, and Future-Ready Practice
+
+Explore our six sub-themes, showcase your research, exchange knowledge and contribute to
+conversations shaping the future of nutrition and dietetics.
+
+- **Venue:** Kisii University
+- **Conference:** 3 and 4 March 2027
+
+## Sub-themes
+
+1. Climate Resilient Food Systems and Sustainable Agri-Nutrition
+2. Precision Nutrition, Nutrigenomics and Personalized Care
+3. Metabolic Therapeutics, Pharmacology and Medical Nutrition Therapy
+4. Nutrition Financing, Domestic Resource Mobilization and Health Economics
+5. Food Environment Reform, Ultra Processed Foods and Regulatory Policy
+6. Professional Readiness for Future Nutrition Practice
+
+## Important dates
+
+- Abstract submission deadline: 30 January 2027
+- Notification of acceptance: 20 February 2027
+- Full paper submission: 27 February 2027
+
+## Abstract submission fees
+
+- Students: KES 200
+- Professionals: KES 1,000
+
+All abstract submissions must be accompanied by proof of payment (an M-Pesa or Equity Bank
+confirmation message). Payment details are on the conference poster.
+
+## Enquiries and submissions
+
+- Email: kendsaofficial@gmail.com
+- Phone: 0733 973 038
+- Instagram: @KENDSA
+
+Don't just attend the conversation. Contribute to it!
+
+Research. Innovate. Transform.
+```
+
+The sentence "Payment details are on the conference poster" was added for the website and is not
+in the client's text.
+
+**The home page.** Until the client says otherwise, `home.callout` is:
+
+- Heading: Call for abstracts is now open
+- Text: Share your research at the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards, Kisii University, 3 and 4 March 2027. Abstracts close on 30 January 2027.
+- Link: "Read the call for abstracts", to `/news/call-for-abstracts-2027`
+
+After 30 January 2027 that callout is out of date. Evans decides with the client whether it then
+points to information about the conference or is hidden.
+
+**Payment details.** The call for abstracts poster carries the M-Pesa and bank details for the fee.
+The announcement text does not, so the notice sends readers to the poster. Do not type those details into code,
+content files or these docs, because a mistyped account number sends people's money to the wrong
+place.
+
+Taking submissions or payments on the site is outside the scope (section 3.2).
+
+### 7.3 Placeholders
+
+- Text the client has not supplied is written as `[[TODO: what is needed]]`, for example `[[TODO: hero headline, up to 10 words]]`
+- `npm run content:check` lists every placeholder left in `src/content/` and exits with an error if there are any. It must pass before launch
+- Placeholder images are plain, neutral shapes in `public/placeholders/`. Do not use stock photos of people, and do not use images from the reference site
+
+## 8. Database
+
+### 8.1 Set-up
+
+Neon Postgres, added to the Vercel project from the Vercel Marketplace, on the free plan to start.
+The integration adds the connection strings to the Vercel project (section 13). The optional
+extras offered during set-up, such as Auth and Realtime, are not needed.
+
+Queries use `@neondatabase/serverless`. There is no ORM. Schema changes are numbered SQL files in
+`db/migrations/`, applied by `npm run db:migrate` over the direct connection and recorded in a
+`schema_migrations` table so each file runs once.
+
+### 8.2 Tables
+
+```sql
+-- db/migrations/001_init.sql
+create table notices (
+  id               bigint generated always as identity primary key,
+  slug             text not null unique,
+  title            text not null,
+  category         text not null default 'Notice',
+  summary          text,
+  body             text not null,                      -- Markdown
+  attachment_url   text,
+  attachment_label text,
+  published_at     timestamptz not null default now(),
+  is_published     boolean not null default false,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now(),
+  search           tsvector generated always as (
+                     setweight(to_tsvector('english', coalesce(title, '')), 'A') ||
+                     setweight(to_tsvector('english', coalesce(summary, '')), 'B') ||
+                     setweight(to_tsvector('english', coalesce(body, '')), 'C')
+                   ) stored
+);
+create index notices_listing_idx on notices (published_at desc) where is_published;
+create index notices_search_idx on notices using gin (search);
+
+create table download_categories (
+  id         bigint generated always as identity primary key,
+  name       text not null unique,
+  sort_order integer not null default 0
+);
+
+create table downloads (
+  id           bigint generated always as identity primary key,
+  category_id  bigint not null references download_categories (id),
+  title        text not null,
+  file_url     text not null,                          -- full URL, or a path such as /downloads/form.pdf
+  file_type    text,                                   -- 'PDF', 'DOCX', 'XLSX'
+  file_size_kb integer,
+  sort_order   integer not null default 0,
+  is_published boolean not null default false,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+create index downloads_category_idx on downloads (category_id, sort_order, title);
+```
+
+Also in the first migration:
+
+- A trigger that fills an empty `notices.slug` from the title, in lowercase with hyphens, and adds a number when that slug is taken. It never changes a slug that is already set, so a published address never moves. It rejects the slug `page`
+- A trigger that sets `updated_at` on every update, on `notices` and `downloads`
+
+What visitors can see:
+
+- A notice shows only when `is_published` is true and `published_at` is not in the future. A notice dated ahead appears by itself when its time comes
+- A download shows only when `is_published` is true
+- Notices are ordered newest first by `published_at`, then by `id`
+
+### 8.3 Data functions
+
+`src/lib/data/` is the only place that queries the database. It exports typed functions and
+nothing else touches SQL:
+
+| Function | Returns |
+| - | - |
+| `getLatestNotices(limit)` | The newest published notices, for the home page |
+| `getNoticesPage(page, pageSize)` | One page of the listing, with the total count |
+| `getNoticeBySlug(slug)` | One notice with its previous and next neighbours, or `null` |
+| `getAllNoticeSlugs()` | For the sitemap |
+| `getDownloadsByCategory()` | Categories in order, each with its published documents |
+| `searchNotices(query)` and `searchDownloads(query)` | Search results for section 6.7 |
+
+Every query is parameterised. Rows are mapped to plain TypeScript types before they leave this folder.
+
+### 8.4 Caching
+
+- Pages that read the database are prerendered and served from cache. They refresh in the background no more than every 10 minutes, with no redeploy
+- A notice the client adds therefore appears within about 10 minutes
+- Use the caching approach that the installed Next.js version recommends, and read its bundled docs first. Record the choice under "Decisions made" in the build plan
+- Search results are rendered on each request and are not cached
+
+Neon's free plan pauses the database after a few minutes without queries, and the first query after
+a pause is slower. Caching keeps that delay away from ordinary page views.
+
+### 8.5 Working without a database
+
+- When `DATABASE_URL` is not set, the data functions return the sample rows in `db/sample-data.ts` and log one warning. This lets the site be built and reviewed before the database exists, and lets the build run in CI
+- Sample rows are plainly samples, with titles such as "Sample notice: office closure dates". They never say anything that could pass as a real statement by the client
+- The fallback data also holds the two real notices in section 7.2, so the home page callout has a page to open before the database exists
+- On a production deployment a missing `DATABASE_URL` is an error that fails the build. Sample data is never served there
+
+### 8.6 How the client updates content
+
+There is no admin dashboard. The client, or Evans during the support period, edits rows in the Neon
+console, which opens from the database's page under Storage in the Vercel project.
+
+- Add a notice: add a row to `notices` with a title, body and date, then set `is_published` to true
+- Add a document: upload the file (section 9.3), then add a row to `downloads` with its title, category and `file_url`, and set `is_published` to true
+- Take something down: set `is_published` to false
+
+`docs/CLIENT_GUIDE.md`, written in Phase 9, explains these steps with screenshots.
+
+## 9. Images and documents
+
+### 9.1 Photos
+
+- Photos are stored in Cloudinary and referenced in content by public ID
+- One image component in `src/components/ui/` renders them through `next-cloudinary`, so Cloudinary resizes and compresses them for each screen. Do not also send them through the default Next.js image optimiser
+- The same component renders files under `/placeholders` with the standard Next.js image component, so pages work before Cloudinary is set up
+- Every image has a width and height or a fixed aspect ratio, so the page does not jump as it loads
+- Only the hero photo loads with priority. All others load lazily
+- Suggested Cloudinary folders: `site/` for page photos, `people/` for leadership, `downloads/` for documents
+
+### 9.2 Logo and icons
+
+- KENDSA's logo is a round badge: a green ring carrying the full name, around a black disc with a green map of Kenya, with the short name at the foot
+- The master file is `docs/kendsa-logo.png`: 1024 by 1024px, transparent outside the badge. It was made from the PDF the client supplied. Phase 2 copies it to `public/brand/logo.png` and generates the smaller sizes the site needs
+- Use the logo as supplied. Do not redraw, recolour or crop it, and do not add effects to it
+- The same file is used on light and dark backgrounds. On a dark background its black outer line disappears and the green ring remains, which is acceptable
+- The centre of the badge is a small bitmap in the client's file, so the logo looks soft when shown large. Keep it at 200px wide or less. Ask Evans for the original artwork if a larger size is ever needed
+- Leave clear space around the logo of at least a tenth of its width
+- The lettering inside the badge cannot be read below about 120px wide. Wherever the logo is smaller than that, set "KENDSA" as text beside it
+- Favicon and app icons are generated from the same file
+- Interface icons come from one icon set and are used only for search, menu, arrows, the theme switch, phone, email, map pin and file
+
+### 9.3 Documents
+
+- Upload documents to the `downloads/` folder in Cloudinary and put the delivery URL in `downloads.file_url`
+- Free Cloudinary accounts block delivery of PDF and ZIP files by default. Evans has to switch on "Allow delivery of PDF and ZIP files" in the account's Security settings before any PDF link will work
+- For a small, fixed set of files, `public/downloads/` in the repository is an acceptable alternative. Then `file_url` is a path such as `/downloads/form.pdf`
+
+## 10. Design system
+
+### 10.1 What carries over from the reference
+
+- Navigation labels in capitals
+- Large, bold headings over lighter body text
+- Two-digit numbers on cards where other sites would use icons
+- Full-width photo bands with text laid over them
+- Generous white space and cards with thin borders
+- A dark footer
+
+*Check screenshots* for spacing, proportions and the look of buttons and cards.
+
+### 10.2 Colour tokens
+
+Colours are CSS variables in `src/app/globals.css`, mapped into Tailwind. Components use the roles,
+never the values.
+
+KENDSA's colours are green, black and white. The values below were taken from the logo on
+1 December 2026: the accent is the green of the logo's ring, and the light-theme primary is the
+green of its map. The client's own posters use a pale green background, dark green headings and
+black labels with white text, and this palette follows the same lines. It is a proposal for the
+design review and the client has not approved it yet.
+
+| Token | Role | Light | Dark |
+| - | - | - | - |
+| `--color-bg` | Page background | `#ffffff` | `#0a0f0c` |
+| `--color-surface` | Tinted panels and cards | `#f3f7f4` | `#121a15` |
+| `--color-text` | Body text and headings | `#0e1410` | `#e9f0ea` |
+| `--color-text-muted` | Secondary text | `#4c5a51` | `#a2b2a7` |
+| `--color-border` | Card and divider lines | `#d4dfd7` | `#24322a` |
+| `--color-primary` | Buttons and links | `#026b09` | `#3ccb74` |
+| `--color-on-primary` | Text on primary | `#ffffff` | `#04130a` |
+| `--color-accent` | The logo's green. Card numbers, chips, decorative lines and large fills | `#11a24a` | `#11a24a` |
+| `--color-on-accent` | Text on the accent | `#04130a` | `#04130a` |
+| `--color-footer-bg` | Footer background | `#050807` | `#050807` |
+| `--color-footer-text` | Footer text and links | `#e8efe9` | `#e8efe9` |
+
+Rules that keep text readable:
+
+- The accent green is too light for small text on a light background. Use it for text only at 28px and larger, such as card numbers. For smaller text use the primary colour
+- Text on the accent is `--color-on-accent`. White on the accent is allowed only at 24px and larger, as in the logo
+- Links in the footer use `--color-footer-text`. The light-theme primary is too dark to read on the footer
+
+Every pairing in the table was checked by calculation. Text pairings reach at least 4.5 to 1 and
+the large card numbers at least 3 to 1, in both themes. After any colour change, the accessibility
+tests must report no contrast failures in either theme.
+
+### 10.3 Type and spacing
+
+- One sans-serif family, loaded through `next/font` so it is served from the site itself. Weights 400, 600 and 700. The family is chosen at the design review (section 14, D2)
+- Sizes: H1 from 2rem on phones to 3.25rem on desktop; H2 from 1.75rem to 2.25rem; H3 from 1.25rem to 1.5rem; body 1rem with 1.6 line height; small text 0.875rem
+- Navigation labels: 0.8125rem, capitals, slightly letter-spaced
+- Content width up to 1200px, with side padding of 16px on phones, 24px on tablets and 32px on desktop
+- Vertical space between sections: 48px on phones and 80px on desktop
+- Corner radius: 8px on cards, 6px on buttons and fields
+- Breakpoints are Tailwind's defaults: 640, 768, 1024 and 1280px
+
+### 10.4 Components
+
+| Component | Notes |
+| - | - |
+| Button | Primary (filled), secondary (outline) and text link with arrow. Hover, active, focus and disabled states |
+| Card | Surface background and a thin border. Lifts slightly on hover when the whole card is a link |
+| Numbered card | Card with a two-digit number in the accent colour, 28px or larger, set in tabular figures |
+| Chip | Small label such as "Latest": accent background with `--color-on-accent` text |
+| Page header | Breadcrumbs, H1 and an optional introduction |
+| Prose | Styles for rendered Markdown: headings, lists, links, tables, quotes |
+| Pagination | See section 6.4 |
+| Image | See section 9.1 |
+| Search field | Label for screen readers, text field and button |
+
+Every interactive element has a visible focus ring. Movement is slight, and is removed for visitors
+who have asked their device to reduce motion.
+
+## 11. Search engines, sharing and analytics
+
+### 11.1 Metadata
+
+- Page titles follow the pattern "Page name | `site.shortName`". The home page uses `site.name` and the tagline
+- Each page has its own description. Notices use `summary` or the excerpt
+- Canonical URLs are built from `NEXT_PUBLIC_SITE_URL`
+- Share previews for Open Graph and X: a default image with the logo and the organisation's name on the footer colour, and for notices an image carrying the notice title
+
+### 11.2 Structured data
+
+- Home: `Organization`, built from `site`
+- Inner pages: `BreadcrumbList`
+- Notices: `NewsArticle` with headline and dates
+
+### 11.3 Sitemap
+
+`/sitemap.xml` lists the six pages and every published notice. It leaves out `/search` and `/styleguide`.
+
+### 11.4 Indexing switch
+
+The site is reachable on a Vercel address long before launch, so search engines are kept out until
+launch day.
+
+- When `ALLOW_INDEXING` is anything other than `true`, `robots.txt` disallows everything and every page carries a `noindex` instruction
+- When it is `true`, pages are indexable, except `/search` and `/styleguide`, which never are
+- It is set to `true` on the Production environment only, on launch day
+
+### 11.5 Analytics
+
+- Google Analytics 4 loads only when `NEXT_PUBLIC_GA_ID` is set and `ALLOW_INDEXING` is `true`, so staging visits are not counted
+- Load it the way the installed Next.js version's docs recommend for third-party scripts
+- Search Console is verified with a DNS record where possible. Otherwise set `GOOGLE_SITE_VERIFICATION`, which adds the verification tag
+- See section 14, D4, on a consent notice
+
+## 12. Quality bar
+
+### 12.1 Performance
+
+- Lighthouse on a phone profile: 90 or more for Performance, and 95 or more for Accessibility, Best Practices and SEO, on Home, the News listing and one notice
+- Largest Contentful Paint within 2.5 seconds and Cumulative Layout Shift under 0.1 on those pages
+- JavaScript is sent to the browser only for interactive components
+
+### 12.2 Accessibility
+
+The target is WCAG 2.2 level AA.
+
+- Landmarks, one H1 per page and headings in order
+- A skip link as the first focusable element
+- Everything works by keyboard, with a visible focus ring
+- Menu and submenu buttons expose their open or closed state
+- Touch targets of at least 44 by 44px in the header and navigation
+- Text contrast of at least 4.5 to 1 in both themes
+- Links make sense out of context. File links name the file type, and links that open a new tab say so
+- The automated axe checks report no serious or critical issues on any route, in either theme
+
+### 12.3 Browsers and devices
+
+- Current Chrome, Edge, Firefox and Safari on desktop; Safari on iPhone; Chrome on Android
+- Widths from 360px to 1440px and above
+- Test by hand on at least one real Android phone and one iPhone before launch
+
+### 12.4 Security
+
+- Response headers on every route: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, and a `Permissions-Policy` that turns off camera, microphone and geolocation
+- Only variables whose names start with `NEXT_PUBLIC_` reach the browser. Connection strings never do
+- Markdown is rendered without raw HTML
+- Search input is trimmed, limited in length and passed as a query parameter, never joined into SQL
+- External links carry `rel="noopener noreferrer"`
+- `npm audit` shows no high or critical issues at each **Stop and report**
+
+### 12.5 When things fail
+
+- If the database cannot be reached, cached pages keep being served
+- If a search query fails, the search page shows a plain message and the rest of the site still works
+- Errors are logged on the server with enough detail to trace, and never shown to visitors
+
+## 13. Environment variables
+
+| Name | Set where | Used for |
+| - | - | - |
+| `DATABASE_URL` | Added to Vercel by the Neon integration; `.env.local` on Evans's machine | Pooled connection string. All queries from the site |
+| `DATABASE_URL_UNPOOLED` | Same | Direct connection string. Migrations and seeding only |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Vercel and `.env.local` | Cloudinary image delivery. Not a secret |
+| `NEXT_PUBLIC_SITE_URL` | Vercel and `.env.local` | Canonical URLs, sitemap and share previews. `http://localhost:3000` locally |
+| `ALLOW_INDEXING` | Vercel, Production only | `true` from launch day. See section 11.4 |
+| `NEXT_PUBLIC_GA_ID` | Vercel, Production only | Google Analytics 4 measurement ID. Optional |
+| `GOOGLE_SITE_VERIFICATION` | Vercel, Production only | Search Console verification tag. Optional |
+
+The Neon integration adds other variables too, such as the `PG*` set. The site does not use them.
+`.env.example` lists the names above with a comment each and no values.
+
+## 14. Open decisions
+
+These are Evans's to settle, mostly with the client. None of them blocks the start of the build.
+
+| # | Decision | Default until decided | Needed by |
+| - | - | - | - |
+| D1 | KENDSA's contact details and page content, and its approval of the colours in section 10.2. The name and logo arrived on 1 December 2026 | `[[TODO: ...]]` placeholders, and the colours taken from the logo | Design review for the colours; launch for the content |
+| D2 | Typeface | Inter | Design review |
+| D3 | Whether the header stays fixed while scrolling | It scrolls away | Design review |
+| D4 | Whether Google Analytics needs a consent notice. Kenya's Data Protection Act, 2019 applies to visitor data, so check before switching analytics on | Analytics off until decided | Launch |
+| D5 | Which accounts hold the project on Vercel, Neon, Cloudinary and Google until handover. A dedicated project email address makes handover simple | Evans's accounts | Phase 1 |
+| D6 | How many services the home grid shows. The reference shows eight | The first eight in `services` | Design review |
+| D7 | The domain name | The Vercel address | Launch |
+| D8 | Whether to go live earlier than planned. The call for abstracts in section 7.2 closes on 30 January 2027, 15 days after the agreed go-live date | Go live on 15 January 2027 as agreed | Design review |
+| D9 | Confirm the association's name with the client. Its logo and posters use one name and its payment accounts another (section 7.1) | The name on the logo and posters | Design review |
