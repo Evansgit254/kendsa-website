@@ -10,19 +10,19 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { AdminUser } from "@/lib/data/admin";
+import { LOGIN_PATH, SESSION_COOKIE, SESSION_COOKIE_PATH } from "./cookie";
 import { UNUSABLE_HASH, verifyPassword } from "./password";
 import { adminStore, hasDatabase } from "./store";
 
-const COOKIE_NAME = "kendsa_admin_session";
-/** The cookie goes to the dashboard only, never to the public pages. */
-const COOKIE_PATH = "/admin";
+const COOKIE_NAME = SESSION_COOKIE;
+const COOKIE_PATH = SESSION_COOKIE_PATH;
 const SESSION_DAYS = 7;
 
 const LOCK_MINUTES = 15;
 const MAX_FAILURES_PER_EMAIL = 5;
 const MAX_FAILURES_PER_NETWORK = 20;
 
-export const LOGIN_PATH = "/admin/login";
+export { LOGIN_PATH };
 
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");

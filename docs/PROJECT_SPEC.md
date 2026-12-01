@@ -977,6 +977,7 @@ It uses the site's design tokens and works at 360px, in both themes, and by keyb
 - Signing in creates a random session token. The browser holds it in a cookie that scripts cannot read, that is sent only over HTTPS on the live site, and that is sent only to `/admin`. The database holds a SHA-256 hash of the token, so a copy of the database cannot be used to sign in. A session ends after 7 days, at sign-out, or when the password changes
 - After 5 failed attempts for one email address, or 20 from one network address, in 15 minutes, sign-in is refused for the rest of that time. The message never says whether the email address exists
 - Every admin page and every Server Action checks the session itself, on the server, before it reads or changes anything. A layout check alone is not relied on
+- In front of that, `src/proxy.ts` answers any request to `/admin` that carries no session cookie with a redirect to the sign-in page, before a page starts to render. It only looks at whether the cookie is there, so it is a convenience and not the protection
 - No auth library or outside service is used. The session code follows the bundled Next.js authentication guide
 
 ### 15.4 Page content in the database

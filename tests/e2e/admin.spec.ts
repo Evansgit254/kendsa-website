@@ -43,6 +43,43 @@ test.describe("signing in", () => {
     });
   }
 
+  for (const route of adminRoutes) {
+    test(`${route} answers a request with no session with a redirect and nothing else`, async ({
+      request,
+    }) => {
+      const response = await request.get(route, { maxRedirects: 0 });
+      expect(response.status()).toBe(307);
+      expect(response.headers().location).toMatch(/\/admin\/login$/);
+    });
+
+    test(`${route} shows nothing of the dashboard to a made-up session`, async ({
+      request,
+    }) => {
+      const response = await request.get(route, {
+        headers: { cookie: "kendsa_admin_session=made-up-token" },
+        maxRedirects: 0,
+      });
+      const body = await response.text();
+      // The page's own title is in the answer, as it is for any page. Nothing
+      // from inside the dashboard is: not its bar, its lists or its forms.
+      for (const wording of [
+        "Sign out",
+        "Signed in as",
+        testOfficer.name,
+        "Welcome,",
+        "Sample notice",
+        "Add category",
+        "Built-in draft",
+        'name="title"',
+        'name="data"',
+        'name="current"',
+      ]) {
+        expect(body, wording).not.toContain(wording);
+      }
+      expect(body).toContain("/admin/login");
+    });
+  }
+
   test("the sign-in page is never indexed", async ({ page }) => {
     await page.goto("/admin/login");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
