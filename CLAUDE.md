@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # KENDSA website
 
 A six-page website for the Kenya Nutrition and Dietetics Students Association (KENDSA), built by Evans
