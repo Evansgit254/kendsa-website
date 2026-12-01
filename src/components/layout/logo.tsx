@@ -16,8 +16,6 @@ export function Logo() {
         alt=""
         width={48}
         height={48}
-        sizes="48px"
-        loading="eager"
         className="size-10 shrink-0 lg:size-12"
       />
       <span className="flex flex-col">

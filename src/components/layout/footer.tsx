@@ -59,7 +59,6 @@ export function Footer() {
               alt=""
               width={64}
               height={64}
-              sizes="64px"
               className="size-16 shrink-0"
             />
             <p className="text-2xl leading-tight font-bold tracking-tight">

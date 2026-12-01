@@ -30,7 +30,7 @@ test.describe("navigation at 1280px", () => {
     await expect(whoWeAre).toBeHidden();
 
     // A click outside closes it.
-    await page.getByRole("heading", { level: 1 }).click();
+    await page.mouse.click(1240, 560);
     await expect(services).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -215,6 +215,18 @@ test.describe("accessibility of the style guide", () => {
     test(`has no serious issues in the ${theme} theme`, async ({ page }) => {
       await gotoInTheme(page, "/styleguide", theme);
       await expectNoSeriousViolations(page);
+    });
+  }
+});
+
+test.describe("page structure", () => {
+  for (const route of staticRoutes) {
+    test(`${route} has one H1 and one main landmark`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole("main")).toHaveCount(1);
+      await expect(page.getByRole("banner")).toHaveCount(1);
+      await expect(page.getByRole("contentinfo")).toHaveCount(1);
     });
   }
 });

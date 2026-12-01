@@ -35,6 +35,15 @@ for (const theme of themes) {
     const page = await context.newPage();
     for (const route of routes) {
       await page.goto(route, { waitUntil: "networkidle" });
+      // Scroll to the foot and back, so images further down the page load.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) => setTimeout(resolve, 60));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
       const name =
         route === "/"
           ? "home"

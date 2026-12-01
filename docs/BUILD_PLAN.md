@@ -120,13 +120,13 @@ Checks:
 
 Spec sections: 6.1, 6.3, 7, 8.5.
 
-- [ ] Study the home page screenshots in `docs/reference/` and settle the *check screenshots* notes in spec section 6.1
-- [ ] Create `src/lib/data/` with the functions in spec section 8.3, returning sample data only for now (spec section 8.5)
-- [ ] Build the nine home page sections, one component each, in the order of spec section 6.1
-- [ ] Build the Services page
-- [ ] Put the content recorded in spec sections 7.1 and 7.2, and anything else Evans has supplied, into `src/content/`. Leave `[[TODO: ...]]` placeholders for the rest
-- [ ] Save Playwright screenshots of Home and Services at 390px and 1440px, in both themes, to a gitignored folder for Evans to review
-- [ ] End-to-end tests: all nine sections render, each service card lands on its block on the Services page, and axe passes on both pages in both themes
+- [ ] Study the home page screenshots in `docs/reference/` and settle the *check screenshots* notes in spec section 6.1. Not done: the folder is empty, so the page was built from the written description
+- [x] Create `src/lib/data/` with the functions in spec section 8.3, returning sample data only for now (spec section 8.5)
+- [x] Build the nine home page sections, one component each, in the order of spec section 6.1
+- [x] Build the Services page
+- [x] Put the content recorded in spec sections 7.1 and 7.2, and anything else Evans has supplied, into `src/content/`. Leave `[[TODO: ...]]` placeholders for the rest
+- [x] Save Playwright screenshots of Home and Services at 390px and 1440px, in both themes, to a gitignored folder for Evans to review. `node scripts/screenshots.mjs` writes them to `screenshots/`
+- [x] End-to-end tests: all nine sections render, each service card lands on its block on the Services page, and axe passes on both pages in both themes
 
 Checks:
 
@@ -400,6 +400,11 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: The logo sizes, favicon and app icons are made by `scripts/make-icons.mjs` from `docs/kendsa-logo.png`, using `sharp`. The iPhone icon puts the logo on white, because iOS paints clear areas black.
 - 2026-12-01: Markdown is rendered with `react-markdown` and `remark-gfm`, without raw HTML or images. A top-level heading in a body becomes an H2.
 - 2026-12-01: The theme switch keeps no state of its own: both labels and icons are in the page and the stylesheet shows the right one, so it is correct from the first paint.
+- 2026-12-01: The hero is a split layout, with the photo beside the text from 1024px, as the spec's description suggests. Not checked against the reference site.
+- 2026-12-01: The services grid has four columns for four, seven or eight services, three for three, five or six, and two for one or two, so that no card is left alone on a row.
+- 2026-12-01: A notice's `previous` neighbour is the one published before it and `next` the one after. The links are labelled "Older notice" and "Newer notice" so that the direction is clear.
+- 2026-12-01: On the Services page the jump menu below 1024px is a `details` element, closed until wanted, and works without JavaScript.
+- 2026-12-01: The logo is not preloaded. Only the hero photo is, as spec section 9.1 asks.
 
 ## Waiting on Evans or the client
 
@@ -425,3 +430,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: Kick-off review. Posters checked against spec section 7.2 and matched, apart from the hyphens in the theme; colour contrasts rechecked. Open questions moved to "Waiting on Evans or the client" and defaults to "Decisions made". Evans created the GitHub repository; it is public and empty. No code yet. Next: Phase 1.
 - 2026-12-01: Phase 1 built and committed on Evans's machine: scaffold, tooling and npm scripts, content files, indexing switch, README and CI workflow. `npm run check` and `npm run test:e2e` pass and `npm audit` reports nothing. Not pushed yet, because Git is not signed in to GitHub, so CI has not run and the Vercel project does not exist. Next: Evans signs in, the push, the Vercel project, then Phase 2.
 - 2026-12-01: Phase 1 pushed over SSH, which was already signed in to GitHub as the repository's owner. Phase 2 built: design tokens, interface components, the site shell with dark mode, the style guide, stub pages and 24 end-to-end tests. Built without reference screenshots. Next: Phase 3.
+- 2026-12-01: Phase 3 built: the data functions on sample data, the nine home page sections and the Services page, with 47 end-to-end tests passing. The design review with the client has not happened: it needs the Vercel address and Evans. Next: Phase 4.
