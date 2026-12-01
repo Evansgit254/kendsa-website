@@ -1,0 +1,11 @@
+.next
+node_modules
+package-lock.json
+next-env.d.ts
+test-results
+playwright-report
+public
+
+# Written by hand. AGENTS.md is also rewritten by `next dev`.
+*.md
+docs
