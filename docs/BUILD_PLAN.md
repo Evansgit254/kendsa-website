@@ -64,19 +64,19 @@ All **Evans**. None of this blocks Phase 1 except the first two items.
 
 Spec sections: 4, 11.4, 13. Also the Stack, Commands and Layout parts of `CLAUDE.md`.
 
-- [ ] Scaffold with `npx create-next-app@latest`, choosing TypeScript, Tailwind CSS, ESLint, the App Router, a `src/` directory, the import alias `@/*` and npm. Say no to the React Compiler. The folder already holds `CLAUDE.md` and `docs/`. If the tool refuses a folder that is not empty, scaffold into a temporary sub-folder, move everything up one level including dotfiles, and delete the sub-folder
-- [ ] Keep this project's `CLAUDE.md`. Keep the `AGENTS.md` that the scaffold writes. Add a first line to `CLAUDE.md` containing only `@AGENTS.md`, so the Next.js docs rule loads in every session. If the scaffold wrote its own `CLAUDE.md`, discard that one
-- [ ] Read the index of `node_modules/next/dist/docs/`. Record the installed versions of Next.js, React and Tailwind under "Decisions made"
-- [ ] Add Prettier with Tailwind class sorting, Vitest, Playwright and `@axe-core/playwright`
-- [ ] Add the npm scripts named in `CLAUDE.md`. `check` runs lint, typecheck, unit tests and build, in that order
-- [ ] Create `.env.example` with every name in spec section 13, a comment for each and no values
-- [ ] Make `.gitignore` cover `.env*` except `.env.example`, and `docs/reference/`
-- [ ] Create the folders in the Layout part of `CLAUDE.md`
-- [ ] Create the content files in `src/content/` with the shapes in spec section 7. Fill in what is known so far and use `[[TODO: ...]]` placeholders for the rest. Write `scripts/content-check`
-- [ ] Add the indexing switch from spec section 11.4, so the first deployment is already hidden from search engines
-- [ ] Write `README.md`: what the project is, how to run it, where the docs are
-- [ ] Add `.github/workflows/ci.yml`: on every push and pull request, install, then run `npm run check`
-- [ ] Run `git init` and make the first commit
+- [x] Scaffold with `npx create-next-app@latest`, choosing TypeScript, Tailwind CSS, ESLint, the App Router, a `src/` directory, the import alias `@/*` and npm. Say no to the React Compiler. The folder already holds `CLAUDE.md` and `docs/`. If the tool refuses a folder that is not empty, scaffold into a temporary sub-folder, move everything up one level including dotfiles, and delete the sub-folder
+- [x] Keep this project's `CLAUDE.md`. Keep the `AGENTS.md` that the scaffold writes. Add a first line to `CLAUDE.md` containing only `@AGENTS.md`, so the Next.js docs rule loads in every session. If the scaffold wrote its own `CLAUDE.md`, discard that one
+- [x] Read the index of `node_modules/next/dist/docs/`. Record the installed versions of Next.js, React and Tailwind under "Decisions made"
+- [x] Add Prettier with Tailwind class sorting, Vitest, Playwright and `@axe-core/playwright`
+- [x] Add the npm scripts named in `CLAUDE.md`. `check` runs lint, typecheck, unit tests and build, in that order. `db:migrate` and `db:seed` wait for Phase 4 (see "Decisions made")
+- [x] Create `.env.example` with every name in spec section 13, a comment for each and no values
+- [x] Make `.gitignore` cover `.env*` except `.env.example`, and `docs/reference/`
+- [x] Create the folders in the Layout part of `CLAUDE.md`
+- [x] Create the content files in `src/content/` with the shapes in spec section 7. Fill in what is known so far and use `[[TODO: ...]]` placeholders for the rest. Write `scripts/content-check`
+- [x] Add the indexing switch from spec section 11.4, so the first deployment is already hidden from search engines
+- [x] Write `README.md`: what the project is, how to run it, where the docs are
+- [x] Add `.github/workflows/ci.yml`: on every push and pull request, install, then run `npm run check`
+- [x] Run `git init` and make the first commit
 - [ ] **Evans:** create a private GitHub repository named for the client, for example `kendsa-website`, and push `main`. Either create it on github.com and give Claude the address, or approve `gh repo create <name> --private --source=. --remote=origin --push`
 - [ ] **Evans:** in Vercel, create a project by importing the GitHub repository. Use a Pro team for the client's live site, because Vercel's Hobby plan is for personal, non-commercial use
 
@@ -381,12 +381,23 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: Notice pages are built in Phase 4, so at the Phase 3 design review the notice links open placeholder pages. Evans tells the client that only Home and Services are under review.
 - 2026-12-01: Before installing `next-cloudinary` in Phase 2, check that it supports the installed Next.js version. If it does not, ask Evans.
 - 2026-12-01: The client's spellings in the conference sub-themes, such as "Personalized" and "Mobilization", are kept as supplied, because they are official titles.
+- 2026-12-01: Installed versions: Next.js 16.4.6, React 19.3.0, Tailwind CSS 4.3.3, TypeScript 5.9.3, Vitest 5.1.2 and Playwright 1.65.1. Tailwind runs through the `@tailwindcss/turbopack` loader that the scaffold set up, with no PostCSS config.
+- 2026-12-01: Cache Components and Partial Prefetching are on, as the scaffold's recommended defaults set them. This is the caching approach the installed Next.js recommends (spec section 8.4): cached data is marked with `use cache` and given a `cacheLife`. Phase 4 sets the lifetimes. From Phase 2 on, a Server Component that reads the current time or request data needs a cache directive or a Suspense boundary, so read `01-app/01-getting-started/08-caching.md` in the bundled docs before building the shell.
+- 2026-12-01: Node 22 is set in `package.json` and in CI, to match Evans's machine, and Vercel follows `package.json`. Node 22 reaches end of life on 30 April 2027, so move to the next LTS before handover.
+- 2026-12-01: `npm run lint` also checks formatting with Prettier. `npm run typecheck` runs `next typegen` first, because the scaffold's layout uses generated route types that a clean checkout does not have.
+- 2026-12-01: End-to-end tests run against a production build on port 3100 with `ALLOW_INDEXING` empty, so they do not collide with the dev server or depend on `.env.local`.
+- 2026-12-01: `content:check` counts placeholder images as well as `[[TODO: ...]]` text (spec section 7.3).
+- 2026-12-01: Sections the client may not want, such as the featured links, functions and leadership, start with placeholders so that they show at the design review. Set them to `null` or delete them when the client says no.
+- 2026-12-01: Claude wrote the interface labels in `ui.ts` and the introductions and descriptions of the News, Downloads, Contact and Search pages in `pages.ts`. They say nothing about the client beyond its name. The client checks them at the staging review.
+- 2026-12-01: Without `NEXT_PUBLIC_SITE_URL`, the site address falls back to Vercel's production address and then to localhost, so the variable need not be set on Vercel until launch.
+- 2026-12-01: When indexing is on, `robots.txt` allows everything. `/search` and `/styleguide` are kept out by their own noindex instruction, which a crawler can only read if it may fetch the page. Phase 6 adds the sitemap line.
+- 2026-12-01: The scaffold's starter page and its images in `public/` stay until Phase 2 replaces them.
 
 ## Waiting on Evans or the client
 
 Claude keeps this list current: what is needed, who from, and which task it blocks.
 
-- Sign Git in to GitHub on this machine, from Evans: run `gh auth login` and choose HTTPS and "Authenticate Git with your GitHub credentials". Blocks the push at the end of Phase 1
+- Sign Git in to GitHub on this machine, from Evans: run `gh auth login` and choose HTTPS and "Authenticate Git with your GitHub credentials". Phase 1 is committed on this machine but not pushed, so this blocks the push, the CI run and the Vercel import
 - Which Vercel account or team holds the project, Hobby or Pro, and who pays, from Evans (spec section 14, D5). The client may also need a seat to reach the Neon console (spec section 8.6). Blocks the last task of Phase 1
 - Whether Contact Us becomes a sixth top-level menu item, from Evans. The spec's default keeps it in the About Us submenu. Needed by Phase 2
 - The official form of the conference theme, from the client. The spec has "Climate-Resilient" and "Future-Ready", and both posters have no hyphens. Needed by Phase 4
@@ -404,3 +415,4 @@ One dated line per session: what was finished and what comes next.
 
 - 2026-12-01: Spec and build plan written. Client confirmed as KENDSA; logo received and prepared as `docs/kendsa-logo.png`; two conference posters and their announcement texts received and recorded in spec section 7.2. No code yet. Next: Phase 0 and Phase 1.
 - 2026-12-01: Kick-off review. Posters checked against spec section 7.2 and matched, apart from the hyphens in the theme; colour contrasts rechecked. Open questions moved to "Waiting on Evans or the client" and defaults to "Decisions made". Evans created the GitHub repository; it is public and empty. No code yet. Next: Phase 1.
+- 2026-12-01: Phase 1 built and committed on Evans's machine: scaffold, tooling and npm scripts, content files, indexing switch, README and CI workflow. `npm run check` and `npm run test:e2e` pass and `npm audit` reports nothing. Not pushed yet, because Git is not signed in to GitHub, so CI has not run and the Vercel project does not exist. Next: Evans signs in, the push, the Vercel project, then Phase 2.

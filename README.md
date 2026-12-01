@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KENDSA website
 
-## Getting Started
+The website of the Kenya Nutrition and Dietetics Students Association (KENDSA): six pages, with
+news and notices, documents to download, site search and a dark mode.
 
-First, run the development server:
+It is built with Next.js, Tailwind CSS, a Neon Postgres database and Cloudinary, and hosted on
+Vercel. The site is under construction and is hidden from search engines until launch.
+
+## Run it
+
+You need Node.js 22 and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No set-up is needed to run the site. To set environment variables, copy `.env.example` to
+`.env.local` and fill in the values there. `.env.local` is never committed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Commands
 
-## Learn More
+| Command | Does |
+| - | - |
+| `npm run dev` | Dev server on http://localhost:3000 |
+| `npm run check` | Lint, typecheck, unit tests and production build. Run it before every commit |
+| `npm run lint` | ESLint, and a Prettier formatting check |
+| `npm run format` | Formats the code with Prettier |
+| `npm run typecheck` | Generates the route types, then runs TypeScript |
+| `npm test` | Unit tests, with Vitest |
+| `npm run test:e2e` | End-to-end tests, with Playwright, against a production build on port 3100 |
+| `npm run content:check` | Lists the content the client has not supplied yet. Must pass before launch |
 
-To learn more about Next.js, take a look at the following resources:
+The first time you run the end-to-end tests, download their browser with
+`npx playwright install chromium`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | Holds |
+| - | - |
+| `src/app/` | Pages and routes |
+| `src/components/` | Layout, home page and interface components |
+| `src/content/` | All of the client's wording, links and image IDs |
+| `src/lib/` | Helpers. `src/lib/data/` is the only code that talks to the database |
+| `db/` | Database migrations and sample data |
+| `scripts/` | The scripts behind the npm commands |
+| `tests/` | Unit and end-to-end tests |
+| `docs/PROJECT_SPEC.md` | What the site is and how it should behave |
+| `docs/BUILD_PLAN.md` | The order of work, decisions made and the progress log |
+| `CLAUDE.md` | The rules every change follows |
 
-## Deploy on Vercel
+## Text that is still missing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Wording the client has not supplied is written as `[[TODO: what is needed]]` in `src/content/`, and
+shows on the site as written. `npm run content:check` lists every one.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+The `main` branch deploys to Vercel. GitHub Actions runs `npm run check` on every push and pull
+request.
