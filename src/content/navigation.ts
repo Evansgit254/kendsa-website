@@ -1,3 +1,4 @@
+import { about as aboutContent } from "./about";
 import { pages } from "./pages";
 import { services } from "./services";
 import type { Footer, Link, NavItem } from "./types";
@@ -9,13 +10,18 @@ const news: Link = { label: pages.news.title, href: "/news" };
 const downloads: Link = { label: pages.downloads.title, href: "/downloads" };
 const contact: Link = { label: pages.contact.title, href: "/contact" };
 
+// A link to a part of the About page only shows while that part has content.
+const hasHistory = aboutContent.sections.some(
+  (section) => section.id === "history" && section.body.trim() !== "",
+);
+
 export const mainNav: NavItem[] = [
   home,
   {
     label: about.label,
     children: [
       { label: "Who We Are", href: "/about" },
-      { label: "History", href: "/about#history" },
+      ...(hasHistory ? [{ label: "History", href: "/about#history" }] : []),
       contact,
     ],
   },

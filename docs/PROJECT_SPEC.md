@@ -159,6 +159,7 @@ navigation items, four of which open a submenu when clicked. Navigation labels a
 - Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). Services holds one link per service (`/services#slug`) and All Services
 - A submenu opens from a button with `aria-expanded` and `aria-controls`. It closes on Escape, on a click outside, and when focus leaves it. Only one is open at a time
 - The current page's link carries `aria-current="page"`
+- From 1024px the header has two rows: the logo and the search field, then the navigation. One row cannot hold all three at 1024px
 - Below 1024px the navigation collapses behind a menu button. The panel that opens holds the search form, the navigation with submenus as accordions, and the quick links. It closes on Escape and after a link is followed
 
 ### 5.4 Quick-links row
@@ -774,12 +775,15 @@ design review and the client has not approved it yet.
 | `--color-on-accent` | Text on the accent | `#04130a` | `#04130a` |
 | `--color-footer-bg` | Footer background | `#050807` | `#050807` |
 | `--color-footer-text` | Footer text and links | `#e8efe9` | `#e8efe9` |
+| `--color-focus` | Focus ring. The same green as the primary, except on the footer and top bar, where it takes the footer text colour | `#026b09` | `#3ccb74` |
 
 Rules that keep text readable:
 
 - The accent green is too light for small text on a light background. Use it for text only at 28px and larger, such as card numbers. For smaller text use the primary colour
 - Text on the accent is `--color-on-accent`. White on the accent is allowed only at 24px and larger, as in the logo
 - Links in the footer use `--color-footer-text`. The light-theme primary is too dark to read on the footer
+- The top bar uses the footer colours, so it is dark in both themes. Buttons on the footer use the accent with `--color-on-accent` text, because the light-theme primary nearly disappears there (2.98 to 1)
+- Form fields are outlined in `--color-text-muted`, because `--color-border` is too faint to mark the edge of a control
 
 Every pairing in the table was checked by calculation. Text pairings reach at least 4.5 to 1 and
 the large card numbers at least 3 to 1, in both themes. After any colour change, the accessibility

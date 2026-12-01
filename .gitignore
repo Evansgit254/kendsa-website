@@ -41,6 +41,9 @@ yarn-error.log*
 # screenshots of the reference site, for layout study only
 /docs/reference/
 
+# screenshots of this site, made for review by scripts/screenshots.mjs
+/screenshots/
+
 # vercel
 .vercel
 

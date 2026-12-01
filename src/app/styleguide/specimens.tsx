@@ -1,0 +1,198 @@
+import { SearchForm } from "@/components/layout/search-form";
+import { Button, ButtonLink, TextLink } from "@/components/ui/button";
+import { Card, CardNumber, LinkCard } from "@/components/ui/card";
+import { Chip } from "@/components/ui/chip";
+import { Pagination } from "@/components/ui/pagination";
+import { Prose } from "@/components/ui/prose";
+
+const swatches = [
+  { token: "--color-bg", role: "Page background", fill: "bg-bg" },
+  {
+    token: "--color-surface",
+    role: "Tinted panels and cards",
+    fill: "bg-surface",
+  },
+  { token: "--color-text", role: "Body text and headings", fill: "bg-text" },
+  {
+    token: "--color-text-muted",
+    role: "Secondary text",
+    fill: "bg-text-muted",
+  },
+  {
+    token: "--color-border",
+    role: "Card and divider lines",
+    fill: "bg-border",
+  },
+  { token: "--color-primary", role: "Buttons and links", fill: "bg-primary" },
+  {
+    token: "--color-on-primary",
+    role: "Text on primary",
+    fill: "bg-on-primary",
+  },
+  {
+    token: "--color-accent",
+    role: "Card numbers, chips and lines",
+    fill: "bg-accent",
+  },
+  {
+    token: "--color-on-accent",
+    role: "Text on the accent",
+    fill: "bg-on-accent",
+  },
+  {
+    token: "--color-footer-bg",
+    role: "Footer and top bar",
+    fill: "bg-footer-bg",
+  },
+  {
+    token: "--color-footer-text",
+    role: "Footer text and links",
+    fill: "bg-footer-text",
+  },
+];
+
+const sampleMarkdown = `A paragraph of body text with a [link](/styleguide), some **bold** and some *italics*.
+
+## A heading in running text
+
+- A list item
+- Another list item
+
+> A quotation, as used for the conference theme.
+
+| Column | Another column |
+| - | - |
+| A cell | Another cell |
+`;
+
+function Block({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="border-t border-border py-8">
+      <h3 className="text-sm font-semibold tracking-wide text-text-muted uppercase">
+        {title}
+      </h3>
+      <div className="mt-5">{children}</div>
+    </div>
+  );
+}
+
+/**
+ * Every part of the design system, once. The style guide page shows this
+ * twice: in the light theme and in the dark theme. `id` keeps the two copies'
+ * form fields apart.
+ */
+export function Specimens({ id }: { id: string }) {
+  return (
+    <div className="bg-bg text-text">
+      <Block title="Colour tokens">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {swatches.map((swatch) => (
+            <li key={swatch.token} className="flex items-center gap-3">
+              <span
+                className={`size-12 shrink-0 rounded-md border border-text-muted ${swatch.fill}`}
+              />
+              <span className="text-sm">
+                <code className="font-semibold">{swatch.token}</code>
+                <span className="block text-text-muted">{swatch.role}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title="Type scale">
+        <div className="space-y-4">
+          <p className="text-h1">Heading one</p>
+          <p className="text-h2">Heading two</p>
+          <p className="text-h3">Heading three</p>
+          <p>
+            Body text at 1rem with a line height of 1.6. It is set in Inter at
+            weight 400, with 600 and 700 for emphasis and headings.
+          </p>
+          <p className="text-sm text-text-muted">
+            Small, secondary text at 0.875rem.
+          </p>
+          <p className="text-nav">Navigation label</p>
+        </div>
+      </Block>
+
+      <Block title="Buttons and links">
+        <div className="flex flex-wrap items-center gap-4">
+          <ButtonLink href="/styleguide">Primary</ButtonLink>
+          <ButtonLink href="/styleguide" variant="secondary">
+            Secondary
+          </ButtonLink>
+          <Button disabled>Disabled</Button>
+          <TextLink href="/styleguide">Text link</TextLink>
+        </div>
+        <div className="on-dark mt-5 inline-block rounded-lg bg-footer-bg p-5">
+          <ButtonLink href="/styleguide" variant="onDark">
+            On a dark surface
+          </ButtonLink>
+        </div>
+      </Block>
+
+      <Block title="Cards and chip">
+        <ul className="grid gap-4 sm:grid-cols-2">
+          <li>
+            <Card className="h-full">
+              <Chip>Latest</Chip>
+              <p className="mt-3 text-h3">A card</p>
+              <p className="mt-2 text-text-muted">
+                Surface background and a thin border.
+              </p>
+            </Card>
+          </li>
+          <li>
+            <LinkCard href="/styleguide">
+              <CardNumber value={1} />
+              <p className="mt-4 text-h3">A numbered card</p>
+              <p className="mt-2 text-text-muted">
+                The whole card is a link and lifts slightly on hover.
+              </p>
+            </LinkCard>
+          </li>
+        </ul>
+      </Block>
+
+      <Block title="Page header">
+        <div className="overflow-hidden rounded-lg border border-border">
+          <PageHeaderSample />
+        </div>
+      </Block>
+
+      <Block title="Pagination">
+        <Pagination current={5} total={12} hrefFor={() => "/styleguide"} />
+      </Block>
+
+      <Block title="Search field">
+        <div className="max-w-sm">
+          <SearchForm id={`styleguide-search-${id}`} />
+        </div>
+      </Block>
+
+      <Block title="Prose">
+        <Prose markdown={sampleMarkdown} />
+      </Block>
+    </div>
+  );
+}
+
+/** The page header, with a paragraph in place of the H1 the real one has. */
+function PageHeaderSample() {
+  return (
+    <div className="bg-surface p-6">
+      <p className="text-sm text-text-muted">Home › Section › This page</p>
+      <p className="mt-4 text-h1">Page title</p>
+      <p className="mt-3 max-w-2xl text-lg text-text-muted">
+        An optional one-line introduction.
+      </p>
+    </div>
+  );
+}

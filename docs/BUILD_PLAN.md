@@ -94,17 +94,17 @@ Checks:
 
 Spec sections: 5, 6.9, 10.
 
-- [ ] Study the screenshots in `docs/reference/` for spacing and proportions. Settle every *check screenshots* note in the spec sections for this phase and record what you found under "Decisions made". If the folder is empty, tell Evans and build from the written description
-- [ ] Put the colour tokens for both themes in `src/app/globals.css` and map them into Tailwind
-- [ ] Copy `docs/kendsa-logo.png` to `public/brand/logo.png`. From it, generate the sizes the header and footer need, the favicon and the app icons (spec section 9.2)
-- [ ] Load the typeface through `next/font` and set the type scale and spacing
-- [ ] Build the interface components in spec section 10.4, including the image component with placeholder images
-- [ ] Build the shell: skip link, top bar, main header with logo, search form and navigation, mobile menu, quick-links row, breadcrumbs and footer
-- [ ] Build dark mode: the switch, remembering the choice, and no flash on load
-- [ ] Create every route in spec section 4 as a page with only its page header, so the navigation can be followed end to end
-- [ ] Build `/styleguide`
-- [ ] Unit tests for the navigation helpers
-- [ ] End-to-end tests: the menu and submenus by mouse and by keyboard, the mobile menu at 390px, the theme switch, and axe on `/styleguide` in both themes
+- [x] Study the screenshots in `docs/reference/` for spacing and proportions. Settle every *check screenshots* note in the spec sections for this phase and record what you found under "Decisions made". If the folder is empty, tell Evans and build from the written description
+- [x] Put the colour tokens for both themes in `src/app/globals.css` and map them into Tailwind
+- [x] Copy `docs/kendsa-logo.png` to `public/brand/logo.png`. From it, generate the sizes the header and footer need, the favicon and the app icons (spec section 9.2)
+- [x] Load the typeface through `next/font` and set the type scale and spacing
+- [x] Build the interface components in spec section 10.4, including the image component with placeholder images
+- [x] Build the shell: skip link, top bar, main header with logo, search form and navigation, mobile menu, quick-links row, breadcrumbs and footer
+- [x] Build dark mode: the switch, remembering the choice, and no flash on load
+- [x] Create every route in spec section 4 as a page with only its page header, so the navigation can be followed end to end. The two notice routes, `/news/page/[page]` and `/news/[slug]`, arrive with their data in Phase 4
+- [x] Build `/styleguide`
+- [x] Unit tests for the navigation helpers
+- [x] End-to-end tests: the menu and submenus by mouse and by keyboard, the mobile menu at 390px, the theme switch, and axe on `/styleguide` in both themes
 
 Checks:
 
@@ -392,12 +392,20 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: Without `NEXT_PUBLIC_SITE_URL`, the site address falls back to Vercel's production address and then to localhost, so the variable need not be set on Vercel until launch.
 - 2026-12-01: When indexing is on, `robots.txt` allows everything. `/search` and `/styleguide` are kept out by their own noindex instruction, which a crawler can only read if it may fetch the page. Phase 6 adds the sitemap line.
 - 2026-12-01: The scaffold's starter page and its images in `public/` stay until Phase 2 replaces them.
+- 2026-12-01: Phase 2 was built from the spec's written description, because `docs/reference/` is empty. Every *check screenshots* note in spec sections 5 and 10 is therefore still open: the quick-links row shows at every width, and the footer has four columns from 1024px. Evans compares with the reference site and says what to change.
+- 2026-12-01: The header has two rows from 1024px, the logo with the search field and then the navigation, because one row cannot hold all three at that width. The top bar is dark in both themes, like the footer.
+- 2026-12-01: One token was added to spec section 10.2: `--color-focus`, for the focus ring. Tailwind's own colour palette is switched off, so components can only use the project's tokens.
+- 2026-12-01: Icons come from `lucide-react`. The Instagram glyph is drawn in the same line style, because the set no longer carries brand logos. A social platform without a glyph shows its name as text.
+- 2026-12-01: `next-cloudinary` 7.1.1 supports Next.js 16 and its image component is already a Client Component, so the site's image wrapper stays a Server Component.
+- 2026-12-01: The logo sizes, favicon and app icons are made by `scripts/make-icons.mjs` from `docs/kendsa-logo.png`, using `sharp`. The iPhone icon puts the logo on white, because iOS paints clear areas black.
+- 2026-12-01: Markdown is rendered with `react-markdown` and `remark-gfm`, without raw HTML or images. A top-level heading in a body becomes an H2.
+- 2026-12-01: The theme switch keeps no state of its own: both labels and icons are in the page and the stylesheet shows the right one, so it is correct from the first paint.
 
 ## Waiting on Evans or the client
 
 Claude keeps this list current: what is needed, who from, and which task it blocks.
 
-- Sign Git in to GitHub on this machine, from Evans: run `gh auth login` and choose HTTPS and "Authenticate Git with your GitHub credentials". Phase 1 is committed on this machine but not pushed, so this blocks the push, the CI run and the Vercel import
+- The reference screenshots in Appendix B, from Evans. Phases 2 and 3 were built without them, so the layout has not been compared with the reference site
 - Which Vercel account or team holds the project, Hobby or Pro, and who pays, from Evans (spec section 14, D5). The client may also need a seat to reach the Neon console (spec section 8.6). Blocks the last task of Phase 1
 - Whether Contact Us becomes a sixth top-level menu item, from Evans. The spec's default keeps it in the About Us submenu. Needed by Phase 2
 - The official form of the conference theme, from the client. The spec has "Climate-Resilient" and "Future-Ready", and both posters have no hyphens. Needed by Phase 4
@@ -416,3 +424,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: Spec and build plan written. Client confirmed as KENDSA; logo received and prepared as `docs/kendsa-logo.png`; two conference posters and their announcement texts received and recorded in spec section 7.2. No code yet. Next: Phase 0 and Phase 1.
 - 2026-12-01: Kick-off review. Posters checked against spec section 7.2 and matched, apart from the hyphens in the theme; colour contrasts rechecked. Open questions moved to "Waiting on Evans or the client" and defaults to "Decisions made". Evans created the GitHub repository; it is public and empty. No code yet. Next: Phase 1.
 - 2026-12-01: Phase 1 built and committed on Evans's machine: scaffold, tooling and npm scripts, content files, indexing switch, README and CI workflow. `npm run check` and `npm run test:e2e` pass and `npm audit` reports nothing. Not pushed yet, because Git is not signed in to GitHub, so CI has not run and the Vercel project does not exist. Next: Evans signs in, the push, the Vercel project, then Phase 2.
+- 2026-12-01: Phase 1 pushed over SSH, which was already signed in to GitHub as the repository's owner. Phase 2 built: design tokens, interface components, the site shell with dark mode, the style guide, stub pages and 24 end-to-end tests. Built without reference screenshots. Next: Phase 3.

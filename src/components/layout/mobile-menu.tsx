@@ -1,0 +1,169 @@
+"use client";
+
+import { ChevronDown, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useId, useRef, useState, type ReactNode } from "react";
+import { AppLink } from "@/components/ui/app-link";
+import { Container } from "@/components/ui/container";
+import type { Link, NavItem } from "@/content/types";
+import { cx } from "@/lib/cx";
+import { isCurrentPage, isMenu } from "@/lib/nav";
+
+const row =
+  "flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left";
+
+type Props = {
+  items: NavItem[];
+  quickLinks: Link[];
+  labels: { menu: string; mainNav: string; quickLinks: string };
+  /** The search form, which goes at the top of the panel. */
+  children: ReactNode;
+};
+
+/**
+ * The navigation below 1024px (spec section 5.3): a menu button and a panel
+ * with the search form, the navigation with its submenus as accordions, and
+ * the quick links. The panel closes on Escape and after a link is followed.
+ */
+export function MobileMenu({ items, quickLinks, labels, children }: Props) {
+  const pathname = usePathname();
+  const baseId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [openSection, setOpenSection] = useState<number | null>(null);
+
+  const panelId = `${baseId}-panel`;
+
+  return (
+    <div
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !open) return;
+        setOpen(false);
+        buttonRef.current?.focus();
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(!open)}
+        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-text-muted px-3 font-semibold hover:border-primary hover:text-primary"
+      >
+        {open ? (
+          <X aria-hidden="true" className="size-5 shrink-0" />
+        ) : (
+          <Menu aria-hidden="true" className="size-5 shrink-0" />
+        )}
+        {labels.menu}
+      </button>
+
+      <div
+        id={panelId}
+        hidden={!open}
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("a")) setOpen(false);
+        }}
+        className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-7rem)] overflow-y-auto border-y border-border bg-bg shadow-lg"
+      >
+        <Container className="flex flex-col gap-5 py-5">
+          {children}
+
+          <nav aria-label={labels.mainNav}>
+            <ul className="divide-y divide-border">
+              {items.map((item, index) => {
+                if (!isMenu(item)) {
+                  return (
+                    <li key={item.label}>
+                      <AppLink
+                        href={item.href}
+                        aria-current={
+                          isCurrentPage(item.href, pathname)
+                            ? "page"
+                            : undefined
+                        }
+                        className={cx(
+                          row,
+                          "text-nav",
+                          isCurrentPage(item.href, pathname) && "text-primary",
+                        )}
+                      >
+                        {item.label}
+                      </AppLink>
+                    </li>
+                  );
+                }
+
+                const isOpen = openSection === index;
+                const sectionId = `${baseId}-section-${index}`;
+
+                return (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={sectionId}
+                      onClick={() => setOpenSection(isOpen ? null : index)}
+                      className={cx(row, "text-nav")}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={cx(
+                          "size-5 shrink-0 transition-transform",
+                          isOpen && "rotate-180",
+                        )}
+                      />
+                    </button>
+                    <ul id={sectionId} hidden={!isOpen} className="pb-2 pl-4">
+                      {item.children.map((child) => (
+                        <li key={`${child.label}-${child.href}`}>
+                          <AppLink
+                            href={child.href}
+                            aria-current={
+                              isCurrentPage(child.href, pathname)
+                                ? "page"
+                                : undefined
+                            }
+                            className={cx(
+                              row,
+                              "font-medium",
+                              isCurrentPage(child.href, pathname) &&
+                                "text-primary",
+                            )}
+                          >
+                            {child.label}
+                          </AppLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {quickLinks.length > 0 && (
+            <div>
+              <p className="text-sm font-semibold text-text-muted">
+                {labels.quickLinks}
+              </p>
+              <ul className="mt-1 grid grid-cols-2 gap-x-4">
+                {quickLinks.map((link) => (
+                  <li key={link.href}>
+                    <AppLink
+                      href={link.href}
+                      className={cx(row, "font-semibold text-primary")}
+                    >
+                      {link.label}
+                    </AppLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Container>
+      </div>
+    </div>
+  );
+}
