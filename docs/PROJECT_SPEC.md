@@ -419,8 +419,8 @@ From the client's two conference posters and the announcement texts that went ou
 
 One poster gives the name on the association's payment accounts as "Association of Nutrition and
 Dietetics Students of Kenya". The site uses the name above, which is the one on the logo and the
-posters, unless Evans says otherwise (section 14, D9). Everything not listed here or in section 7.2
-is still a placeholder.
+posters. Evans confirmed this on 1 December 2026 (section 14, D9). Everything not listed here or in
+section 7.2 is still a placeholder.
 
 ### 7.2 The 2027 conference
 
@@ -927,4 +927,4 @@ These are Evans's to settle, mostly with the client. None of them blocks the sta
 | D6 | How many services the home grid shows. The reference shows eight | The first eight in `services` | Design review |
 | D7 | The domain name | The Vercel address | Launch |
 | D8 | Whether to go live earlier than planned. The call for abstracts in section 7.2 closes on 30 January 2027, 15 days after the agreed go-live date | Go live on 15 January 2027 as agreed | Design review |
-| D9 | Confirm the association's name with the client. Its logo and posters use one name and its payment accounts another (section 7.1) | The name on the logo and posters | Design review |
+| D9 | The association's name. Its logo and posters use one name and its payment accounts another (section 7.1). **Decided on 1 December 2026:** the name on the logo and posters | The name on the logo and posters | Decided |

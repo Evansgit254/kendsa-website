@@ -310,7 +310,7 @@ Identity and brand:
 
 - [x] Full name and short name. Received 1 Dec 2026: Kenya Nutrition and Dietetics Students Association (KENDSA)
 - [x] Logo. Received 1 Dec 2026 as a PDF. The web version is `docs/kendsa-logo.png`
-- [ ] Confirmation of the name. The logo and posters say Kenya Nutrition and Dietetics Students Association, and the site uses that. The payment accounts on one poster say Association of Nutrition and Dietetics Students of Kenya
+- [x] Confirmation of the name. Confirmed by Evans on 1 Dec 2026: Kenya Nutrition and Dietetics Students Association (KENDSA), as on the logo and posters. The payment accounts on one poster say Association of Nutrition and Dietetics Students of Kenya; the site does not use that name
 - [ ] The original logo artwork, if the client has it. The centre of the PDF version is a small bitmap
 - [ ] Approval of the colours taken from the logo (spec section 10.2), or the client's own brand colours
 - [ ] Tagline and a one-sentence description
@@ -423,6 +423,7 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: Google Analytics uses `GoogleAnalytics` from `@next/third-parties`, as the bundled docs recommend, and is rendered only when `NEXT_PUBLIC_GA_ID` is set and `ALLOW_INDEXING` is `true`. The consent question (D4) is still open, so no ID is set anywhere.
 - 2026-12-01: A Cloudinary photo shows as a plain block of the same shape while `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` is not set, with one warning on the server, so a public ID entered before Cloudinary is set up cannot break a page.
 - 2026-12-01: The parts of Phases 7 to 9 that need no account were done ahead: the walk-through at three widths, the link-following test, and a draft of the client guide. Everything else in those phases waits for Evans or the client, and is listed below.
+- 2026-12-01: Evans confirmed the association's name (spec section 14, D9): Kenya Nutrition and Dietetics Students Association, short name KENDSA, as on the logo and posters. The site already used it, so no code or content changed.
 
 ## Waiting on Evans or the client
 
@@ -442,7 +443,6 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
 - Whether the client has an office, and where the Contact page's map image comes from, from Evans and the client. Google's Static Maps needs a key and a billing account; an OpenStreetMap image needs a credit line. If there is no office, the address and map fields in spec section 7 become optional. Needed by Phase 5
 - How readers who cannot see the call for abstracts poster get the payment details, from Evans. Suggested: Evans copies them from the client's own text into the notice in the Neon console in Phase 7. Claude never types them
 - Content for the design review, from the client, by about 8 Dec 2026: hero text, the list of services and a few photos. Without them the design is approved on placeholders
-- Confirmation of the association's name, from the client (spec section 14, D9). Needed before final wording (Phase 8)
 - Approval of the colours in spec section 10.2, from the client. Due at the design review (Phase 3)
 - Whether to go live before 15 January 2027, from Evans and the client (spec section 14, D8). The call for abstracts closes 15 days after the agreed date
 
