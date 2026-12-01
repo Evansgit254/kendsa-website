@@ -1,4 +1,5 @@
 import { about as aboutContent } from "./about";
+import { draft } from "./draft";
 import { pages } from "./pages";
 import { services } from "./services";
 import type { Footer, Link, NavItem } from "./types";
@@ -43,14 +44,14 @@ export const mainNav: NavItem[] = [
 export const quickLinks: Link[] = [allServices, news, downloads, contact];
 
 export const footer: Footer = {
-  cta: {
-    label: "[[TODO: footer button label and where it goes]]",
-    href: "/contact",
-  },
+  cta: { label: draft("Become a member"), href: "/services#membership" },
   featuredLinks: [
-    { label: "[[TODO: footer featured link 1 and where it goes]]", href: "/" },
-    { label: "[[TODO: footer featured link 2 and where it goes]]", href: "/" },
-    { label: "[[TODO: footer featured link 3 and where it goes]]", href: "/" },
+    { label: draft("Conference 2027"), href: "/news/conference-theme-2027" },
+    {
+      label: draft("Call for abstracts"),
+      href: "/news/call-for-abstracts-2027",
+    },
+    { label: draft("Mentorship"), href: "/services#mentorship" },
   ],
   columns: [
     {
@@ -58,11 +59,17 @@ export const footer: Footer = {
       links: [home, about, allServices, news, downloads, contact],
     },
     {
-      heading: "[[TODO: heading of the second footer list]]",
+      heading: draft("For students"),
       links: [
-        { label: "[[TODO: footer link 1 and where it goes]]", href: "/" },
-        { label: "[[TODO: footer link 2 and where it goes]]", href: "/" },
-        { label: "[[TODO: footer link 3 and where it goes]]", href: "/" },
+        { label: draft("Membership"), href: "/services#membership" },
+        {
+          label: draft("Annual Scientific Conference"),
+          href: "/services#annual-conference",
+        },
+        {
+          label: draft("Training and Workshops"),
+          href: "/services#training",
+        },
       ],
     },
   ],

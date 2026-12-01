@@ -11,12 +11,12 @@ const jsonLd = (page: Page) =>
     );
 
 test.describe("page titles, descriptions and share previews", () => {
-  test("the home page is titled with the organisation's name", async ({
+  test("the home page is titled with the organisation's name, then its tagline", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(
-      "Kenya Nutrition and Dietetics Students Association",
+      /^Kenya Nutrition and Dietetics Students Association( \| [^|]+)?$/,
     );
   });
 
@@ -51,19 +51,21 @@ test.describe("page titles, descriptions and share previews", () => {
     });
   }
 
-  test("a page with real text has a description, and a placeholder is left out", async ({
+  test("a page has a description, and no placeholder reaches a search engine", async ({
     page,
   }) => {
     await page.goto("/downloads");
     expect(await meta(page, 'meta[name="description"]')).toContain(
       "Documents and forms",
     );
-    // The About description has not come from the client yet.
-    await page.goto("/about");
-    await expect(page.locator('meta[name="description"]')).toHaveCount(0);
-    expect(await page.content()).not.toMatch(
-      /<meta[^>]+content="[^"]*\[\[TODO/,
-    );
+    // A description that is still a placeholder is left out of the page. The
+    // unit tests cover that; this checks that none slips through on any route.
+    for (const route of ["/", "/about", "/services"]) {
+      await page.goto(route);
+      expect(await page.content()).not.toMatch(
+        /<meta[^>]+content="[^"]*\[\[TODO/,
+      );
+    }
   });
 
   test("a notice has its own title, description and share image", async ({

@@ -1,3 +1,4 @@
+import { draft } from "./draft";
 import type { Pages } from "./types";
 
 // The header, metadata and search text of each inner page. The home page takes
@@ -5,14 +6,18 @@ import type { Pages } from "./types";
 export const pages: Pages = {
   about: {
     title: "About Us",
-    description:
-      "[[TODO: one sentence about who the association is, for search engines]]",
+    description: draft(
+      "Who KENDSA is, what it works for and who leads it: the student-led association of nutrition and dietetics students in Kenya.",
+    ),
   },
   services: {
     title: "Services",
-    intro: "[[TODO: one line introducing the services]]",
-    description:
-      "[[TODO: one sentence about the services, for search engines]]",
+    intro: draft(
+      "What KENDSA does for students of nutrition and dietetics, and what they do together.",
+    ),
+    description: draft(
+      "Membership, the annual scientific conference, mentorship, training, outreach and the other work of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
+    ),
   },
   news: {
     title: "News & Notices",

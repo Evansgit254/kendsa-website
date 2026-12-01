@@ -7,9 +7,9 @@ test.describe("About Us", () => {
       .getByRole("main")
       .getByRole("heading", { level: 2 })
       .allTextContents();
+    // The Mandate section sits between History and Functions when it has text.
     expect(headings).toEqual([
       "History",
-      "Mandate",
       "Functions",
       "Vision",
       "Mission",

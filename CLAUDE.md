@@ -57,7 +57,7 @@ Phase 1 creates these scripts. Keep the names.
 | `npm run check` | Lint, typecheck, unit tests and production build. Must pass before every commit |
 | `npm run lint`, `npm run typecheck`, `npm test` | The parts of `check`, run separately |
 | `npm run test:e2e` | Playwright smoke and accessibility tests. Run before every **Stop and report** from Phase 2 on |
-| `npm run content:check` | Fails if a `[[TODO: ...]]` placeholder or a placeholder image is left in `src/content/` |
+| `npm run content:check` | Fails if a `[[TODO: ...]]` placeholder, a placeholder image or unapproved `draft()` wording is left in `src/content/` |
 | `npm run db:migrate` | Applies new SQL files in `db/migrations/` |
 | `npm run db:seed` | Loads sample notices and downloads. Only on Evans's say-so once a real database is connected |
 
@@ -70,7 +70,7 @@ src/components/layout/   top bar, header, navigation, mobile menu, quick links, 
 src/components/home/     one component per home page section
 src/components/ui/       button, container, section, cards, page header, prose, pagination, image wrapper
 src/content/             all client wording, links and image IDs: site, navigation, pages, home, services,
-                         about, ui, and their types
+                         about, ui, their types, and the draft() marker
 src/lib/data/            the only code that talks to the database
 src/lib/                 database client, formatting, search engine helpers
 db/migrations/           numbered SQL files
@@ -92,12 +92,12 @@ docs/                    spec, build plan, client guide
 - Give images `alt` text from content, or an empty `alt` when they are decorative.
 - Write UI text and docs in British English: organisation, licence (noun), colour.
 - Show dates as `4 Dec 2026`, in the Africa/Nairobi time zone.
-- Write text the client has not supplied yet as `[[TODO: what is needed]]`.
+- Write text the client has not supplied yet as `[[TODO: what is needed]]`, or as draft wording wrapped in `draft()` (spec section 7.3). Take the wrapper off only when Evans says the client has approved the line.
 
 ## Never
 
 - Copy or paraphrase text from kndi.institute or any other site, or reuse its name, logo, photos, documents, CSS or code. It is a layout reference only.
-- State facts about the client that Evans did not supply. That covers legal status, mandate, services, statistics, staff and testimonials.
+- State facts about the client that Evans did not supply, except as `draft()` wording. That covers legal status, mandate, services, statistics, staff and testimonials. Even in a draft, never invent a person's name, a number, a date, an address, a legal status or a testimonial.
 - Redraw, recolour or crop KENDSA's logo, or add effects to it.
 - Type bank, M-Pesa or other payment details into code, content files or docs. They come only from the client's own text, entered by Evans.
 - Build anything on the "Not included" list in spec section 3.2: admin dashboard, sign-in, forms, payments, registration, licence renewal, practitioner look-up, newsletter, extra pages. If a task seems to need one, stop and ask.

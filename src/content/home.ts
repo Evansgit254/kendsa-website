@@ -1,24 +1,24 @@
+import { draft } from "./draft";
 import type { Home } from "./types";
 
-// Only the callout is real so far: it comes from the client's call for
-// abstracts (spec section 7.2). After 30 January 2027 it is out of date.
+// The callout is real: it comes from the client's call for abstracts (spec
+// section 7.2). After 30 January 2027 it is out of date. Everything else is
+// draft wording, and the three photos are still placeholders.
 export const home: Home = {
   hero: {
-    headline: "[[TODO: hero headline, up to 10 words]]",
-    intro: "[[TODO: hero introduction, up to 40 words]]",
-    primary: {
-      label: "[[TODO: first hero button label and where it goes]]",
-      href: "/about",
-    },
-    secondary: {
-      label: "[[TODO: second hero button label and where it goes]]",
-      href: "/services",
-    },
+    headline: draft(
+      "Bringing together Kenya's nutrition and dietetics students",
+    ),
+    intro: draft(
+      "KENDSA is a student-led association for students of nutrition and dietetics in universities and colleges across Kenya. We learn together, share our research and serve our communities.",
+    ),
+    primary: { label: draft("About KENDSA"), href: "/about" },
+    secondary: { label: draft("What we do"), href: "/services" },
     image: { id: "/placeholders/hero.svg", alt: "" },
   },
   band: {
-    lineOne: "[[TODO: image band tagline, first line]]",
-    lineTwo: "[[TODO: image band tagline, second line]]",
+    lineOne: draft("Students today."),
+    lineTwo: draft("Nutrition professionals tomorrow."),
     image: { id: "/placeholders/band.svg", alt: "" },
   },
   callout: {
@@ -29,99 +29,102 @@ export const home: Home = {
       href: "/news/call-for-abstracts-2027",
     },
   },
-  servicesHeading: "[[TODO: heading above the services grid]]",
+  servicesHeading: draft("What we do"),
   trust: {
-    heading: "[[TODO: heading above the three trust cards]]",
+    heading: draft("Why join KENDSA"),
     cards: [
       {
-        title: "[[TODO: trust card 1 title]]",
-        text: "[[TODO: trust card 1 text, one or two sentences]]",
-        link: {
-          label: "[[TODO: trust card 1 button label and where it goes]]",
-          href: "/",
-        },
+        title: draft("A national network"),
+        text: draft(
+          "Meet students of nutrition and dietetics from universities and colleges across Kenya.",
+        ),
+        link: { label: draft("Membership"), href: "/services#membership" },
       },
       {
-        title: "[[TODO: trust card 2 title]]",
-        text: "[[TODO: trust card 2 text, one or two sentences]]",
-        link: {
-          label: "[[TODO: trust card 2 button label and where it goes]]",
-          href: "/",
-        },
+        title: draft("Learning beyond the classroom"),
+        text: draft(
+          "Conferences, workshops and mentorship add to what you learn in class.",
+        ),
+        link: { label: draft("See what we do"), href: "/services" },
       },
       {
-        title: "[[TODO: trust card 3 title]]",
-        text: "[[TODO: trust card 3 text, one or two sentences]]",
-        link: {
-          label: "[[TODO: trust card 3 button label and where it goes]]",
-          href: "/",
-        },
+        title: draft("A voice for students"),
+        text: draft(
+          "We speak for students of nutrition and dietetics, and for better nutrition in Kenya.",
+        ),
+        link: { label: draft("About KENDSA"), href: "/about" },
       },
     ],
   },
   noticesHeading: "Latest notices",
   // Set to null if the client has no featured links. The section then hides.
   featured: {
-    heading: "[[TODO: heading above the featured links]]",
+    heading: draft("Get involved"),
     items: [
       {
-        label: "[[TODO: featured link 1 small label]]",
-        title: "[[TODO: featured link 1 title]]",
-        text: "[[TODO: featured link 1 description]]",
+        label: draft("Conference"),
+        title: draft("4th Annual Scientific Conference & Awards"),
+        text: draft(
+          "Kisii University, 3 and 4 March 2027. Abstracts close on 30 January 2027.",
+        ),
         links: [
           {
-            label: "[[TODO: featured link 1 link label and address]]",
-            href: "/",
+            label: draft("Conference announcement"),
+            href: "/news/conference-theme-2027",
+          },
+          {
+            label: draft("Call for abstracts"),
+            href: "/news/call-for-abstracts-2027",
           },
         ],
       },
       {
-        label: "[[TODO: featured link 2 small label]]",
-        title: "[[TODO: featured link 2 title]]",
-        text: "[[TODO: featured link 2 description]]",
-        links: [
-          {
-            label: "[[TODO: featured link 2 link label and address]]",
-            href: "/",
-          },
-        ],
+        label: draft("Membership"),
+        title: draft("Join KENDSA"),
+        text: draft(
+          "Open to students of nutrition and dietetics at certificate, diploma and degree level.",
+        ),
+        links: [{ label: draft("Ask about joining"), href: "/contact" }],
       },
       {
-        label: "[[TODO: featured link 3 small label]]",
-        title: "[[TODO: featured link 3 title]]",
-        text: "[[TODO: featured link 3 description]]",
-        links: [
-          {
-            label: "[[TODO: featured link 3 link label and address]]",
-            href: "/",
-          },
-        ],
+        label: draft("Documents"),
+        title: draft("Forms and documents"),
+        text: draft("Find the association's forms and documents in one place."),
+        links: [{ label: draft("Go to Downloads"), href: "/downloads" }],
       },
     ],
   },
   values: {
-    heading: "[[TODO: heading of the values section]]",
+    heading: draft("What we stand for"),
     image: { id: "/placeholders/values.svg", alt: "" },
-    caption: "[[TODO: caption on the values photo]]",
+    caption: draft("Learning, research and service to the community"),
     cards: [
       {
-        title: "[[TODO: value 1 heading]]",
-        text: "[[TODO: value 1, one line]]",
+        title: draft("Professionalism"),
+        text: draft(
+          "We hold ourselves to the standards of the profession we are joining.",
+        ),
       },
       {
-        title: "[[TODO: value 2 heading]]",
-        text: "[[TODO: value 2, one line]]",
+        title: draft("Collaboration"),
+        text: draft(
+          "We work together across institutions and levels of study.",
+        ),
       },
       {
-        title: "[[TODO: value 3 heading]]",
-        text: "[[TODO: value 3, one line]]",
+        title: draft("Service"),
+        text: draft(
+          "We use what we learn to improve nutrition in our communities.",
+        ),
       },
     ],
-    link: { label: "[[TODO: values button label]]", href: "/about" },
+    link: { label: draft("More about KENDSA"), href: "/about" },
   },
   cta: {
-    heading: "[[TODO: heading of the contact call to action]]",
-    text: "[[TODO: one or two sentences inviting people to get in touch]]",
+    heading: draft("Get in touch"),
+    text: draft(
+      "Have a question about membership, the conference or working with KENDSA? We would be glad to hear from you.",
+    ),
     buttonLabel: "Email us",
   },
 };

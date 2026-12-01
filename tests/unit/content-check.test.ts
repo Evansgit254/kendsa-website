@@ -33,6 +33,33 @@ describe("findPlaceholders", () => {
     ]);
   });
 
+  it("reports draft wording with the start of its text", () => {
+    const text = `tagline: draft("Students, together"),`;
+    expect(findPlaceholders(text)).toEqual([
+      { line: 1, kind: "draft", match: "Students, together" },
+    ]);
+  });
+
+  it("reads a draft's text from the next line when the call is wrapped", () => {
+    const text = `description: draft(\n  "A student-led association.",\n),`;
+    expect(findPlaceholders(text)).toEqual([
+      { line: 1, kind: "draft", match: "A student-led association." },
+    ]);
+  });
+
+  it("reports every draft on a line", () => {
+    const text = `{ label: draft("One"), href: "/", title: draft("Two") }`;
+    expect(findPlaceholders(text).map((item) => item.match)).toEqual([
+      "One",
+      "Two",
+    ]);
+  });
+
+  it("does not count the line that defines draft()", () => {
+    const text = `export function draft(text: string): string {\n  return text;\n}`;
+    expect(findPlaceholders(text)).toEqual([]);
+  });
+
   it("ignores a Cloudinary public ID", () => {
     expect(findPlaceholders(`image: { id: "site/hero", alt: "x" },`)).toEqual(
       [],

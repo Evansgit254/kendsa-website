@@ -31,7 +31,7 @@ No set-up is needed to run the site. To set environment variables, copy `.env.ex
 | `npm run typecheck` | Generates the route types, then runs TypeScript |
 | `npm test` | Unit tests, with Vitest |
 | `npm run test:e2e` | End-to-end tests, with Playwright, against a production build on port 3100 |
-| `npm run content:check` | Lists the content the client has not supplied yet. Must pass before launch |
+| `npm run content:check` | Lists the drafts the client has not approved and the content it has not supplied. Must pass before launch |
 | `npm run db:migrate` | Applies new SQL files in `db/migrations/` to the database in `.env.local` |
 | `npm run db:seed -- --yes` | Loads sample notices and downloads into that database. They must be deleted before launch |
 
@@ -77,10 +77,17 @@ delete from download_categories where name like 'Sample %';
 The unit tests run the migrations, the seed file and every query against PGlite, a Postgres that
 runs inside the test process, so the SQL is checked without a database server.
 
-## Text that is still missing
+## Text that is not the client's yet
 
-Wording the client has not supplied is written as `[[TODO: what is needed]]` in `src/content/`, and
-shows on the site as written. `npm run content:check` lists every one.
+Most of the wording in `src/content/` is a draft, written so that the pages can be reviewed as a
+whole. Each draft is wrapped in `draft()` and shows on the site as written. When the client approves
+a line, take the wrapper off. When the client sends its own wording, replace the whole call.
+
+A draft never gives a person's name, a number, a date, an address or a legal status. Lines such as
+"Name to be confirmed" stand in for those until the client supplies them.
+
+Anything with no draft is written as `[[TODO: what is needed]]`, and photos the client has not sent
+point at `/placeholders`. `npm run content:check` lists every draft and placeholder.
 
 ## Deployment
 

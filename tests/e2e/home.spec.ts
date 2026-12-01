@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { services } from "../../src/content/services";
 
 test.describe("home page", () => {
   test("shows its nine sections in order", async ({ page }) => {
@@ -147,9 +148,10 @@ test.describe("Services page", () => {
       name: "Services on this page",
     });
     await expect(side).toBeVisible();
+    const { slug } = services[5];
     await side.getByRole("link").nth(5).click();
-    await expect(page).toHaveURL(/\/services#service-6$/);
-    await expect(page.locator("#service-6")).toBeInViewport();
+    await expect(page).toHaveURL(new RegExp(`/services#${slug}$`));
+    await expect(page.locator(`#${slug}`)).toBeInViewport();
   });
 
   test("the jump menu shows below 1024px and works", async ({ page }) => {
@@ -160,8 +162,9 @@ test.describe("Services page", () => {
       name: "Services on this page",
     });
     await expect(menu).toBeVisible();
+    const { slug } = services[2];
     await menu.getByRole("link").nth(2).click();
-    await expect(page).toHaveURL(/\/services#service-3$/);
-    await expect(page.locator("#service-3")).toBeInViewport();
+    await expect(page).toHaveURL(new RegExp(`/services#${slug}$`));
+    await expect(page.locator(`#${slug}`)).toBeInViewport();
   });
 });

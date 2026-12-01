@@ -1,18 +1,21 @@
+import { draft } from "./draft";
 import type { Site } from "./types";
 
-// Known so far, from the client's logo and conference posters (spec section 7.1).
-// Everything else waits for the client.
+// The name, short name, phone, email and Instagram link come from the client's
+// logo and conference posters (spec section 7.1). The rest is draft wording.
+// No address has been supplied, so the address lines are stand-ins, not facts.
 export const site: Site = {
   name: "Kenya Nutrition and Dietetics Students Association",
   shortName: "KENDSA",
-  tagline: "[[TODO: tagline, one short line]]",
-  description:
-    "[[TODO: one sentence describing the association, for search engines and the footer]]",
+  tagline: draft("Kenya's nutrition and dietetics students, together"),
+  description: draft(
+    "KENDSA is a student-led association that brings together students of nutrition and dietetics in universities and colleges across Kenya.",
+  ),
   phones: ["+254 733 973 038"],
   email: "kendsaofficial@gmail.com",
-  physicalAddress: ["[[TODO: physical address, one entry per line]]"],
-  postalAddress: "[[TODO: postal address]]",
-  mapUrl: "[[TODO: Google Maps link for the office]]",
+  physicalAddress: [draft("Office address to be confirmed")],
+  postalAddress: draft("To be confirmed"),
+  mapUrl: draft("Map link to be confirmed"),
   mapImage: {
     id: "/placeholders/map.svg",
     alt: "",

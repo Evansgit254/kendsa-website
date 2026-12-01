@@ -420,7 +420,7 @@ From the client's two conference posters and the announcement texts that went ou
 One poster gives the name on the association's payment accounts as "Association of Nutrition and
 Dietetics Students of Kenya". The site uses the name above, which is the one on the logo and the
 posters. Evans confirmed this on 1 December 2026 (section 14, D9). Everything not listed here or in
-section 7.2 is still a placeholder.
+section 7.2 is a placeholder or a draft (section 7.3).
 
 ### 7.2 The 2027 conference
 
@@ -588,10 +588,13 @@ place.
 
 Taking submissions or payments on the site is outside the scope (section 3.2).
 
-### 7.3 Placeholders
+### 7.3 Placeholders and drafts
 
 - Text the client has not supplied is written as `[[TODO: what is needed]]`, for example `[[TODO: hero headline, up to 10 words]]`
-- `npm run content:check` lists every placeholder left in `src/content/` and exits with an error if there are any. It counts `[[TODO: ...]]` text and image IDs that still point at `/placeholders`. It must pass before launch
+- Where Evans asks for it, Claude writes draft wording in place of a placeholder, so that the pages can be reviewed as a whole. Each piece is wrapped in `draft()` from `src/content/draft.ts`, which returns the text unchanged. Evans asked for this on 1 December 2026, for every text placeholder
+- A draft says only what the client's own material or public sources support, in Claude's own words. It never gives a person's name, a number, a founding date, an address, a legal status or a quotation. Where the layout needs one of these, the draft is a stand-in such as "Name to be confirmed"
+- When the client approves a draft, take the wrapper off. When the client sends its own wording, replace the whole call
+- `npm run content:check` lists every placeholder and draft left in `src/content/` and exits with an error if there are any. It counts `[[TODO: ...]]` text, image IDs that still point at `/placeholders`, and calls to `draft()`. It must pass before launch
 - A section the client may not want, such as the featured links, starts with placeholders so that it shows at the design review. If the client does not want it, set it to `null` or delete it
 - Placeholder images are plain, neutral shapes in `public/placeholders/`. Do not use stock photos of people, and do not use images from the reference site
 
