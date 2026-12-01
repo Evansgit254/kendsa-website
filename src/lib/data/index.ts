@@ -98,7 +98,8 @@ export async function getDownloadsByCategory(): Promise<DownloadGroup[]> {
   return source().downloadsByCategory();
 }
 
-// Search runs on every request and is not cached (spec section 8.4).
+// Search runs on every request and is not cached (spec section 8.4). The page
+// that calls these waits for the request first, with `connection()`.
 
 /** Published notices that match a query, best match first, up to 20. */
 export async function searchNotices(query: string): Promise<NoticeListItem[]> {

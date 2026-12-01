@@ -26,9 +26,16 @@ type Props = {
  * The primary navigation from 1024px up (spec section 5.3). A submenu opens
  * from a button. It closes on Escape, on a click outside, when focus moves on,
  * and when another submenu opens.
+ *
+ * `pathname` is the address being shown, used to mark the current page. It is
+ * null in the first HTML of a page, before the address is known: see MainNav.
  */
-export function MainNav({ items, label }: Props) {
-  const pathname = usePathname();
+export function MainNavView({
+  items,
+  label,
+  pathname: knownPathname,
+}: Props & { pathname: string | null }) {
+  const pathname = knownPathname ?? "";
   const baseId = useId();
   const navRef = useRef<HTMLElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -144,4 +151,14 @@ export function MainNav({ items, label }: Props) {
       </ul>
     </nav>
   );
+}
+
+/**
+ * The navigation with the current page marked. Reading the address makes
+ * Next.js deliver this part a moment after the rest of the page, so the header
+ * shows MainNavView without a current page until this takes its place.
+ */
+export function MainNav(props: Props) {
+  const pathname = usePathname();
+  return <MainNavView {...props} pathname={pathname} />;
 }

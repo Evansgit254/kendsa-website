@@ -175,13 +175,13 @@ Checks:
 
 Spec sections: 6.2, 6.6, 6.7, 6.8.
 
-- [ ] Build the About Us page
-- [ ] Build the Contact Us page
-- [ ] Build the search index for pages and services, and the search queries for notices and documents
-- [ ] Build `/search`
-- [ ] Build the not-found and error pages
-- [ ] Unit tests for the query clean-up and the page index
-- [ ] End-to-end tests: a search that finds a page, a notice and a document; a search that finds nothing; a one-character query; the not-found page
+- [x] Build the About Us page
+- [x] Build the Contact Us page
+- [x] Build the search index for pages and services, and the search queries for notices and documents
+- [x] Build `/search`
+- [x] Build the not-found and error pages
+- [x] Unit tests for the query clean-up and the page index
+- [x] End-to-end tests: a search that finds a page, a notice and a document; a search that finds nothing; a one-character query; the not-found page
 
 Checks:
 
@@ -412,6 +412,11 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: The SQL is tested against PGlite, a Postgres that runs inside the test process (a dev dependency), because no database is connected yet. The tests apply both migrations and the seed file, and check that every query gives the same answer as the sample data.
 - 2026-12-01: `db/seed.sql` is made from `db/sample-data.ts` by `scripts/make-seed.mjs`. `npm run db:seed` refuses to run without `-- --yes`, and both database scripts print the database's host name, never the connection string.
 - 2026-12-01: A notice's image attachment is shown with a starting shape of 3 by 4, a portrait poster, and takes its own proportions once loaded, because the database does not hold image sizes. A Cloudinary address is asked for a compressed copy no wider than 1400px.
+- 2026-12-01: The root layout wraps the whole document in a Suspense boundary. Pages built ahead of time are unaffected. The search page, which is worked out on each request, is then sent complete in one piece instead of streamed, which is what makes search work with JavaScript switched off. The page sets `instant = false` and waits for the request with `connection()`.
+- 2026-12-01: The navigation marks the current page, which means reading the address, and Next.js delivers anything that does so a moment after the rest of the page. So the first HTML holds the same navigation without a current page, and the marked version takes its place. This keeps the header from jumping as it loads and keeps the links working without JavaScript. Submenus still need JavaScript to open; every page is also linked from the quick-links row and the footer.
+- 2026-12-01: On the Contact page, a block with no content is left out. Until the client sends its Google Maps link, the placeholder shows as text under the map image instead of a broken link. Whether the client has an office at all is still an open question.
+- 2026-12-01: The headings of the About Us parts that the content shapes do not name (Functions, Vision, Mission, Goal, Core values, Leadership) are interface labels in `ui.ts`.
+- 2026-12-01: The error page uses the `retry` prop, which this Next.js version provides in place of `reset`.
 
 ## Waiting on Evans or the client
 
@@ -440,3 +445,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: Phase 1 pushed over SSH, which was already signed in to GitHub as the repository's owner. Phase 2 built: design tokens, interface components, the site shell with dark mode, the style guide, stub pages and 24 end-to-end tests. Built without reference screenshots. Next: Phase 3.
 - 2026-12-01: Phase 3 built: the data functions on sample data, the nine home page sections and the Services page, with 47 end-to-end tests passing. The design review with the client has not happened: it needs the Vercel address and Evans. Next: Phase 4.
 - 2026-12-01: Phase 4 built without a database: both migrations, the migration and seed scripts, real queries behind the data functions, the notices list, notice pages and Downloads. 145 unit tests and 83 end-to-end tests pass. The SQL has run against PGlite only. Not done: the Evans tasks, so nothing has run against Neon. Next: Phase 5.
+- 2026-12-01: Phase 5 built: About Us, Contact Us, Search, and the not-found and error pages. 153 unit tests and 117 end-to-end tests pass, including search and navigation with JavaScript off. Next: Phase 6.

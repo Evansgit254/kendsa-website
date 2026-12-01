@@ -39,6 +39,40 @@ export const ui = {
   pageLabel: "Page",
   of: "of",
   categories: "Categories",
+  // About Us
+  functions: "Functions",
+  vision: "Vision",
+  mission: "Mission",
+  goal: "Goal",
+  coreValues: "Core values",
+  leadership: "Leadership",
+  contactPrompt: "Have a question for us?",
+  // Contact Us
+  contactDetails: "Contact details",
+  phone: "Phone",
+  openingHours: "Opening hours",
+  findUs: "Find us",
+  openMap: "Open the map in Google Maps",
+  // Search
+  searchPrompt: "Type at least two characters to search the site.",
+  resultsFor: "Results for",
+  searchPages: "Pages",
+  searchNotices: "Notices",
+  searchDocuments: "Documents",
+  noResults: "Nothing matched your search.",
+  noResultsHelp:
+    "Check the spelling, try other words, or look in one of these places:",
+  searchFailed:
+    "Search is not available at the moment. Please try again later. The rest of the site still works.",
+  // Not found and errors
+  notFoundTitle: "Page not found",
+  notFoundText:
+    "There is no page at this address. It may have moved, or the address may be mistyped.",
+  notFoundSearch: "Try a search, or go to one of these pages:",
+  errorTitle: "Something went wrong",
+  errorText:
+    "Sorry, this page could not be shown. Please try again in a moment.",
+  tryAgain: "Try again",
   noNotices: "There are no notices yet.",
   noDownloads: "There are no documents yet.",
 } as const;

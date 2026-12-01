@@ -1,0 +1,278 @@
+import { expect, test } from "@playwright/test";
+import { expectNoSeriousViolations, gotoInTheme, themes } from "./helpers";
+
+test.describe("About Us", () => {
+  test("shows its parts in the order of the spec", async ({ page }) => {
+    await page.goto("/about");
+    const headings = await page
+      .getByRole("main")
+      .getByRole("heading", { level: 2 })
+      .allTextContents();
+    expect(headings).toEqual([
+      "History",
+      "Mandate",
+      "Functions",
+      "Vision",
+      "Mission",
+      "Goal",
+      "Core values",
+      "Leadership",
+    ]);
+  });
+
+  test("the History link in the menu lands on the history section", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await nav.getByRole("button", { name: "About Us" }).click();
+    await nav.getByRole("link", { name: "History" }).click();
+    await expect(page).toHaveURL(/\/about#history$/);
+    await expect(page.locator("#history")).toBeInViewport();
+  });
+
+  test("ends with a link to Contact Us", async ({ page }) => {
+    await page.goto("/about");
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Contact Us" }).last(),
+    ).toHaveAttribute("href", "/contact");
+  });
+});
+
+test.describe("Contact Us", () => {
+  test("shows the address, the contact details and a map, and no form", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+      "Visit us",
+      "Contact details",
+      "Find us",
+    ]);
+    await expect(
+      main.getByRole("link", { name: "+254 733 973 038" }),
+    ).toHaveAttribute("href", "tel:+254733973038");
+    await expect(
+      main.getByRole("link", { name: "kendsaofficial@gmail.com" }),
+    ).toHaveAttribute("href", "mailto:kendsaofficial@gmail.com");
+    await expect(main.locator("form")).toHaveCount(0);
+    await expect(main.locator("iframe")).toHaveCount(0);
+  });
+});
+
+test.describe("search", () => {
+  test("finds a page", async ({ page }) => {
+    await page.goto("/search?q=downloads");
+    const group = page.getByRole("region", { name: /^Pages/ });
+    await expect(
+      group.getByRole("link", { name: "Downloads" }),
+    ).toHaveAttribute("href", "/downloads");
+  });
+
+  test("finds a notice, with its date", async ({ page }) => {
+    await page.goto("/search?q=abstracts");
+    const group = page.getByRole("region", { name: /^Notices/ });
+    const first = group.getByRole("listitem").first();
+    await expect(
+      first.getByRole("link", { name: /^Call for abstracts/ }),
+    ).toHaveAttribute("href", "/news/call-for-abstracts-2027");
+    await expect(first.locator("time")).toHaveText("1 Dec 2026");
+  });
+
+  test("finds a document, with its category", async ({ page }) => {
+    await page.goto("/search?q=guideline");
+    const group = page.getByRole("region", { name: "Documents (2)" });
+    await expect(group.getByRole("listitem")).toHaveCount(2);
+    await expect(group.getByRole("listitem").first()).toContainText(
+      "Sample guidelines",
+    );
+    await expect(group.getByRole("link").first()).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+  });
+
+  test("groups the results and counts them", async ({ page }) => {
+    await page.goto("/search?q=sample");
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Notices (11)" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Documents (9)" }),
+    ).toBeVisible();
+    await expect(page.getByRole("status")).toContainText("“sample”: 20");
+    // Hidden rows are never found.
+    await expect(page.getByRole("main")).not.toContainText("not published");
+  });
+
+  test("keeps the query in the field", async ({ page }) => {
+    await page.goto("/search?q=abstracts");
+    await expect(page.getByRole("main").getByRole("searchbox")).toHaveValue(
+      "abstracts",
+    );
+  });
+
+  test("says so when nothing is found, and offers three places to look", async ({
+    page,
+  }) => {
+    await page.goto("/search?q=zebra");
+    const main = page.getByRole("main");
+    await expect(main).toContainText("Nothing matched your search.");
+    for (const [name, href] of [
+      ["News & Notices", "/news"],
+      ["Downloads", "/downloads"],
+      ["Contact Us", "/contact"],
+    ]) {
+      await expect(main.getByRole("link", { name })).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+  });
+
+  test("asks for more when the query is under two characters", async ({
+    page,
+  }) => {
+    for (const route of ["/search", "/search?q=a", "/search?q=%20%20"]) {
+      await page.goto(route);
+      await expect(page.getByRole("main")).toContainText(
+        "Type at least two characters",
+      );
+      await expect(page.getByRole("status")).toHaveCount(0);
+    }
+  });
+
+  test("copes with quotes, percent signs, SQL words and markup", async ({
+    page,
+  }) => {
+    const queries = [
+      `%`,
+      `100%`,
+      `'`,
+      `"unclosed`,
+      `'; DROP TABLE notices; --`,
+      `SELECT * FROM notices`,
+      `<script>window.hacked = true</script>`,
+      `a OR b AND -c`,
+    ];
+    for (const query of queries) {
+      const response = await page.goto(
+        `/search?q=${encodeURIComponent(query)}`,
+      );
+      expect(response?.status(), query).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        "Search",
+      );
+      await expect(page.getByRole("main")).not.toContainText(
+        "not available at the moment",
+      );
+    }
+    expect(
+      await page.evaluate(() => "hacked" in window),
+      "markup in a query must not run",
+    ).toBe(false);
+  });
+
+  test("cuts a long query to 80 characters", async ({ page }) => {
+    await page.goto(`/search?q=${"a".repeat(200)}`);
+    const value = await page
+      .getByRole("main")
+      .getByRole("searchbox")
+      .inputValue();
+    expect(value).toHaveLength(80);
+  });
+
+  test("is never indexed", async ({ page }) => {
+    await page.goto("/search?q=abstracts");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+  });
+});
+
+test.describe("with JavaScript switched off", () => {
+  test.use({
+    javaScriptEnabled: false,
+    viewport: { width: 1280, height: 800 },
+  });
+
+  test("the header search works and shows results", async ({ page }) => {
+    await page.goto("/about");
+    const search = page.getByRole("banner").getByRole("search");
+    await search.getByRole("searchbox").fill("abstracts");
+    await search.getByRole("button", { name: "Search" }).click();
+
+    await expect(page).toHaveURL(/\/search\?q=abstracts$/);
+    await expect(
+      page.getByRole("main").getByRole("link", { name: /^Call for abstracts/ }),
+    ).toBeVisible();
+  });
+
+  test("the navigation is in the page", async ({ page }) => {
+    await page.goto("/about");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Downloads" })).toBeVisible();
+    await nav.getByRole("link", { name: "News & Notices" }).click();
+    await expect(page).toHaveURL(/\/news$/);
+    await expect(
+      page.getByRole("list", { name: "News & Notices" }).getByRole("listitem"),
+    ).toHaveCount(10);
+  });
+});
+
+test.describe("an address with nothing behind it", () => {
+  test("shows the not-found page with a search and three links", async ({
+    page,
+  }) => {
+    const response = await page.goto("/no-such-page");
+    expect(response?.status()).toBe(404);
+
+    const main = page.getByRole("main");
+    await expect(
+      main.getByRole("heading", { level: 1, name: "Page not found" }),
+    ).toBeVisible();
+    await expect(main.getByRole("searchbox")).toBeVisible();
+    for (const [name, href] of [
+      ["Home", "/"],
+      ["News & Notices", "/news"],
+      ["Contact Us", "/contact"],
+    ]) {
+      await expect(main.getByRole("link", { name })).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+    await expect(page).toHaveTitle(/Page not found/);
+  });
+
+  test("its search form works", async ({ page }) => {
+    await page.goto("/no-such-page");
+    const main = page.getByRole("main");
+    await main.getByRole("searchbox").fill("downloads");
+    await main.getByRole("button", { name: "Search" }).click();
+    await expect(page).toHaveURL(/\/search\?q=downloads$/);
+  });
+});
+
+test.describe("accessibility of About, Contact, Search and not found", () => {
+  for (const route of [
+    "/about",
+    "/contact",
+    "/search",
+    "/search?q=sample",
+    "/search?q=zebra",
+    "/no-such-page",
+  ]) {
+    for (const theme of themes) {
+      test(`${route} has no serious issues in the ${theme} theme`, async ({
+        page,
+      }) => {
+        await gotoInTheme(page, route, theme);
+        await expectNoSeriousViolations(page);
+      });
+    }
+  }
+});

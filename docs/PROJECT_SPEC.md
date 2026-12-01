@@ -691,6 +691,7 @@ Every query is parameterised. Rows are mapped to plain TypeScript types before t
 - Use the caching approach that the installed Next.js version recommends, and read its bundled docs first. Record the choice under "Decisions made" in the build plan
 - As built: Cache Components. Each data function is marked `use cache` with the `content` lifetime from `next.config.ts`: refreshed at most every 10 minutes and kept for 30 days. Notice pages and list pages set `ensureStatic = 'navigation'`, so a page that was not built ahead is built whole on its first visit, and an address with nothing behind it returns a real 404
 - Search results are rendered on each request and are not cached
+- The search page is sent complete, not streamed, so that it works without JavaScript. The root layout's Suspense boundary around the document does this
 
 Neon's free plan pauses the database after a few minutes without queries, and the first query after
 a pause is slower. Caching keeps that delay away from ordinary page views.

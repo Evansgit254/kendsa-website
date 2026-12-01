@@ -22,7 +22,10 @@ export const noticeRoutes = [
   "/news/sample-event-notice",
 ];
 
-export const allRoutes = [...staticRoutes, ...noticeRoutes];
+/** Search results, and an address with nothing behind it. */
+export const otherRoutes = ["/search?q=sample", "/no-such-page"];
+
+export const allRoutes = [...staticRoutes, ...noticeRoutes, ...otherRoutes];
 
 export const themes = ["light", "dark"] as const;
 export type Theme = (typeof themes)[number];

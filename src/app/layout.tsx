@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { QuickLinks } from "@/components/layout/quick-links";
@@ -25,22 +26,28 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // The theme script changes an attribute on <html> before React starts, so
-    // React is told not to treat that difference as an error.
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
-      <body className="flex min-h-dvh flex-col antialiased">
-        <SkipLink />
-        <TopBar />
-        <Header />
-        <QuickLinks />
-        <main id="main" tabIndex={-1} className="flex-1">
-          {children}
-        </main>
-        <Footer />
-      </body>
-    </html>
+    // The boundary around the whole document changes nothing for pages that
+    // are built ahead of time. For the search page, which is worked out on
+    // each request, it makes the server wait and send the finished page in
+    // one piece, so that search works with JavaScript switched off.
+    <Suspense>
+      {/* The theme script changes an attribute on <html> before React starts,
+          so React is told not to treat that difference as an error. */}
+      <html lang="en" className={inter.variable} suppressHydrationWarning>
+        <head>
+          <ThemeScript />
+        </head>
+        <body className="flex min-h-dvh flex-col antialiased">
+          <SkipLink />
+          <TopBar />
+          <Header />
+          <QuickLinks />
+          <main id="main" tabIndex={-1} className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </body>
+      </html>
+    </Suspense>
   );
 }

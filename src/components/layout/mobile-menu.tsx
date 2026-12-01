@@ -25,8 +25,15 @@ type Props = {
  * with the search form, the navigation with its submenus as accordions, and
  * the quick links. The panel closes on Escape and after a link is followed.
  */
-export function MobileMenu({ items, quickLinks, labels, children }: Props) {
-  const pathname = usePathname();
+export function MobileMenuView({
+  items,
+  quickLinks,
+  labels,
+  children,
+  pathname: knownPathname,
+}: Props & { pathname: string | null }) {
+  // Null in the first HTML of a page, before the address is known.
+  const pathname = knownPathname ?? "";
   const baseId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -166,4 +173,13 @@ export function MobileMenu({ items, quickLinks, labels, children }: Props) {
       </div>
     </div>
   );
+}
+
+/**
+ * The menu with the current page marked. Like MainNav, it takes the place of
+ * the plain view once the address is known.
+ */
+export function MobileMenu(props: Props) {
+  const pathname = usePathname();
+  return <MobileMenuView {...props} pathname={pathname} />;
 }
