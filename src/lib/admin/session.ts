@@ -68,21 +68,26 @@ export async function currentSessionHash(): Promise<string> {
 export type SignInResult = "ok" | "wrong" | "locked" | "no-database";
 
 /**
- * Checks an email address and password, and starts a session when they match.
- * A wrong password and an unknown address give the same answer and take the
- * same time, so neither says whether an account exists.
+ * Checks an email address or username and a password, and starts a session
+ * when they match. A wrong password and an unknown name give the same answer
+ * and take the same time, so neither says whether an account exists.
  */
 export async function signIn(
-  email: string,
+  identifier: string,
   password: string,
 ): Promise<SignInResult> {
   if (!hasDatabase()) return "no-database";
 
   const store = adminStore();
-  const address = email.trim().toLowerCase();
+  const typed = identifier.trim().toLowerCase();
   const ip = await clientAddress();
 
-  const failures = await store.recentFailures(address, ip, LOCK_MINUTES);
+  // Failed attempts are counted against the account, whichever of its two
+  // names was typed, so that switching between them earns no extra guesses.
+  const user = await store.findUserForSignIn(typed);
+  const counted = user ? user.email.toLowerCase() : typed;
+
+  const failures = await store.recentFailures(counted, ip, LOCK_MINUTES);
   if (
     failures.byEmail >= MAX_FAILURES_PER_EMAIL ||
     failures.byIp >= MAX_FAILURES_PER_NETWORK
@@ -90,13 +95,12 @@ export async function signIn(
     return "locked";
   }
 
-  const user = await store.findUserForSignIn(address);
   const matches = await verifyPassword(
     password,
     user?.passwordHash ?? UNUSABLE_HASH,
   );
   const ok = Boolean(user && user.isActive && matches);
-  await store.recordAttempt(address, ip, ok);
+  await store.recordAttempt(counted, ip, ok);
   if (!ok || !user) return "wrong";
 
   const token = randomBytes(32).toString("base64url");

@@ -37,19 +37,22 @@ export async function signInAction(
   _previous: FormState,
   form: FormData,
 ): Promise<FormState> {
-  const email = String(form.get("email") ?? "").trim();
+  const identifier = String(form.get("identifier") ?? "").trim();
   const password = String(form.get("password") ?? "");
-  const values = { email };
+  const values = { identifier };
 
-  if (!email || !password) {
-    return { message: "Type your email address and your password.", values };
+  if (!identifier || !password) {
+    return {
+      message: "Type your email address or username, and your password.",
+      values,
+    };
   }
 
-  const result = await signIn(email, password);
+  const result = await signIn(identifier, password);
   if (result === "ok") redirect("/admin");
 
   const messages = {
-    wrong: "That email address and password do not match an account.",
+    wrong: "That name and password do not match an account.",
     locked:
       "There have been too many failed attempts. Wait 15 minutes and try again.",
     "no-database":

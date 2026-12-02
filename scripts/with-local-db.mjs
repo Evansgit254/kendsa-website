@@ -9,7 +9,11 @@
 // in LOCAL_DATABASE_URL and LOCAL_DATABASE_TOKEN.
 //
 // With LOCAL_ADMIN_EMAIL and LOCAL_ADMIN_PASSWORD set, an account with that
-// sign-in is made if there is none. The end-to-end tests use this.
+// sign-in is made in the local database if there is none. LOCAL_ADMIN_USERNAME
+// and LOCAL_ADMIN_NAME are optional. The end-to-end tests use this, and so can
+// a developer, from .env.local. It is for the local database only: it never
+// runs against DATABASE_URL, and it does not apply the rule on password length
+// that `npm run admin:create` does.
 
 import { spawn } from "node:child_process";
 import {
@@ -22,6 +26,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { emailProblem, usernameProblem } from "./lib/accounts.mjs";
 import { startLocalDatabase } from "./lib/local-db.mjs";
 import { hashPassword } from "./lib/password.mjs";
 
@@ -86,22 +91,32 @@ if (!env.DATABASE_URL?.trim()) {
   console.log(`[local database] Ready, with its data in ${dataDir}`);
 
   const email = env.LOCAL_ADMIN_EMAIL?.trim().toLowerCase();
+  const username = env.LOCAL_ADMIN_USERNAME?.trim().toLowerCase() || null;
   const password = env.LOCAL_ADMIN_PASSWORD;
   if (email && password) {
-    const existing = await database.db.query(
-      "select 1 from admin_users where lower(email) = $1",
-      [email],
-    );
-    if (existing.length === 0) {
-      await database.db.query(
-        "insert into admin_users (email, name, password_hash) values ($1, $2, $3)",
-        [
-          email,
-          env.LOCAL_ADMIN_NAME ?? "Local Officer",
-          await hashPassword(password),
-        ],
+    const problem =
+      emailProblem(email) ?? (username ? usernameProblem(username) : null);
+    if (problem) {
+      console.error(`[local database] No account was made. ${problem}`);
+    } else {
+      const existing = await database.db.query(
+        "select 1 from admin_users where lower(email) = $1 or username = $2",
+        [email, username],
       );
-      console.log(`[local database] Made the account ${email}`);
+      if (existing.length === 0) {
+        await database.db.query(
+          "insert into admin_users (email, name, username, password_hash) values ($1, $2, $3, $4)",
+          [
+            email,
+            env.LOCAL_ADMIN_NAME ?? "Local Officer",
+            username,
+            await hashPassword(password),
+          ],
+        );
+        console.log(
+          `[local database] Made the account ${username ? `${username} (${email})` : email}`,
+        );
+      }
     }
   }
 

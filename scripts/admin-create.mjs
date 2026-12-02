@@ -1,14 +1,15 @@
 // Makes an account for the admin dashboard, or sets a new password for one
 // that exists (spec section 15.3). Run it with `npm run admin:create`.
 //
-// It asks for the email address, the name and the password. The password is
-// not shown as it is typed, is never printed, and is stored only as a hash.
+// It asks for the email address, the name, an optional username and the
+// password. The password is not shown as it is typed, is never printed, and is
+// stored only as a hash. An officer signs in with the email address or the
+// username.
 
 import { createInterface } from "node:readline/promises";
+import { emailProblem, usernameProblem } from "./lib/accounts.mjs";
 import { connect } from "./lib/connect.mjs";
 import { hashPassword, passwordProblem } from "./lib/password.mjs";
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function ask(question) {
   const prompt = createInterface({
@@ -61,7 +62,8 @@ try {
   console.log(`Database: ${host}`);
 
   const email = (await ask("Email address: ")).toLowerCase();
-  if (!EMAIL.test(email)) throw new Error("That is not an email address.");
+  const badEmail = emailProblem(email);
+  if (badEmail) throw new Error(badEmail);
 
   const existing = await db.query(
     "select id, name from admin_users where lower(email) = $1",
@@ -75,6 +77,25 @@ try {
   }
   const name = account ? account.name : await ask("Name: ");
   if (!name) throw new Error("A name is needed.");
+
+  let username = null;
+  if (!account) {
+    username =
+      (
+        await ask("Username (optional, press Enter for none): ")
+      ).toLowerCase() || null;
+    if (username) {
+      const badUsername = usernameProblem(username);
+      if (badUsername) throw new Error(badUsername);
+      const taken = await db.query(
+        "select 1 from admin_users where username = $1",
+        [username],
+      );
+      if (taken.length > 0) {
+        throw new Error("Another account already has that username.");
+      }
+    }
+  }
 
   const password = await askHidden("Password (at least 12 characters): ");
   const problem = passwordProblem(password);
@@ -95,10 +116,12 @@ try {
     console.log(`Done. The password for ${email} is changed.`);
   } else {
     await db.query(
-      "insert into admin_users (email, name, password_hash) values ($1, $2, $3)",
-      [email, name, hash],
+      "insert into admin_users (email, name, username, password_hash) values ($1, $2, $3, $4)",
+      [email, name, username, hash],
     );
-    console.log(`Done. ${name} can now sign in at /admin with ${email}.`);
+    console.log(
+      `Done. ${name} can now sign in at /admin with ${username ? `${username} or ${email}` : email}.`,
+    );
   }
 } catch (error) {
   console.error(error.message);

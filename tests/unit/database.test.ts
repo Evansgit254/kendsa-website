@@ -60,6 +60,7 @@ describe("migrations", () => {
       "001_init.sql",
       "002_conference_notices.sql",
       "003_admin.sql",
+      "004_admin_usernames.sql",
     ]);
   });
 
@@ -75,9 +76,10 @@ describe("migrations", () => {
       "001_init.sql",
       "002_conference_notices.sql",
       "003_admin.sql",
+      "004_admin_usernames.sql",
     ]);
     expect(second).toEqual([]);
-    expect(log).toHaveLength(3);
+    expect(log).toHaveLength(4);
     const recorded = await db.query(
       "select name from schema_migrations order by name",
       [],

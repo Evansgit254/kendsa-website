@@ -109,8 +109,8 @@ describe("accounts and sessions", () => {
   beforeAll(async () => {
     ({ sql } = await open());
     const rows = await sql`
-      insert into admin_users (email, name, password_hash)
-      values ('Officer@Example.org', 'An Officer', 'hash')
+      insert into admin_users (email, name, username, password_hash)
+      values ('Officer@Example.org', 'An Officer', 'officer', 'hash')
       returning id`;
     userId = Number(rows[0].id);
   });
@@ -120,10 +120,38 @@ describe("accounts and sessions", () => {
     expect(user).toMatchObject({
       id: userId,
       name: "An Officer",
+      username: "officer",
       passwordHash: "hash",
       isActive: true,
     });
     expect(await store().findUserForSignIn("nobody@example.org")).toBeNull();
+  });
+
+  it("finds the same account by its username", async () => {
+    expect((await store().findUserForSignIn("officer"))?.id).toBe(userId);
+    expect((await store().findUserForSignIn("OFFICER"))?.id).toBe(userId);
+    expect(await store().findUserForSignIn("office")).toBeNull();
+    expect(await store().findUserForSignIn("")).toBeNull();
+  });
+
+  it("refuses a username that is taken, or that could pass for an address", async () => {
+    const add = (email: string, username: string) =>
+      sql`insert into admin_users (email, name, username, password_hash)
+          values (${email}, 'Another', ${username}, 'hash')`;
+    await expect(add("second@example.org", "officer")).rejects.toThrow();
+    await expect(add("second@example.org", "a@b.org")).rejects.toThrow();
+    await expect(add("second@example.org", "Officer2")).rejects.toThrow();
+    await expect(add("second@example.org", "ab")).rejects.toThrow();
+  });
+
+  it("lets an account have no username", async () => {
+    await sql`insert into admin_users (email, name, password_hash)
+              values ('plain@example.org', 'No Username', 'hash')`;
+    await sql`insert into admin_users (email, name, password_hash)
+              values ('plain2@example.org', 'No Username Either', 'hash')`;
+    expect(
+      (await store().findUserForSignIn("plain@example.org"))?.username,
+    ).toBeNull();
   });
 
   it("refuses a second account for the same address", async () => {

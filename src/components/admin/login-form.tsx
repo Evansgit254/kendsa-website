@@ -15,12 +15,13 @@ export function LoginForm() {
     <form action={action} className="space-y-5">
       <FormMessage state={state} />
       <TextInput
-        id="email"
-        name="email"
-        type="email"
-        label="Email address"
+        id="identifier"
+        name="identifier"
+        label="Email address or username"
         autoComplete="username"
-        defaultValue={state.values?.email}
+        autoCapitalize="none"
+        spellCheck={false}
+        defaultValue={state.values?.identifier}
         required
       />
       <TextInput

@@ -130,6 +130,22 @@ test.describe("signing in", () => {
     expect(await page.evaluate(() => document.cookie)).not.toContain("admin");
   });
 
+  test("an officer can sign in with a username in place of the email address", async ({
+    page,
+  }) => {
+    await page.goto("/admin/login");
+    // Capitals in what is typed make no difference.
+    await page
+      .getByLabel("Email address or username")
+      .fill(testOfficer.username.toUpperCase());
+    await page.getByLabel("Password").fill(testOfficer.password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(
+      page.getByRole("heading", { name: `Welcome, ${testOfficer.name}` }),
+    ).toBeVisible();
+  });
+
   test("signing out ends the session", async ({ page }) => {
     await signIn(page);
     await page.getByRole("button", { name: "Sign out" }).click();

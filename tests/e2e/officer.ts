@@ -3,6 +3,7 @@
 // local database to make this account when it starts.
 export const testOfficer = {
   email: "officer@example.org",
+  username: "officer",
   password: "a throwaway test password",
   name: "Test Officer",
 };

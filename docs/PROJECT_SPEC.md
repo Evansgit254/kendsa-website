@@ -916,6 +916,7 @@ The target is WCAG 2.2 level AA.
 | `ALLOW_INDEXING` | Vercel, Production only | `true` from launch day. See section 11.4 |
 | `NEXT_PUBLIC_GA_ID` | Vercel, Production only | Google Analytics 4 measurement ID. Optional |
 | `GOOGLE_SITE_VERIFICATION` | Vercel, Production only | Search Console verification tag. Optional |
+| `LOCAL_ADMIN_EMAIL`, `LOCAL_ADMIN_USERNAME`, `LOCAL_ADMIN_NAME`, `LOCAL_ADMIN_PASSWORD` | `.env.local` only, never Vercel | Optional. An account for the local database (section 15.6) |
 
 The Neon integration adds other variables too, such as the `PG*` set. The site does not use them.
 `LOCAL_DATABASE_URL` and `LOCAL_DATABASE_TOKEN` are set by `npm run dev` itself when it starts the
@@ -972,10 +973,11 @@ It uses the site's design tokens and works at 360px, in both themes, and by keyb
 
 ### 15.3 Sign-in
 
-- An account is an email address, a name and a password, in the `admin_users` table. There is no sign-up page. Evans creates an account with `npm run admin:create`, which asks for the password without showing it
+- An account is an email address, a name, an optional username and a password, in the `admin_users` table. There is no sign-up page. Evans creates an account with `npm run admin:create`, which asks for the password without showing it
+- An officer signs in with the email address or the username, in any capitals. A username is 3 to 30 lower-case letters, numbers, dots, hyphens and underscores, and never holds an `@`, so it cannot be mistaken for an email address
 - A password is at least 12 characters. It is stored as a salted scrypt hash, never as text
 - Signing in creates a random session token. The browser holds it in a cookie that scripts cannot read, that is sent only over HTTPS on the live site, and that is sent only to `/admin`. The database holds a SHA-256 hash of the token, so a copy of the database cannot be used to sign in. A session ends after 7 days, at sign-out, or when the password changes
-- After 5 failed attempts for one email address, or 20 from one network address, in 15 minutes, sign-in is refused for the rest of that time. The message never says whether the email address exists
+- After 5 failed attempts for one account, or 20 from one network address, in 15 minutes, sign-in is refused for the rest of that time. Attempts by email address and by username count against the same account. The message never says whether an account exists
 - Every admin page and every Server Action checks the session itself, on the server, before it reads or changes anything. A layout check alone is not relied on
 - In front of that, `src/proxy.ts` answers any request to `/admin` that carries no session cookie with a redirect to the sign-in page, before a page starts to render. It only looks at whether the cookie is there, so it is a convenience and not the protection
 - No auth library or outside service is used. The session code follows the bundled Next.js authentication guide
@@ -1002,7 +1004,13 @@ points the site at it. It listens on this machine only and needs a token made at
 end-to-end tests run against a fresh copy. `npm run build` on its own, as in CI, still uses the
 sample data in memory and has no dashboard to sign in to.
 
+For convenience on a developer's machine, `npm run dev` makes one account in the local database
+when `LOCAL_ADMIN_EMAIL` and `LOCAL_ADMIN_PASSWORD` are set in `.env.local`. This is the only way to
+make an account whose password is shorter than 12 characters, and it cannot reach the real database:
+it runs only when no `DATABASE_URL` is set. Never give such a sign-in to an account on the real
+database.
+
 ### 15.7 Tables
 
 Migration `003_admin.sql` adds `admin_users`, `admin_sessions`, `admin_login_attempts` and
-`site_content`.
+`site_content`. Migration `004_admin_usernames.sql` adds the optional `username` to `admin_users`.

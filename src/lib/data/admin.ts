@@ -11,6 +11,7 @@ import type { Sql } from "./sql";
 export type AdminUser = { id: number; email: string; name: string };
 
 export type AdminUserForSignIn = AdminUser & {
+  username: string | null;
   passwordHash: string;
   isActive: boolean;
 };
@@ -137,20 +138,34 @@ export function createAdminStore(sql: Sql, now: () => Date = () => new Date()) {
   return {
     // --- Accounts and sessions ---------------------------------------------
 
-    async findUserForSignIn(email: string): Promise<AdminUserForSignIn | null> {
+    /**
+     * The account that signs in with this email address or this username. A
+     * username never holds an "@" and an email address always does, so one
+     * identifier cannot match two accounts.
+     */
+    async findUserForSignIn(
+      identifier: string,
+    ): Promise<AdminUserForSignIn | null> {
       const rows = await sql`
-        select id, email, name, password_hash, is_active
+        select id, email, name, username, password_hash, is_active
         from admin_users
-        where lower(email) = lower(${email})`;
+        where lower(email) = lower(${identifier})
+           or username = lower(${identifier})`;
       const row = rows[0];
       if (!row) return null;
       return {
         ...toUser(row),
+        username: row.username == null ? null : String(row.username),
         passwordHash: String(row.password_hash),
         isActive: Boolean(row.is_active),
       };
     },
 
+    /**
+     * `email` is the account's email address when the sign-in named an
+     * account, by either its address or its username, and what was typed
+     * otherwise.
+     */
     async recordAttempt(email: string, ip: string, succeeded: boolean) {
       await sql`
         insert into admin_login_attempts (email, ip, succeeded)

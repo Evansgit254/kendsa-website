@@ -13,6 +13,9 @@ const adminTests = /admin\.spec\.ts$/;
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
+  // A few browsers at a time. The default, half the processor's cores, is more
+  // than a laptop with other work open can spare.
+  workers: process.env.CI ? 2 : 4,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
@@ -49,6 +52,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: baseURL,
       NEXT_TELEMETRY_DISABLED: "1",
       LOCAL_ADMIN_EMAIL: testOfficer.email,
+      LOCAL_ADMIN_USERNAME: testOfficer.username,
       LOCAL_ADMIN_PASSWORD: testOfficer.password,
       LOCAL_ADMIN_NAME: testOfficer.name,
     },

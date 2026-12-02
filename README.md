@@ -36,13 +36,18 @@ There is no sign-up page. Make an account from the terminal, while `npm run dev`
 npm run admin:create
 ```
 
-It asks for an email address, a name and a password of at least 12 characters, and does not show the
-password as you type. Run it again with the same email address to set a new password. Against the
-real database, it uses the connection string in `.env.local`.
+It asks for an email address, a name, an optional username and a password of at least 12
+characters, and does not show the password as you type. An officer signs in with the email address
+or the username. Run it again with the same email address to set a new password. Against the real
+database, it uses the connection string in `.env.local`.
+
+For the local database only, you can instead set `LOCAL_ADMIN_EMAIL`, `LOCAL_ADMIN_USERNAME` and
+`LOCAL_ADMIN_PASSWORD` in `.env.local`, and `npm run dev` makes that account when it starts. This
+skips the rule on password length, so it is for your own machine and never for the live site.
 
 Passwords are stored as salted scrypt hashes. A session is a random token in a cookie that scripts
 cannot read and that is sent only to `/admin`; the database keeps only its hash. Sign-in is refused
-for 15 minutes after five failed attempts for one address.
+for 15 minutes after five failed attempts for one account.
 
 ## Commands
 

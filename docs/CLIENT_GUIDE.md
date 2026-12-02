@@ -12,7 +12,8 @@ to know how websites are built.
 ## Signing in
 
 1. Go to `[[TODO: the address of the website]]/admin`.
-2. Type your email address and your password, and choose **Sign in**.
+2. Type your email address, or your username if you were given one, and your password. Then
+   choose **Sign in**.
    `[[SCREENSHOT: the sign-in page]]`
 
 Each officer has their own account. The developer makes it for you: there is no page to sign up on.
@@ -21,7 +22,7 @@ Do not share an account. When an officer leaves, tell the developer, who switche
 You stay signed in on that computer for 7 days. On a shared computer, choose **Sign out** at the top
 when you finish.
 
-After five wrong passwords in a row, signing in is blocked for that email address for 15 minutes.
+After five wrong passwords in a row, signing in is blocked for that account for 15 minutes.
 Wait, then try again. If you have forgotten your password, ask the developer to set a new one.
 
 To change your password, choose **Account** at the top. A good password is at least 12 characters:
@@ -218,7 +219,8 @@ kept, so copy it somewhere first if you will want it again.
 
 ## If something goes wrong
 
-- **You cannot sign in.** Check the email address. After five wrong passwords, wait 15 minutes.
+- **You cannot sign in.** Check the email address or username. After five wrong passwords, wait 15
+  minutes.
   Otherwise ask the developer for a new password.
 - **A change has not appeared.** Reload the page on the website. For a notice or a document, check
   that **Published** is ticked and that the date is not in the future.
