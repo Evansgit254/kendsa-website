@@ -13,6 +13,7 @@ export const ui = {
   switchToLight: "Switch to light mode",
   call: "Call",
   email: "Email",
+  emailUs: "Email us",
   breadcrumb: "Breadcrumb",
   pagination: "Pagination",
   pageWord: "page",
@@ -62,6 +63,7 @@ export const ui = {
   searchPages: "Pages",
   searchNotices: "Notices",
   searchDocuments: "Documents",
+  pageResult: "Page",
   noResults: "Nothing matched your search.",
   noResultsHelp:
     "Check the spelling, try other words, or look in one of these places:",

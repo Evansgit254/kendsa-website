@@ -1,6 +1,6 @@
-import { CircleCheck } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, CardNumber } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
@@ -9,11 +9,12 @@ import { SiteImage } from "@/components/ui/site-image";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { getContent } from "@/lib/data";
+import { leadList } from "@/lib/lead-list";
 import { innerPageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = () => innerPageMetadata("about", "/about");
 
-const statementColumns = {
+const columnsFrom768 = {
   1: "",
   2: "md:grid-cols-2",
   3: "md:grid-cols-3",
@@ -22,7 +23,11 @@ const statementColumns = {
 // The association in full (spec section 6.2): who it is, what it stands for,
 // its history, how it is led, its committees and its partners. Each part is
 // left out when it has no content, so the client can supply as much or as
-// little as it wants. The parts sit on alternating backgrounds.
+// little as it wants.
+//
+// The layout follows the design made in Google Stitch: parts on white and on
+// the tinted surface in turn, with white cards on the tint and tinted cards
+// on white.
 export default async function AboutPage() {
   const { about, pages } = await getContent();
   const page = pages.about;
@@ -38,7 +43,6 @@ export default async function AboutPage() {
   const roles = about.roles ?? [];
   const committees = about.committees ?? [];
   const partners = about.partners ?? [];
-  const hasIntro = about.intro.trim() !== "";
 
   return (
     <>
@@ -48,128 +52,151 @@ export default async function AboutPage() {
         crumbs={[{ label: page.title, href: "/about" }]}
       />
 
-      {(hasIntro || sections.length > 0 || functions.length > 0) && (
+      {about.intro.trim() && (
         <Section>
-          <Container className="space-y-12 lg:space-y-16">
-            {hasIntro && (
-              <Prose
-                markdown={about.intro}
-                className="text-xl leading-relaxed lg:text-2xl lg:leading-relaxed"
-              />
-            )}
-
-            {sections.map((section) => (
-              <section
-                key={section.id}
-                id={section.id}
-                aria-labelledby={`${section.id}-title`}
-              >
-                <h2 id={`${section.id}-title`} className="text-h2">
-                  {section.heading}
-                </h2>
-                <Prose markdown={section.body} className="mt-4 text-lg" />
-              </section>
-            ))}
-
-            {functions.length > 0 && (
-              <section aria-labelledby="functions-title">
-                <h2 id="functions-title" className="text-h2">
-                  {ui.functions}
-                </h2>
-                <ol className="mt-4 max-w-[70ch] list-decimal space-y-2 pl-6">
-                  {functions.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ol>
-              </section>
-            )}
+          <Container>
+            <Prose
+              markdown={about.intro}
+              className="max-w-4xl text-lg leading-relaxed"
+            />
           </Container>
         </Section>
       )}
 
-      {(statements.length > 0 || values.length > 0) && (
-        <Section tone="surface">
-          <Container className="space-y-12 lg:space-y-16">
-            {statements.length > 0 && (
-              <ul
-                className={cx(
-                  "grid gap-4",
-                  statementColumns[statements.length as 1 | 2 | 3],
-                )}
-              >
-                {statements.map((statement, index) => (
-                  <li key={statement.label}>
-                    {/* The first, the vision, is on the brand green. */}
-                    <div
-                      className={cx(
-                        "h-full rounded-3xl p-7 lg:p-9",
-                        index === 0
-                          ? "bg-brand text-on-brand"
-                          : "border border-border bg-bg shadow-card",
-                      )}
-                    >
-                      <h2
-                        className={cx(
-                          "text-label",
-                          index === 0 ? "text-on-brand-muted" : "text-primary",
-                        )}
-                      >
-                        {statement.label}
-                      </h2>
-                      <p className="mt-3 font-display text-xl leading-snug font-bold lg:text-2xl">
-                        {statement.text}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
+      {sections.map((section) => {
+        // A body written as a line and a list of titled entries is a row of
+        // cards. Any other body is running text.
+        const cards = leadList(section.body);
 
-            {values.length > 0 && (
-              <section aria-labelledby="values-title">
-                <h2 id="values-title" className="text-h2">
-                  {ui.coreValues}
-                </h2>
-                <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {values.map((value) => (
-                    <Card key={value.label} tone="plain">
-                      <dt className="font-display text-lg font-bold">
-                        {value.label}
-                      </dt>
-                      <dd className="mt-2 text-text-muted">{value.text}</dd>
-                    </Card>
-                  ))}
-                </dl>
-              </section>
-            )}
+        return (
+          <Section
+            key={section.id}
+            id={section.id}
+            tone="surface"
+            aria-labelledby={`${section.id}-title`}
+          >
+            <Container>
+              <h2 id={`${section.id}-title`} className="text-h2">
+                {section.heading}
+              </h2>
+              {cards ? (
+                <>
+                  {cards.lead && (
+                    <Prose
+                      markdown={cards.lead}
+                      className="mt-4 max-w-3xl text-lg text-text-muted"
+                    />
+                  )}
+                  <ol
+                    className={cx(
+                      "mt-10 grid gap-4 lg:gap-6",
+                      cards.items.length % 3 === 0
+                        ? "md:grid-cols-3"
+                        : "md:grid-cols-2",
+                    )}
+                  >
+                    {cards.items.map((item, index) => (
+                      <li key={item.title}>
+                        <Card tone="plain" className="h-full">
+                          <CardNumber value={index + 1} />
+                          <h3 className="mt-5 text-h3">{item.title}</h3>
+                          <Prose
+                            markdown={item.text}
+                            className="mt-2 text-text-muted"
+                          />
+                        </Card>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : (
+                <Prose markdown={section.body} className="mt-4 text-lg" />
+              )}
+            </Container>
+          </Section>
+        );
+      })}
+
+      {functions.length > 0 && (
+        <Section aria-labelledby="functions-title">
+          <Container>
+            <h2 id="functions-title" className="text-h2">
+              {ui.functions}
+            </h2>
+            <ol className="mt-6 max-w-[70ch] list-decimal space-y-2 pl-6">
+              {functions.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          </Container>
+        </Section>
+      )}
+
+      {statements.length > 0 && (
+        <Section>
+          <Container>
+            <ul
+              className={cx(
+                "grid gap-4 lg:gap-6",
+                columnsFrom768[statements.length as 1 | 2 | 3],
+              )}
+            >
+              {statements.map((statement) => (
+                <li key={statement.label}>
+                  <Card className="h-full shadow-card lg:p-8">
+                    <h2 className="text-h3">{statement.label}</h2>
+                    <p className="mt-3 leading-relaxed text-text-muted">
+                      {statement.text}
+                    </p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
+
+      {values.length > 0 && (
+        <Section tone="surface" aria-labelledby="values-title">
+          <Container>
+            <h2 id="values-title" className="text-h2">
+              {ui.coreValues}
+            </h2>
+            <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {values.map((value) => (
+                <Card key={value.label} tone="plain">
+                  <dt className="text-h3">{value.label}</dt>
+                  <dd className="mt-2 text-text-muted">{value.text}</dd>
+                </Card>
+              ))}
+            </dl>
           </Container>
         </Section>
       )}
 
       {events.length > 0 && (
-        <Section id="history" aria-labelledby="history-title">
-          <Container className="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_2fr]">
+        <Section id="history" tone="surface" aria-labelledby="history-title">
+          <Container>
             <h2 id="history-title" className="text-h2">
               {ui.history}
             </h2>
             {/* The line down the side joins the entries, oldest first. */}
-            <ol className="border-l-2 border-border">
+            <ol className="mt-10 ml-2 space-y-4 border-l-2 border-primary/30 pl-6 md:pl-8">
               {events.map((event) => (
-                <li
-                  key={`${event.date}-${event.title}`}
-                  className="relative pb-4 pl-6 last:pb-0 md:pl-8"
-                >
+                <li key={`${event.date}-${event.title}`} className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute top-6 -left-[9px] size-4 rounded-full border-4 border-bg bg-accent"
+                    className="absolute top-6 -left-[calc(1.5rem+9px)] size-4 rounded-full border-4 border-surface bg-primary md:-left-[calc(2rem+9px)]"
                   />
-                  <Card className="p-5">
-                    <p className="text-label text-primary">{event.date}</p>
-                    <h3 className="mt-1.5 font-display text-lg leading-snug font-bold">
+                  <Card tone="plain" className="p-5">
+                    <p className="text-sm font-semibold text-primary">
+                      {event.date}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg leading-snug font-bold">
                       {event.title}
                     </h3>
                     {event.detail && (
-                      <p className="mt-1 max-w-[70ch] text-text-muted">
+                      <p className="mt-1 text-sm text-text-muted">
                         {event.detail}
                       </p>
                     )}
@@ -178,7 +205,7 @@ export default async function AboutPage() {
                         image={event.image}
                         width={1200}
                         height={675}
-                        sizes="(min-width: 1024px) 576px, 100vw"
+                        sizes="(min-width: 768px) 576px, 100vw"
                         className="mt-4 aspect-video w-full max-w-xl rounded-xl object-cover"
                       />
                     )}
@@ -191,15 +218,15 @@ export default async function AboutPage() {
       )}
 
       {roles.length > 0 && (
-        <Section tone="surface" aria-labelledby="leadership-title">
+        <Section aria-labelledby="leadership-title">
           <Container>
             <h2 id="leadership-title" className="text-h2">
               {ui.leadershipStructure}
             </h2>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {roles.map((role) => (
                 <li key={role.title}>
-                  <Card tone="plain" className="h-full">
+                  <Card className="h-full shadow-card">
                     {/* A holder shows only once they have agreed to be named. */}
                     {role.holder?.image && (
                       <SiteImage
@@ -210,9 +237,7 @@ export default async function AboutPage() {
                         className="mb-4 size-20 rounded-full object-cover"
                       />
                     )}
-                    <h3 className="font-display text-lg leading-snug font-bold">
-                      {role.title}
-                    </h3>
+                    <h3 className="text-h3">{role.title}</h3>
                     {role.holder && (
                       <p className="mt-1 font-semibold text-primary">
                         {role.holder.name}
@@ -228,15 +253,19 @@ export default async function AboutPage() {
       )}
 
       {committees.length > 0 && (
-        <Section id="committees" aria-labelledby="committees-title">
+        <Section
+          id="committees"
+          tone="surface"
+          aria-labelledby="committees-title"
+        >
           <Container>
             <h2 id="committees-title" className="text-h2">
               {ui.committees}
             </h2>
-            <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+            <ul className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
               {committees.map((committee) => (
                 <li key={committee.name}>
-                  <Card className="h-full border-t-4 border-t-accent">
+                  <Card tone="plain" className="h-full">
                     <h3 className="text-h3">{committee.name}</h3>
                     <ul className="mt-4 space-y-2.5 text-text-muted">
                       {committee.points.map((point) => (
@@ -258,16 +287,16 @@ export default async function AboutPage() {
       )}
 
       {partners.length > 0 && (
-        <Section tone="surface" id="partners" aria-labelledby="partners-title">
+        <Section id="partners" aria-labelledby="partners-title">
           <Container>
             <h2 id="partners-title" className="text-h2">
               {ui.partners}
             </h2>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {partners.map((partner) => (
                 <li key={partner.name}>
-                  <Card tone="plain" className="h-full">
-                    <h3 className="font-display leading-snug font-bold">
+                  <Card className="h-full p-5 shadow-card">
+                    <h3 className="font-display text-lg leading-snug font-bold">
                       {partner.name}
                     </h3>
                     <p className="mt-2 text-sm text-text-muted">
@@ -281,11 +310,12 @@ export default async function AboutPage() {
         </Section>
       )}
 
-      <section className="on-brand bg-brand text-on-brand">
-        <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 py-12 lg:py-16">
-          <p className="text-h2">{ui.contactPrompt}</p>
-          <ButtonLink href="/contact" variant="onBrand">
+      <section className="bg-surface">
+        <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center lg:py-16">
+          <p className="text-h3 lg:text-h2">{ui.contactPrompt}</p>
+          <ButtonLink href="/contact">
             {pages.contact.title}
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
           </ButtonLink>
         </Container>
       </section>

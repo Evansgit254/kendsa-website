@@ -1,10 +1,13 @@
+import { CalendarDays, Download, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { SearchForm } from "@/components/layout/search-form";
 import { AppLink } from "@/components/ui/app-link";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { ui } from "@/content/ui";
+import { cx } from "@/lib/cx";
 import {
   getContent,
   searchDownloads,
@@ -24,28 +27,34 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const resultLink =
-  "text-primary text-lg font-semibold underline-offset-4 hover:underline";
+  "text-primary font-display text-xl leading-snug font-bold underline-offset-4 hover:underline";
+const resultCard =
+  "h-full rounded-2xl border border-border bg-bg p-6 shadow-card";
+const searchCard =
+  "rounded-3xl border border-border bg-bg p-5 shadow-card lg:p-8";
 
+/** One kind of result, under its heading and count, as a grid of cards. */
 function Group({
   id,
   title,
   count,
+  columns,
   children,
 }: {
   id: string;
   title: string;
   count: number;
+  /** The grid's columns from 768px up. Without it, one column. */
+  columns?: string;
   children: React.ReactNode;
 }) {
   if (count === 0) return null;
   return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="text-h3">
+    <section aria-labelledby={id} className="mt-10 lg:mt-12">
+      <h2 id={id} className="border-b border-border pb-3 text-h3">
         {title} <span className="font-normal text-text-muted">({count})</span>
       </h2>
-      <ul className="mt-3 divide-y divide-border border-y border-border">
-        {children}
-      </ul>
+      <ul className={cx("mt-6 grid gap-4 lg:gap-6", columns)}>{children}</ul>
     </section>
   );
 }
@@ -63,14 +72,10 @@ async function Results({
 
   if (!isSearchable(query)) {
     return (
-      <>
-        <SearchForm
-          id="search-page"
-          defaultValue={query}
-          className="max-w-xl"
-        />
+      <div className={searchCard}>
+        <SearchForm id="search-page" defaultValue={query} large />
         <p className="mt-4 text-text-muted">{ui.searchPrompt}</p>
-      </>
+      </div>
     );
   }
 
@@ -98,32 +103,34 @@ async function Results({
 
   return (
     <>
-      <SearchForm id="search-page" defaultValue={query} className="max-w-xl" />
-
-      <p className="mt-6 text-lg" role="status">
-        {ui.resultsFor} <strong>“{query}”</strong>: {total}
-      </p>
+      <div className={searchCard}>
+        <SearchForm id="search-page" defaultValue={query} large />
+        <p className="mt-4 text-text-muted" role="status">
+          {ui.resultsFor} <strong className="text-text">“{query}”</strong>:{" "}
+          <strong className="text-primary">{total}</strong>
+        </p>
+      </div>
 
       {failed && (
-        <p className="mt-4 max-w-3xl rounded-r-2xl border-l-4 border-accent bg-surface p-4">
+        <p className="mt-6 max-w-3xl rounded-r-2xl border-l-4 border-accent bg-bg p-4">
           {ui.searchFailed}
         </p>
       )}
 
       {total === 0 && !failed && (
-        <div className="mt-6 max-w-3xl">
-          <p className="font-semibold">{ui.noResults}</p>
+        <div className="mt-6 rounded-2xl border border-border bg-bg p-8 text-center lg:mt-8">
+          <p className="font-display text-lg font-bold">{ui.noResults}</p>
           <p className="mt-1 text-text-muted">{ui.noResultsHelp}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-6">
+          <ul className="mt-5 flex flex-wrap justify-center gap-3">
             {[pages.news, pages.downloads, pages.contact].map(
               (target, index) => (
                 <li key={target.title}>
-                  <AppLink
+                  <ButtonLink
                     href={["/news", "/downloads", "/contact"][index]}
-                    className={`${resultLink} inline-flex min-h-11 items-center`}
+                    variant="secondary"
                   >
                     {target.title}
-                  </AppLink>
+                  </ButtonLink>
                 </li>
               ),
             )}
@@ -131,66 +138,99 @@ async function Results({
         </div>
       )}
 
-      <div className="max-w-3xl">
-        <Group
-          id="results-pages"
-          title={ui.searchPages}
-          count={pageResults.length}
-        >
-          {pageResults.map((result) => (
-            <li key={result.href} className="py-4">
-              <AppLink href={result.href} className={resultLink}>
-                {result.title}
-              </AppLink>
-              <p className="mt-1 text-text-muted">{result.description}</p>
-            </li>
-          ))}
-        </Group>
+      <Group
+        id="results-pages"
+        title={ui.searchPages}
+        count={pageResults.length}
+        columns="md:grid-cols-2 lg:grid-cols-3"
+      >
+        {pageResults.map((result) => (
+          <li key={result.href}>
+            <div className={resultCard}>
+              <p>
+                <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold tracking-wide text-primary">
+                  {ui.pageResult}
+                </span>
+              </p>
+              <p className="mt-4">
+                <AppLink href={result.href} className={resultLink}>
+                  {result.title}
+                </AppLink>
+              </p>
+              <p className="mt-2 text-text-muted">{result.description}</p>
+            </div>
+          </li>
+        ))}
+      </Group>
 
-        <Group
-          id="results-notices"
-          title={ui.searchNotices}
-          count={notices.length}
-        >
-          {notices.map((notice) => (
-            <li key={notice.slug} className="py-4">
-              <AppLink href={`/news/${notice.slug}`} className={resultLink}>
-                {notice.title}
-              </AppLink>
-              <p className="mt-1 text-sm text-text-muted">
+      <Group
+        id="results-notices"
+        title={ui.searchNotices}
+        count={notices.length}
+        columns="md:grid-cols-2"
+      >
+        {notices.map((notice) => (
+          <li key={notice.slug}>
+            <div className={resultCard}>
+              <p className="flex items-center gap-2 text-sm font-medium text-text-muted">
+                <CalendarDays
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-primary"
+                />
                 <time dateTime={notice.publishedAt}>
                   {formatDate(notice.publishedAt)}
                 </time>
               </p>
-              <p className="mt-1 text-text-muted">{notice.excerpt}</p>
-            </li>
-          ))}
-        </Group>
-
-        <Group
-          id="results-documents"
-          title={ui.searchDocuments}
-          count={documents.length}
-        >
-          {documents.map((file) => {
-            const details = fileDetails(file.fileType, file.fileSizeKb);
-            return (
-              <li key={file.id} className="py-4">
-                <AppLink href={file.url} newTab className={resultLink}>
-                  {file.title}
-                  {details && (
-                    <span className="font-normal text-text-muted">
-                      {" "}
-                      ({details})
-                    </span>
-                  )}
+              <p className="mt-3">
+                <AppLink href={`/news/${notice.slug}`} className={resultLink}>
+                  {notice.title}
                 </AppLink>
-                <p className="mt-1 text-text-muted">{file.category}</p>
-              </li>
-            );
-          })}
-        </Group>
-      </div>
+              </p>
+              <p className="mt-2 text-text-muted">{notice.excerpt}</p>
+            </div>
+          </li>
+        ))}
+      </Group>
+
+      <Group
+        id="results-documents"
+        title={ui.searchDocuments}
+        count={documents.length}
+      >
+        {documents.map((file) => {
+          const details = fileDetails(file.fileType, file.fileSizeKb);
+          return (
+            <li key={file.id}>
+              <div className={cx(resultCard, "flex items-center gap-4")}>
+                <span
+                  aria-hidden="true"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface text-primary"
+                >
+                  <FileText className="size-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <AppLink href={file.url} newTab className={resultLink}>
+                    {file.title}
+                    {details && (
+                      <span className="font-sans text-base font-normal text-text-muted">
+                        {" "}
+                        ({details})
+                      </span>
+                    )}
+                  </AppLink>
+                  <p className="mt-1 text-sm text-text-muted">
+                    {file.category}
+                  </p>
+                </div>
+                <Download
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-text-muted max-sm:hidden"
+                />
+              </div>
+            </li>
+          );
+        })}
+      </Group>
     </>
   );
 }
@@ -212,9 +252,11 @@ export default async function SearchPage({
         title={page.title}
         crumbs={[{ label: page.title, href: "/search" }]}
       />
-      <Container className="py-10 lg:py-16">
-        <Results searchParams={searchParams} />
-      </Container>
+      <div className="bg-surface">
+        <Container className="py-8 lg:py-12">
+          <Results searchParams={searchParams} />
+        </Container>
+      </div>
     </>
   );
 }

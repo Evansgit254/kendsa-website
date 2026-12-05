@@ -8,13 +8,20 @@ type Props = {
   id: string;
   defaultValue?: string;
   className?: string;
+  /** The search page's own field: taller, with the word on its button. */
+  large?: boolean;
 };
 
 /**
  * The site search field. It is a plain GET form to /search, so it works
  * without JavaScript (spec section 5.3).
  */
-export function SearchForm({ id, defaultValue, className }: Props) {
+export function SearchForm({
+  id,
+  defaultValue,
+  className,
+  large = false,
+}: Props) {
   return (
     <form
       action="/search"
@@ -33,14 +40,22 @@ export function SearchForm({ id, defaultValue, className }: Props) {
         maxLength={MAX_QUERY_LENGTH}
         placeholder={ui.search}
         autoComplete="off"
-        className="min-h-11 w-full min-w-0 rounded-l-full border border-r-0 border-text-muted bg-bg pr-3 pl-4 text-text placeholder:text-text-muted"
+        className={cx(
+          "w-full min-w-0 rounded-l-full border border-r-0 border-text-muted bg-bg pr-3 text-text placeholder:text-text-muted",
+          large ? "min-h-14 pl-6 text-lg" : "min-h-11 pl-4",
+        )}
       />
       <button
         type="submit"
-        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-r-full bg-primary pr-4 pl-3 text-on-primary hover:bg-primary/90"
+        className={cx(
+          "inline-flex shrink-0 items-center justify-center gap-2 rounded-r-full bg-primary font-semibold text-on-primary hover:bg-primary/90",
+          large ? "min-h-14 pr-6 pl-5" : "min-h-11 min-w-11 pr-4 pl-3",
+        )}
       >
         <Search aria-hidden="true" className="size-5" />
-        <span className="sr-only">{ui.search}</span>
+        <span className={cx(!large && "sr-only", large && "max-sm:sr-only")}>
+          {ui.search}
+        </span>
       </button>
     </form>
   );

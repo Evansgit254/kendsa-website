@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { hasLeadCard, lastCardSpan, serviceGridColumns } from "@/lib/grid";
+import {
+  hasLeadCard,
+  lastCardSpan,
+  pairedSpans,
+  serviceGridColumns,
+} from "@/lib/grid";
 
 describe("serviceGridColumns", () => {
   it("uses four columns for seven or eight services", () => {
@@ -47,5 +52,24 @@ describe("the large first card", () => {
   it("leaves a plain grid alone", () => {
     expect(lastCardSpan(4)).toEqual({ sm: 1, lg: 1 });
     expect(lastCardSpan(1)).toEqual({ sm: 1, lg: 1 });
+  });
+});
+
+describe("pairedSpans", () => {
+  it("sets narrow cards in pairs and wide cards alone", () => {
+    expect(pairedSpans([true, false, false, false, false, true])).toEqual([
+      2, 1, 1, 1, 1, 2,
+    ]);
+  });
+
+  it("widens a narrow card that has no partner", () => {
+    expect(pairedSpans([false, true])).toEqual([2, 2]);
+    expect(pairedSpans([false, false, false])).toEqual([1, 1, 2]);
+    expect(pairedSpans([true, false, true, false])).toEqual([2, 2, 2, 2]);
+  });
+
+  it("handles one card and none", () => {
+    expect(pairedSpans([false])).toEqual([2]);
+    expect(pairedSpans([])).toEqual([]);
   });
 });

@@ -37,6 +37,8 @@ export const pages: Pages = {
   },
   contact: {
     title: "Contact Us",
+    // The line over the contact cards. A draft, until the client approves it.
+    intro: draft("We would love to hear from you."),
     description:
       "Phone number and email address of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
   },

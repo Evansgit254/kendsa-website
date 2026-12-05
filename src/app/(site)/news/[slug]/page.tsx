@@ -1,4 +1,10 @@
-import { ArrowLeft, ArrowRight, Download } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Download,
+  LayoutGrid,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -53,7 +59,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const neighbourLink =
-  "border-border hover:border-primary flex h-full flex-col gap-1 rounded-2xl border p-5";
+  "border-border bg-bg shadow-card hover:border-primary flex h-full flex-col gap-2 rounded-2xl border p-5";
+const neighbourLabel = "text-label text-text-muted flex items-center gap-1.5";
 
 export default async function NoticePage({ params }: Props) {
   const [{ pages, site }, found] = await Promise.all([
@@ -70,101 +77,124 @@ export default async function NoticePage({ params }: Props) {
     <article>
       <JsonLd data={newsArticleLd(notice, site, getSiteUrl())} />
       <PageHeader
+        narrow
         title={notice.title}
         crumbs={[
           { label: pages.news.title, href: "/news" },
           { label: notice.title, href: `/news/${notice.slug}` },
         ]}
       />
-      <Container className="py-10 lg:py-16">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-text-muted">
-          <time dateTime={notice.publishedAt}>
-            {formatDate(notice.publishedAt)}
-          </time>
-          <CategoryLabel>{notice.category}</CategoryLabel>
-        </p>
+      {/* One narrow, centred column on a tinted page, as Stitch drew it: the
+          text in a card, the poster in a card of its own, then the way on. */}
+      <div className="bg-surface">
+        <Container className="py-8 lg:py-12">
+          <div className="mx-auto max-w-4xl space-y-6 lg:space-y-8">
+            <div className="rounded-3xl border border-border bg-bg p-6 shadow-card md:p-10">
+              <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-5 text-sm font-semibold text-text-muted">
+                <span className="flex items-center gap-2">
+                  <CalendarDays
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-primary"
+                  />
+                  <time dateTime={notice.publishedAt}>
+                    {formatDate(notice.publishedAt)}
+                  </time>
+                </span>
+                <CategoryLabel>{notice.category}</CategoryLabel>
+              </p>
 
-        <Prose markdown={notice.body} className="mt-6" />
+              <Prose markdown={notice.body} className="prose-notice mt-6" />
 
-        {attachment && (
-          <p className="mt-8">
-            <AppLink href={attachment} newTab className={buttonClasses()}>
-              <Download aria-hidden="true" className="size-5 shrink-0" />
-              {notice.attachmentLabel ?? ui.downloadAttachment}
-            </AppLink>
-          </p>
-        )}
-
-        {attachment && attachmentIsImage && (
-          // The width and height are a starting shape for a portrait poster.
-          // The image keeps its own proportions once it has loaded.
-          <Image
-            src={
-              isRemoteUrl(attachment)
-                ? cloudinaryDisplayUrl(attachment, 1400)
-                : attachment
-            }
-            alt={notice.attachmentLabel ?? notice.title}
-            width={1200}
-            height={1600}
-            sizes="(min-width: 768px) 672px, 100vw"
-            // An image on another site is served by that site as it is.
-            unoptimized={isRemoteUrl(attachment)}
-            className="mt-8 h-auto w-full max-w-[70ch] rounded-2xl border border-border"
-          />
-        )}
-
-        <nav
-          aria-label={ui.noticeNav}
-          className="mt-12 max-w-3xl border-t border-border pt-8"
-        >
-          {(previous || next) && (
-            <ul className="grid gap-4 sm:grid-cols-2">
-              <li>
-                {previous && (
-                  <AppLink
-                    href={`/news/${previous.slug}`}
-                    rel="prev"
-                    className={neighbourLink}
-                  >
-                    <span className="flex items-center gap-1.5 text-sm font-semibold text-text-muted">
-                      <ArrowLeft aria-hidden="true" className="size-4" />
-                      {ui.olderNotice}
-                    </span>
-                    <span className="font-semibold">{previous.title}</span>
+              {attachment && (
+                <p className="mt-8">
+                  <AppLink href={attachment} newTab className={buttonClasses()}>
+                    <Download aria-hidden="true" className="size-5 shrink-0" />
+                    {notice.attachmentLabel ?? ui.downloadAttachment}
                   </AppLink>
-                )}
-              </li>
-              <li>
-                {next && (
-                  <AppLink
-                    href={`/news/${next.slug}`}
-                    rel="next"
-                    className={neighbourLink}
-                  >
-                    <span className="flex items-center gap-1.5 text-sm font-semibold text-text-muted sm:justify-end">
-                      {ui.newerNotice}
-                      <ArrowRight aria-hidden="true" className="size-4" />
-                    </span>
-                    <span className="font-semibold sm:text-right">
-                      {next.title}
-                    </span>
-                  </AppLink>
-                )}
-              </li>
-            </ul>
-          )}
-          <p className="mt-6">
-            <AppLink
-              href="/news"
-              className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-              {ui.backToNotices}
-            </AppLink>
-          </p>
-        </nav>
-      </Container>
+                </p>
+              )}
+            </div>
+
+            {attachment && attachmentIsImage && (
+              <div className="rounded-3xl border border-border bg-bg p-4 shadow-card md:p-6">
+                {/* The width and height are a starting shape for a portrait
+                    poster. The image keeps its own proportions once it has
+                    loaded. */}
+                <Image
+                  src={
+                    isRemoteUrl(attachment)
+                      ? cloudinaryDisplayUrl(attachment, 1400)
+                      : attachment
+                  }
+                  alt={notice.attachmentLabel ?? notice.title}
+                  width={1200}
+                  height={1600}
+                  sizes="(min-width: 768px) 576px, 100vw"
+                  // An image on another site is served by that site as it is.
+                  unoptimized={isRemoteUrl(attachment)}
+                  className="mx-auto h-auto w-full max-w-xl rounded-2xl"
+                />
+              </div>
+            )}
+
+            <nav aria-label={ui.noticeNav}>
+              {(previous || next) && (
+                <ul className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+                  <li>
+                    {previous && (
+                      <AppLink
+                        href={`/news/${previous.slug}`}
+                        rel="prev"
+                        className={neighbourLink}
+                      >
+                        <span className={neighbourLabel}>
+                          <ArrowLeft
+                            aria-hidden="true"
+                            className="size-4 text-primary"
+                          />
+                          {ui.olderNotice}
+                        </span>
+                        <span className="font-display leading-snug font-bold">
+                          {previous.title}
+                        </span>
+                      </AppLink>
+                    )}
+                  </li>
+                  <li>
+                    {next && (
+                      <AppLink
+                        href={`/news/${next.slug}`}
+                        rel="next"
+                        className={neighbourLink}
+                      >
+                        <span className={`${neighbourLabel} sm:justify-end`}>
+                          {ui.newerNotice}
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="size-4 text-primary"
+                          />
+                        </span>
+                        <span className="font-display leading-snug font-bold sm:text-right">
+                          {next.title}
+                        </span>
+                      </AppLink>
+                    )}
+                  </li>
+                </ul>
+              )}
+              <p className="mt-6 text-center">
+                <AppLink
+                  href="/news"
+                  className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4 hover:decoration-2"
+                >
+                  <LayoutGrid aria-hidden="true" className="size-4 shrink-0" />
+                  {ui.backToNotices}
+                </AppLink>
+              </p>
+            </nav>
+          </div>
+        </Container>
+      </div>
     </article>
   );
 }

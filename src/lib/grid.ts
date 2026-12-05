@@ -36,3 +36,24 @@ export function lastCardSpan(count: number): { sm: 1 | 2; lg: 1 | 2 | 3 | 4 } {
     lg: leftOver === 0 ? 1 : ((4 - leftOver + 1) as 2 | 3 | 4),
   };
 }
+
+/**
+ * How many of two columns each card takes when some cards must be wide and
+ * the rest sit in pairs. A narrow card with no partner, because the next card
+ * is wide or there is none, is widened so that no row has a hole in it.
+ */
+export function pairedSpans(wide: boolean[]): (1 | 2)[] {
+  const spans: (1 | 2)[] = [];
+  let index = 0;
+  while (index < wide.length) {
+    const hasPartner = index + 1 < wide.length && !wide[index + 1];
+    if (!wide[index] && hasPartner) {
+      spans.push(1, 1);
+      index += 2;
+    } else {
+      spans.push(2);
+      index += 1;
+    }
+  }
+  return spans;
+}

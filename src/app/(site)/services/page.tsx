@@ -1,32 +1,40 @@
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button";
-import { CardNumber } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import type { Service } from "@/content/types";
 import { ui } from "@/content/ui";
+import { cx } from "@/lib/cx";
 import { getContent } from "@/lib/data";
+import { pairedSpans } from "@/lib/grid";
 import { innerPageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = () =>
   innerPageMetadata("services", "/services");
 
 const jumpLink =
-  "hover:text-primary flex min-h-11 items-center gap-3 py-1.5 font-medium underline-offset-4 hover:underline";
+  "hover:bg-surface hover:text-primary flex min-h-11 items-center gap-3 rounded-xl px-3 py-1.5 font-medium";
 
-/** The list of links to each service's block. It is used twice: see below. */
+/** An entry with this much to say takes the full width. */
+const LONG_DESCRIPTION = 500;
+const MANY_POINTS = 5;
+
+const twoDigits = (value: number) => String(value).padStart(2, "0");
+
+/** The list of links to each entry's card. It is used twice: see below. */
 function ServiceLinks({ items }: { items: Service[] }) {
   return (
-    <ol>
+    <ol className="-mx-3">
       {items.map((service, index) => (
         <li key={service.slug}>
           <AppLink href={`#${service.slug}`} className={jumpLink}>
             <span
               aria-hidden="true"
-              className="w-6 shrink-0 text-sm font-semibold text-text-muted tabular-nums"
+              className="w-6 shrink-0 font-display text-sm font-extrabold text-primary tabular-nums"
             >
-              {String(index + 1).padStart(2, "0")}
+              {twoDigits(index + 1)}
             </span>
             {service.title}
           </AppLink>
@@ -36,12 +44,57 @@ function ServiceLinks({ items }: { items: Service[] }) {
   );
 }
 
-// One card per entry, in order, on a tinted page. Each card's number matches
-// its card on the home page, and its id is its slug, so /services#slug lands
-// on it.
+/** An entry's points, in a tinted box. A wide box sets them in two columns. */
+function Points({
+  points,
+  columns,
+  className,
+}: {
+  points: string[];
+  columns: 1 | 2;
+  className?: string;
+}) {
+  const Icon = columns === 2 ? CircleCheck : ArrowRight;
+
+  return (
+    <ul
+      className={cx(
+        "grid gap-x-6 gap-y-2.5 rounded-2xl bg-surface p-5 text-sm",
+        columns === 2 && "sm:grid-cols-2",
+        className,
+      )}
+    >
+      {points.map((point) => (
+        <li key={point} className="flex gap-2.5">
+          <Icon
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-primary"
+          />
+          <span>{point}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// One card per entry, in order, on a tinted page (spec section 6.3). Each
+// card's number matches its card on the home page, and its id is its slug, so
+// /services#slug lands on it.
+//
+// The layout follows the design made in Google Stitch: a grid of two columns
+// from 1024px, where the first entry and any entry with a lot to say take the
+// full width and the rest sit in pairs.
 export default async function ServicesPage() {
   const { pages, services } = await getContent();
   const page = pages.services;
+  const spans = pairedSpans(
+    services.map(
+      (service, index) =>
+        index === 0 ||
+        service.description.length > LONG_DESCRIPTION ||
+        (service.points?.length ?? 0) > MANY_POINTS,
+    ),
+  );
 
   return (
     <>
@@ -51,9 +104,9 @@ export default async function ServicesPage() {
         crumbs={[{ label: page.title, href: "/services" }]}
       />
       <div className="bg-surface">
-        <Container className="py-10 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10 lg:py-16">
+        <Container className="py-10 lg:grid lg:grid-cols-[16rem_1fr] lg:items-start lg:gap-8 lg:py-16 xl:grid-cols-[18rem_1fr]">
           {/* Below 1024px: a jump menu at the top, closed until it is wanted. */}
-          <details className="mb-8 rounded-2xl border border-border bg-bg shadow-card lg:hidden">
+          <details className="mb-6 rounded-2xl border border-border bg-bg shadow-card lg:hidden">
             <summary className="flex min-h-11 cursor-pointer items-center px-5 py-2 font-semibold">
               {ui.jumpToSection}
             </summary>
@@ -65,41 +118,84 @@ export default async function ServicesPage() {
           {/* From 1024px: a side list that stays in view while the page scrolls. */}
           <nav
             aria-label={ui.sectionsOnThisPage}
-            className="hidden self-start rounded-2xl border border-border bg-bg p-5 shadow-card lg:sticky lg:top-28 lg:block"
+            className="hidden rounded-2xl border border-border bg-bg p-6 shadow-card lg:sticky lg:top-28 lg:block"
           >
-            <p className="mb-2 text-label text-text-muted">{ui.onThisPage}</p>
+            <p className="mb-3 text-label text-primary">{ui.onThisPage}</p>
             <ServiceLinks items={services} />
           </nav>
 
-          <div className="space-y-4 lg:space-y-6">
-            {services.map((service, index) => (
-              <section
-                key={service.slug}
-                id={service.slug}
-                aria-labelledby={`${service.slug}-title`}
-                className="rounded-3xl border border-border bg-bg p-6 shadow-card lg:p-9"
-              >
-                <CardNumber value={index + 1} />
-                <h2 id={`${service.slug}-title`} className="mt-4 text-h2">
-                  {service.title}
-                </h2>
-                <Prose markdown={service.description} className="mt-4" />
-                {service.points && service.points.length > 0 && (
-                  <ul className="mt-4 max-w-[70ch] list-disc space-y-1.5 pl-6">
-                    {service.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-                {service.link && (
-                  <div className="mt-6">
-                    <ButtonLink href={service.link.href} variant="secondary">
-                      {service.link.label}
-                    </ButtonLink>
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+            {services.map((service, index) => {
+              const wide = spans[index] === 2;
+              const points = service.points ?? [];
+              // A wide card with little text and few points sets the points
+              // beside the text. A long list goes under it, in two columns.
+              const beside =
+                wide &&
+                points.length > 0 &&
+                points.length <= MANY_POINTS &&
+                service.description.length <= LONG_DESCRIPTION;
+
+              return (
+                <section
+                  key={service.slug}
+                  id={service.slug}
+                  aria-labelledby={`${service.slug}-title`}
+                  className={cx(
+                    "flex flex-col rounded-3xl border border-border bg-bg p-6 shadow-card lg:p-8",
+                    wide && "lg:col-span-2",
+                  )}
+                >
+                  {/* Stitch drew the number faint. The accent green is the
+                      palest that still passes contrast at this size. */}
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-5xl leading-none font-extrabold text-accent tabular-nums lg:text-6xl"
+                  >
+                    {twoDigits(index + 1)}
+                  </span>
+                  <div
+                    className={cx(
+                      "mt-4 flex flex-1 flex-col gap-6",
+                      beside && "md:flex-row md:items-start md:gap-8",
+                    )}
+                  >
+                    <div className={cx(beside && "md:flex-1")}>
+                      <h2
+                        id={`${service.slug}-title`}
+                        className={wide ? "text-h2" : "text-h3"}
+                      >
+                        {service.title}
+                      </h2>
+                      <Prose
+                        markdown={service.description}
+                        className="mt-3 text-text-muted"
+                      />
+                      {service.link && (
+                        <div className="mt-6">
+                          <ButtonLink
+                            href={service.link.href}
+                            variant="secondary"
+                          >
+                            {service.link.label}
+                          </ButtonLink>
+                        </div>
+                      )}
+                    </div>
+                    {points.length > 0 && (
+                      <Points
+                        points={points}
+                        columns={wide && !beside ? 2 : 1}
+                        className={cx(
+                          !wide && "mt-auto",
+                          beside && "md:w-2/5 md:shrink-0",
+                        )}
+                      />
+                    )}
                   </div>
-                )}
-              </section>
-            ))}
+                </section>
+              );
+            })}
           </div>
         </Container>
       </div>

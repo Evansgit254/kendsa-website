@@ -75,22 +75,29 @@ test.describe("About Us", () => {
 });
 
 test.describe("Contact Us", () => {
-  test("shows the contact details, and no address, map or form", async ({
+  test("shows a card for each way to reach KENDSA, and no address, map or form", async ({
     page,
   }) => {
     await page.goto("/contact");
     const main = page.getByRole("main");
     // KENDSA has no physical office, so there is nothing to visit or find.
     await expect(main.getByRole("heading", { level: 2 })).toHaveText([
-      "Contact details",
+      "We would love to hear from you.",
     ]);
-    await expect(main.locator("img")).toHaveCount(0);
+    await expect(main.getByRole("heading", { level: 3 })).toHaveText([
+      "Phone",
+      "Email",
+      "Postal address",
+    ]);
     await expect(
-      main.getByRole("link", { name: "+254 733 973 038" }),
+      main.getByRole("link", { name: "Call +254 733 973 038" }),
     ).toHaveAttribute("href", "tel:+254733973038");
-    await expect(
-      main.getByRole("link", { name: "kendsaofficial@gmail.com" }),
-    ).toHaveAttribute("href", "mailto:kendsaofficial@gmail.com");
+    await expect(main.getByRole("link", { name: "Email us" })).toHaveAttribute(
+      "href",
+      "mailto:kendsaofficial@gmail.com",
+    );
+    await expect(main).toContainText("kendsaofficial@gmail.com");
+    await expect(main.locator("img")).toHaveCount(0);
     await expect(main.locator("form")).toHaveCount(0);
     await expect(main.locator("iframe")).toHaveCount(0);
   });

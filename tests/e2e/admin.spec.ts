@@ -184,7 +184,10 @@ test.describe("notices", () => {
       .getByRole("list", { name: "News & Notices" })
       .getByRole("listitem")
       .first();
-    await expect(first.getByRole("link", { name: title })).toBeVisible();
+    // The lead card also has a "Read notice" link that carries the title.
+    await expect(
+      first.getByRole("link", { name: title, exact: true }),
+    ).toBeVisible();
 
     await page.goto("/news/dashboard-test-notice");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);

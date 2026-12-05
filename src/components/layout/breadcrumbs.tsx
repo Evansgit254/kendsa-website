@@ -21,14 +21,16 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         {trail.map((crumb, index) => {
           const isLast = index === trail.length - 1;
           return (
-            <li key={crumb.href} className="flex items-center gap-2">
+            <li key={crumb.href} className="flex min-w-0 items-center gap-2">
               {index > 0 && (
                 <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
               )}
               {isLast ? (
+                // A long title, such as a notice's, is cut short here: the H1
+                // under the trail gives it in full.
                 <span
                   aria-current="page"
-                  className="font-semibold text-on-brand"
+                  className="max-w-md truncate font-semibold text-on-brand"
                 >
                   {crumb.label}
                 </span>

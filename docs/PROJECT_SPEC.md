@@ -185,6 +185,8 @@ it shows at every width.
 - Breadcrumbs in a `nav` labelled "Breadcrumb". The last item is plain text with `aria-current="page"`
 - One H1 per page, with an optional one-line introduction under it
 - The page header is on the brand green, `--color-brand`, with the title in `--color-on-brand` and the breadcrumbs and introduction in `--color-on-brand-muted`
+- A single notice uses the narrow form of the page header: it lines up with the notice's narrow, centred column and sets the title at the H2 size
+- The last entry of the trail is cut short with an ellipsis when it is long, as a notice's title is. The H1 under it gives the title in full
 
 ### 5.6 Footer
 
@@ -239,13 +241,14 @@ with a photo, name and title. Several blocks are repeated on the reference page.
 
 - Page header, then the parts of `src/content/about.ts` in this order: introduction; the sections written as text, such as why the association exists (`#why`) or a mandate (`#mandate`); functions as a numbered list; vision, mission and goal; core values; the history timeline (`#history`); the leadership structure; the standing committees (`#committees`); the partners (`#partners`)
 - A part with no content is not rendered
-- The parts sit on alternating white and tinted backgrounds. The introduction is set larger than body text. Body text is Markdown, at a comfortable reading width of about 70 characters
-- Vision, mission and goal are cards side by side from 768px, each with its name as a small label and its text in the heading typeface. The first, the vision, is on the brand green
-- History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a card with its date, a title, an optional line of detail and an optional photo. From 1024px the heading sits beside the list
-- Leadership structure, from `about.roles`: one card for each role, with its title and what the role does. A role's holder, a name and an optional photo, shows only when `holder` is set. No one is named without their agreement
-- Standing committees, from `about.committees`: a card each, with its name and a list of points
-- Partners, from `about.partners`: a card each, with its name and one line on what the partnership covers
-- Ends with a band on the brand green that links to Contact Us
+- The layout follows the design made in Google Stitch (section 10.1). The parts sit on white and on the tinted surface in turn, with white cards on the tint and tinted cards on white. Body text is Markdown, at a comfortable reading width
+- A section written as an opening line and a list whose entries each start with a title in bold, as "Why It Exists" is, shows as that line and a row of numbered cards, one for each entry (`leadList()` in `src/lib/lead-list.ts`). Any other section shows as running text
+- Vision, mission and goal are tinted cards side by side from 768px, each with its name as a heading
+- History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a white card with its date, a title, an optional line of detail and an optional photo
+- Leadership structure, from `about.roles`: one tinted card for each role, with its title and what the role does. A role's holder, a name and an optional photo, shows only when `holder` is set. No one is named without their agreement
+- Standing committees, from `about.committees`: a white card each, with its name and its points, each with a tick
+- Partners, from `about.partners`: a tinted card each, with its name and one line on what the partnership covers
+- Ends with a tinted strip that asks "Have a question for us?" and links to Contact Us
 
 The timeline, the leadership structure, the committees and the partners were added on 5 December
 2026 from the content brief (section 4), and built the same day. They replace the grid of
@@ -258,9 +261,11 @@ The reference site has no single services page. Its services grid links to separ
 which are outside this scope. This page takes their place.
 
 - Page header with a one-line introduction
-- One card per entry in `services`, in order, on a tinted background, each with its number (matching the home grid), title, description, an optional bullet list, and an optional link
+- One white card per entry in `services`, in order, on a tinted background, each with its number (matching the home grid) large and in the accent green, its title, description, an optional list of points in a tinted box, and an optional link
+- From 1024px the cards are a grid of two columns. The first entry, and any entry with a description over 500 characters or more than five points, takes the full width, and the rest sit in pairs. A narrow card with no partner is widened, so no row has a hole (`pairedSpans()` in `src/lib/grid.ts`)
+- In a full-width card, up to five points sit beside a short description. A longer list goes under the text, in two columns
 - Each card has `id` equal to its slug. The page's scroll padding keeps it clear of the floating header (section 5.3)
-- From 1024px, a side list of links to the entries that stays in view under the header while the page scrolls. Below that width, a jump menu at the top instead. Their labels say "section", not "service": "Jump to a section" and "Sections on this page"
+- From 1024px, a side list of links to the entries, in a card, stays in view under the header while the page scrolls. Below that width, a jump menu at the top instead. Their labels say "section", not "service": "Jump to a section" and "Sections on this page"
 
 ### 6.4 News & Notices
 
@@ -270,7 +275,9 @@ which are outside this scope. This page takes their place.
 page. Each row has the date, a short label naming the kind of post, the title as a link and a
 truncated excerpt. No thumbnails, authors or tags. Numbered pagination with a next link.
 
-- Each row is a card on a tinted background: date, category label, title as an H2 link, excerpt
+- Each notice is a white card on a tinted background: category label, date, title as an H2 link, and the excerpt cut at three lines
+- The cards are a grid of two columns from 768px and three from 1024px. On the first page the newest notice leads: its card is two columns wide, its label is filled, its title is larger and it ends with a "Read notice" link. The last card widens to finish its row
+- With more than one page, a small pill above the grid says which page this is. The pagination is centred under the grid
 - The excerpt is `summary` when set. Otherwise it is the first 160 characters of the body as plain text, cut at a word boundary, with an ellipsis
 - Ten rows per page. Page 1 is `/news` and later pages are `/news/page/2` and so on. A page number past the end shows the not-found page
 - Pagination with previous, numbered pages with long runs collapsed, and next, in a `nav` labelled "Pagination"
@@ -279,11 +286,12 @@ truncated excerpt. No thumbnails, authors or tags. Numbered pagination with a ne
 **Single notice** at `/news/[slug]`
 
 - Breadcrumb: Home, News & Notices, the notice title
-- H1 title, then the date and category
-- Body rendered from Markdown: headings, paragraphs, lists, links, bold, italics and tables. Raw HTML in the body is not rendered
+- One narrow column, up to 896px, centred on a tinted background, as Stitch drew it. The page header lines up with it (section 5.5)
+- H1 title. Then a white card that opens with the date and the category label
+- Body rendered from Markdown: headings, paragraphs, lists, links, bold, italics and tables. Raw HTML in the body is not rendered. In a notice a quotation is a tinted panel in the heading typeface, and a numbered list is a grid of numbered cards, two columns from 768px
 - A download button when `attachment_url` is set, labelled with `attachment_label` or "Download attachment"
-- When the attachment is an image, also show it under the body, no wider than the text, with `attachment_label` as its alternative text
-- Links to the previous and next notices, and back to the listing
+- When the attachment is an image, also show it under the body in a card of its own, centred and up to 576px wide, with `attachment_label` as its alternative text
+- Links to the previous and next notices, each a card with the notice's title, and a centred link back to the listing
 - An unknown, unpublished or future-dated slug shows the not-found page
 
 ### 6.5 Downloads
@@ -293,10 +301,10 @@ under bold headings. Each document is a plain text link showing only its title. 
 There is no filter or pagination.
 
 - Page header with a one-line introduction
-- One section per category that has published documents, ordered by `sort_order` then name. Each is a card on a tinted background
-- Each document: its title as a link, followed by the file type and size when known, for example "PDF, 240 KB"
+- One section per category that has published documents, ordered by `sort_order` then name. The sections are tinted and white in turn, across the full width
+- Each document is a card that is one link: a file icon, its title, and the file type and size when known, for example "(PDF, 240 KB)". White cards on a tinted section and tinted cards on a white one, in three columns from 1024px and two from 640px
 - Links open in a new tab
-- With more than four categories, add a jump list of category names at the top
+- With more than four categories, add a jump list of category names at the top, as a row of tinted links with arrows
 - With no documents, show one line saying there are none yet
 
 ### 6.6 Contact Us
@@ -306,11 +314,17 @@ telephone, and email as a link), and a small map image that opens Google Maps. N
 and no opening hours. A sidebar of recent posts on the reference page is a leftover of its
 platform and is not copied.
 
-- Page header
-- "Visit us": the physical address. Hidden when `site.physicalAddress` is empty
-- "Contact details": postal address, phone numbers as `tel:` links, email as a `mailto:` link, opening hours when `site.hours` is set, and the social media links in `site.socials` when there are any
-- Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map. Hidden when `site.mapUrl` is empty or `site.mapImage` is left out
-- With no address and no map, the page shows email, phone and the social media links in `site.socials`, in one column. This is how the page is now: the client has no office (section 7.1)
+- Page header, with no introduction under the title
+- A heading over the cards: `pages.contact.intro`, which is the draft line "We would love to hear from you.", or "Contact details" when it is empty
+- One white card for each way to reach the association, on a tinted background, three to a row from 1024px. Each has an icon, its name as an H3 and the detail:
+  - "Phone", one card for each of up to two numbers, with a "Call" button that is a `tel:` link
+  - "Email", with an "Email us" button that is a `mailto:` link
+  - "Postal address", when `site.postalAddress` is set
+  - "Visit us", the physical address, when `site.physicalAddress` has lines
+  - "Opening hours", when `site.hours` is set
+- "Follow us": one wide card with a link to each account in `site.socials`. Hidden when there are none
+- Map: a static image that links to `site.mapUrl` in a new tab, under the heading "Find us". No embedded interactive map. Hidden when `site.mapUrl` is empty or `site.mapImage` is left out
+- The client has no office (section 7.1), so the page now shows the phone, the email address and the postal address only
 - No form
 
 ### 6.7 Search
@@ -321,8 +335,9 @@ platform and is not copied.
   - Pages: matches against an index built from the page content. It covers each page's title and description, each service's title and summary, and the text that Home, About Us, each service and Contact Us show. A match in a title comes first, then one in a description, then one in the rest of the text. Placeholder text is never searched
   - Notices: Postgres full-text search on title, summary and body, published rows only, best match first, up to 20
   - Documents: match on title, published rows only, up to 20
-- Each result shows a linked title and a line of context. Notices also show their date
-- No results: say so, and offer links to News & Notices, Downloads and Contact Us
+- The page's own search field is large, with the word "Search" on its button, in a white card with the count of results under it
+- Each result is a white card on a tinted background, with a linked title and a line of context. Pages sit three to a row from 1024px, each with a small "Page" label. Notices sit two to a row and show their date. Documents are one to a row, with a file icon and their category
+- No results: say so in a centred card, and offer links to News & Notices, Downloads and Contact Us
 - The page is never indexed by search engines
 
 ### 6.8 Not found and errors
@@ -802,9 +817,11 @@ repairs.
 ### 10.1 What carries over from the reference
 
 The first version of the site followed the reference closely. On 5 December 2026 Evans asked for a
-look that is catchier and more modern, with the same pages and sections. The direction came from a
-design made in Google Stitch, "Editorial Bento & Deep Green", in his project "KENDSA website
-redesign". Its filler text and stock photos were not used.
+look that is catchier and more modern, with the same pages and sections, and for the designs to
+come from Google Stitch. They are in his Stitch project "KENDSA website redesign": the home page,
+"Editorial Bento & Deep Green", and one screen each in the same style for About Us, What We Do,
+News & Notices, a single notice, Downloads, Contact Us and Search. Each page is built to match its
+screen. Stitch's filler text, names, numbers and photos were not used: the content is the client's.
 
 Still carried over from the reference:
 

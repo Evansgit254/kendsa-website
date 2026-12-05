@@ -5,7 +5,7 @@ import { AppLink } from "./app-link";
 
 const item =
   "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 font-semibold";
-const link = "border-border text-primary hover:border-primary";
+const link = "border-border bg-bg text-primary hover:border-primary";
 const currentPage = "border-primary bg-primary text-on-primary";
 
 type Props = {
