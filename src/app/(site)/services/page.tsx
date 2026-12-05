@@ -51,7 +51,7 @@ export default async function ServicesPage() {
       />
       <Container className="py-10 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-12 lg:py-16">
         {/* Below 1024px: a jump menu at the top, closed until it is wanted. */}
-        <details className="mb-10 rounded-lg border border-border bg-surface lg:hidden">
+        <details className="mb-10 rounded-2xl border border-border bg-surface lg:hidden">
           <summary className="flex min-h-11 cursor-pointer items-center px-4 py-2 font-semibold">
             {ui.jumpToService}
           </summary>
@@ -63,9 +63,9 @@ export default async function ServicesPage() {
         {/* From 1024px: a side list that stays in view while the page scrolls. */}
         <nav
           aria-label={ui.servicesOnThisPage}
-          className="hidden self-start lg:sticky lg:top-6 lg:block"
+          className="hidden self-start lg:sticky lg:top-28 lg:block"
         >
-          <p className="mb-2 text-nav text-text-muted">{ui.onThisPage}</p>
+          <p className="mb-2 text-label text-text-muted">{ui.onThisPage}</p>
           <ServiceLinks items={services} />
         </nav>
 

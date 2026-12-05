@@ -3,17 +3,26 @@ import type { ComponentProps, ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { AppLink } from "./app-link";
 
-/** `onDark` is for the footer and other surfaces that are dark in both themes. */
-export type ButtonVariant = "primary" | "secondary" | "onDark";
+/**
+ * `onDark` is for the footer, which is dark in both themes. `onBrand` and
+ * `onBrandGhost` are the filled and the quiet button on the deep green brand
+ * surfaces, and `onAccent` is the button on the bright accent strip.
+ */
+export type ButtonVariant =
+  "primary" | "secondary" | "onDark" | "onBrand" | "onBrandGhost" | "onAccent";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-center font-semibold transition-colors";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold transition-colors";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary/90",
   secondary:
     "border-2 border-primary text-primary hover:bg-primary hover:text-on-primary",
   onDark: "bg-accent text-on-accent hover:bg-accent/90",
+  onBrand: "bg-on-brand text-brand shadow-card hover:bg-on-brand-muted",
+  onBrandGhost:
+    "border border-on-brand/40 bg-on-brand/10 text-on-brand hover:bg-on-brand/15",
+  onAccent: "bg-footer-bg text-footer-text hover:bg-footer-bg/85",
 };
 
 export function buttonClasses(

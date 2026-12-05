@@ -14,8 +14,8 @@ import {
 } from "@/lib/nav";
 
 const topItem =
-  "text-nav inline-flex min-h-11 items-center gap-1 rounded-md px-3 hover:text-primary";
-const activeItem = "text-primary underline decoration-2 underline-offset-8";
+  "text-nav inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 whitespace-nowrap hover:bg-surface hover:text-primary";
+const activeItem = "bg-surface text-primary";
 
 type Props = {
   items: NavItem[];
@@ -60,7 +60,7 @@ export function MainNavView({
 
   return (
     <nav ref={navRef} aria-label={label} onKeyDown={onKeyDown}>
-      <ul className="-mx-3 flex items-center gap-1">
+      <ul className="flex items-center gap-0.5">
         {items.map((item, index) => {
           if (!isMenu(item)) {
             return (
@@ -125,7 +125,7 @@ export function MainNavView({
               <ul
                 id={menuId}
                 hidden={!isOpen}
-                className="absolute top-full left-0 z-30 w-72 rounded-lg border border-border bg-bg p-2 shadow-lg"
+                className="absolute top-full left-0 z-30 mt-3 w-72 rounded-2xl border border-border bg-bg p-2 shadow-float"
               >
                 {item.children.map((child) => (
                   <li key={`${child.label}-${child.href}`}>
@@ -136,7 +136,7 @@ export function MainNavView({
                       }
                       onClick={() => setOpenIndex(null)}
                       className={cx(
-                        "flex min-h-11 items-center rounded-md px-3 py-2 font-medium hover:bg-surface hover:text-primary",
+                        "flex min-h-11 items-center rounded-xl px-3 py-2 font-medium hover:bg-surface hover:text-primary",
                         isCurrentPage(child.href, pathname) && "text-primary",
                       )}
                     >

@@ -105,7 +105,7 @@ async function Results({
       </p>
 
       {failed && (
-        <p className="mt-4 max-w-3xl border-l-4 border-accent bg-surface p-4">
+        <p className="mt-4 max-w-3xl rounded-r-2xl border-l-4 border-accent bg-surface p-4">
           {ui.searchFailed}
         </p>
       )}

@@ -103,7 +103,7 @@ export default async function AboutPage() {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {leadership.map((person) => (
                 <li key={`${person.name}-${person.title}`}>
-                  <div className="h-full overflow-hidden rounded-lg border border-border bg-surface">
+                  <div className="h-full overflow-hidden rounded-2xl border border-border bg-surface">
                     <SiteImage
                       image={person.image}
                       width={600}

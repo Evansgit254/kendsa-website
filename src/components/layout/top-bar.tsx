@@ -6,17 +6,18 @@ import { telHref } from "@/lib/format";
 import { ThemeSwitch } from "./theme-switch";
 
 const contactLink =
-  "hover:bg-footer-text/10 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 font-medium";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 font-medium hover:bg-on-brand/10";
 
 /**
  * The contact bar above the header. Below 640px the phone and email show as
- * icons, with their text kept for screen readers.
+ * icons, with their text kept for screen readers. From 1024px the
+ * association's full name sits beside the theme switch.
  */
 export function TopBar({ site }: { site: Site }) {
   return (
-    <div id="top" className="on-dark bg-footer-bg text-sm text-footer-text">
+    <div id="top" className="on-brand bg-brand-deep text-sm text-on-brand">
       <Container className="flex items-center justify-between gap-2">
-        <ul className="-ml-2 flex items-center sm:gap-2">
+        <ul className="-ml-3 flex items-center sm:gap-1">
           {site.phones.slice(0, 2).map((phone) => (
             <li key={phone}>
               <a href={telHref(phone)} className={contactLink}>
@@ -34,7 +35,10 @@ export function TopBar({ site }: { site: Site }) {
             </a>
           </li>
         </ul>
-        <div className="-mr-2">
+        <div className="-mr-3 flex items-center gap-2">
+          <p className="hidden text-xs font-semibold tracking-wide text-on-brand-muted lg:block">
+            {site.name}
+          </p>
           <ThemeSwitch
             labels={{ toDark: ui.switchToDark, toLight: ui.switchToLight }}
           />

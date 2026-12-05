@@ -10,7 +10,7 @@ import { nairobiYear, telHref } from "@/lib/format";
 import logo from "../../../public/brand/logo-192.png";
 import { SocialIcon, socialNames } from "./social-icon";
 
-const heading = "text-nav text-footer-text";
+const heading = "text-label text-footer-text";
 const footerLink =
   "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline";
 
@@ -64,7 +64,7 @@ export function Footer({ site, footer }: { site: Site; footer: FooterLinks }) {
               height={64}
               className="size-16 shrink-0"
             />
-            <p className="text-2xl leading-tight font-bold tracking-tight">
+            <p className="font-display text-2xl leading-tight font-extrabold tracking-tight">
               {site.shortName}
             </p>
           </div>
@@ -108,7 +108,7 @@ export function Footer({ site, footer }: { site: Site; footer: FooterLinks }) {
                 <li key={social.platform}>
                   <AppLink
                     href={social.href}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-footer-text/30 px-3 hover:border-footer-text"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-footer-text/30 px-3 hover:border-footer-text"
                   >
                     <SocialIcon platform={social.platform} />
                     <span

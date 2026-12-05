@@ -4,7 +4,6 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { AppLink } from "@/components/ui/app-link";
-import { Container } from "@/components/ui/container";
 import type { Link, NavItem } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { isCurrentPage, isMenu } from "@/lib/nav";
@@ -23,7 +22,8 @@ type Props = {
 /**
  * The navigation below 1024px (spec section 5.3): a menu button and a panel
  * with the search form, the navigation with its submenus as accordions, and
- * the quick links. The panel closes on Escape and after a link is followed.
+ * the quick links. The panel hangs under the header's bar, which is its
+ * positioned parent. It closes on Escape and after a link is followed.
  */
 export function MobileMenuView({
   items,
@@ -55,7 +55,7 @@ export function MobileMenuView({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-text-muted px-3 font-semibold hover:border-primary hover:text-primary"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-semibold text-on-primary hover:bg-primary/90"
       >
         {open ? (
           <X aria-hidden="true" className="size-5 shrink-0" />
@@ -71,9 +71,9 @@ export function MobileMenuView({
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) setOpen(false);
         }}
-        className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-7rem)] overflow-y-auto border-y border-border bg-bg shadow-lg"
+        className="absolute inset-x-0 top-full z-40 mt-2 max-h-[calc(100dvh-var(--header-height)-3.5rem)] overflow-y-auto rounded-3xl border border-border bg-bg shadow-float"
       >
-        <Container className="flex flex-col gap-5 py-5">
+        <div className="flex flex-col gap-5 p-5">
           {children}
 
           <nav aria-label={labels.mainNav}>
@@ -169,7 +169,7 @@ export function MobileMenuView({
               </ul>
             </div>
           )}
-        </Container>
+        </div>
       </div>
     </div>
   );

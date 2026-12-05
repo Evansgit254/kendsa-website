@@ -33,11 +33,11 @@ export function SearchForm({ id, defaultValue, className }: Props) {
         maxLength={MAX_QUERY_LENGTH}
         placeholder={ui.search}
         autoComplete="off"
-        className="min-h-11 w-full min-w-0 rounded-l-md border border-r-0 border-text-muted bg-bg px-3 text-text placeholder:text-text-muted"
+        className="min-h-11 w-full min-w-0 rounded-l-full border border-r-0 border-text-muted bg-bg pr-3 pl-4 text-text placeholder:text-text-muted"
       />
       <button
         type="submit"
-        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-r-md bg-primary px-3 text-on-primary hover:bg-primary/90"
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-r-full bg-primary pr-4 pl-3 text-on-primary hover:bg-primary/90"
       >
         <Search aria-hidden="true" className="size-5" />
         <span className="sr-only">{ui.search}</span>

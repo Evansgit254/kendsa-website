@@ -27,7 +27,7 @@ export function ThemeSwitch({ labels }: Props) {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 font-medium hover:bg-footer-text/10"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 font-medium hover:bg-on-brand/10"
     >
       <Moon aria-hidden="true" className="size-5 shrink-0 dark:hidden" />
       <Sun aria-hidden="true" className="hidden size-5 shrink-0 dark:block" />

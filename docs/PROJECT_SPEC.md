@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.4, 5 December 2026. Adds the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12). Version 1.3 added the client's name, logo, colours, contacts and first two notices |
+| Spec version | 1.5, 5 December 2026. Gives the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6.1 and 10). The pages, their sections and their wording are unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -146,23 +146,28 @@ with breadcrumbs and a page header.
 *Reference:* two phone links, one email link and a dark mode switch.
 
 - Up to two phone numbers and one email address from `site`, as `tel:` and `mailto:` links with icons
-- Theme switch at the far end (section 5.7)
+- Theme switch at the far end (section 5.7). From 1024px the association's full name, `site.name`, sits beside it
 - Below 640px, show the phone and email as icons with accessible names, and keep the switch
+- The bar is the darker brand green, `--color-brand-deep`, in both themes
 
 ### 5.3 Main header and navigation
 
 *Reference:* logo at the left linking to the home page; a search field with a button; six primary
-navigation items, four of which open a submenu when clicked. Navigation labels are in capitals.
+navigation items, four of which open a submenu when clicked. Navigation labels are in capitals. The
+site kept the parts and, from version 1.5, not the look.
 
-- The logo from `public/brand/` (section 9.2), 48px high from 1024px and 40px below that, with "KENDSA" set as text beside it. From 1024px the full name sits under "KENDSA" in smaller text, as on the client's own posters. Logo and text link to the home page
-- Search form: a `GET` form to `/search` with one field named `q`. It works without JavaScript
+- The header is one rounded bar that floats over the top of the page and stays in view while the page scrolls. Only the bar takes clicks: the space around it lets them through to the page
+- At the top of a page the bar sits on a block of the brand green, which carries on into the page's own green opening: the hero on Home, the page header elsewhere. The block starts behind the bar, and both take their height from `--header-height` in `globals.css`
+- `scroll-padding-top` on the page is the header's height and a little more, so a heading reached by a link, or a control reached with the Tab key, is never under the bar
+- The logo from `public/brand/` (section 9.2), 48px high from 1024px and 40px below that, with "KENDSA" set as text beside it in the heading typeface. The full name is in the top bar. Logo and text link to the home page
+- Search form: a `GET` form to `/search` with one field named `q`. It works without JavaScript. The field shows in the bar from 1280px. From 1024px to 1279px, where it does not fit beside the navigation, the bar has a round link to the search page instead
 - Navigation from `buildNavigation()` in `src/content/navigation.ts`. Default items: Home, About Us (menu), What We Do (menu), News & Notices, Downloads
 - The menu label for `/services` is "What We Do", pending the client's answer (content brief, section 3). KENDSA is an association and not a service provider, so "Services" is the wrong word. The label is the page's title, `pages.services.title`, so the page header, the quick links and the footer change with it. The route stays `/services`
 - Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). What We Do holds one link per entry in `services` (`/services#slug`) and a link to the whole page
 - A submenu opens from a button with `aria-expanded` and `aria-controls`. It closes on Escape, on a click outside, and when focus leaves it. Only one is open at a time
-- The current page's link carries `aria-current="page"`
-- From 1024px the header has two rows: the logo and the search field, then the navigation. One row cannot hold all three at 1024px
-- Below 1024px the navigation collapses behind a menu button. The panel that opens holds the search form, the navigation with submenus as accordions, and the quick links. It closes on Escape and after a link is followed
+- The current page's link carries `aria-current="page"`, and the item of the section in view has a tinted background
+- Navigation labels are in sentence case at 15px, weight 600. They were in capitals until version 1.5
+- Below 1024px the bar holds the logo and a menu button. The panel that opens hangs under the bar as a rounded card. It holds the search form, the navigation with submenus as accordions, and the quick links. It closes on Escape and after a link is followed
 
 ### 5.4 Quick-links row
 
@@ -171,6 +176,7 @@ it shows at every width.
 
 - Up to four links from `quickLinks`. Defaults: What We Do (`/services`), News & Notices, Downloads, Contact Us
 - Scrolls sideways on narrow screens instead of wrapping
+- It sits on the brand green block under the floating header, in `--color-on-brand`
 
 ### 5.5 Breadcrumbs and page header
 
@@ -178,6 +184,7 @@ it shows at every width.
 
 - Breadcrumbs in a `nav` labelled "Breadcrumb". The last item is plain text with `aria-current="page"`
 - One H1 per page, with an optional one-line introduction under it
+- The page header is on the brand green, `--color-brand`, with the title in `--color-on-brand` and the breadcrumbs and introduction in `--color-on-brand-muted`
 
 ### 5.6 Footer
 
@@ -212,15 +219,15 @@ Nine sections in this order. Each takes its wording from `src/content/home.ts` u
 
 | # | Section | Reference pattern | Build |
 | - | - | - | - |
-| 1 | Hero | Large headline, short introduction and two buttons to internal pages. It appears to be a split layout with a photo. *Check screenshots* | H1, introduction of up to 40 words, a primary and a secondary button. Photo beside the text from 1024px, under it below that. Load this photo with priority |
-| 2 | Image band | Full-width photo carrying a two-line tagline, the first line in italics and the second in bold | Photo with a dark overlay so the text passes contrast. About 21:9 on desktop and 4:3 on phones |
-| 3 | Highlight callout | One heading, a line of text and one button, which opens one of the organisation's online services | Tinted panel. The link may be internal or external. Hidden when `home.callout` is `null` |
-| 4 | Services grid | A heading phrased as a question, then eight cards in four columns and two rows. Each card has a number from 01 to 08, a title and one line of text, and the whole card is a link. No icons or photos | Cards from the first eight entries in `services`. Each links to `/services#slug`. Four columns from 1024px, two from 640px, one below. With five or six services, use three columns |
-| 5 | Trust cards | Three numbered cards, each with a title, short text and a button | Three cards from `home.trust`. Three columns from 768px |
+| 1 | Hero | Large headline, short introduction and two buttons to internal pages. It appears to be a split layout with a photo. *Check screenshots* | H1 in the display size, introduction of up to 40 words, a filled and a quiet button, all on the brand green. Photo beside the text from 1024px, under it below that, with rounded corners and a soft shape behind it. Load this photo with priority |
+| 2 | Image band | Full-width photo carrying a two-line tagline, the first line in italics and the second in bold | Photo with a dark overlay so the text passes contrast. About 21:9 on desktop and 4:3 on phones. Both lines of the tagline are in the heading typeface at the H1 size |
+| 3 | Highlight callout | One heading, a line of text and one button, which opens one of the organisation's online services | A strip in the accent green with `--color-on-accent` text and a dark button. The link may be internal or external. Hidden when `home.callout` is `null` |
+| 4 | Services grid | A heading phrased as a question, then eight cards in four columns and two rows. Each card has a number from 01 to 08, a title and one line of text, and the whole card is a link. No icons or photos | Cards from the first eight entries in `services`. Each links to `/services#slug` and carries its number in a small tile. Four columns from 1024px, two from 640px, one below. With five or more services the first is a large card on the brand green, two columns wide and, from 1024px, two rows deep, and the last card widens to finish its row. With fewer, a plain grid |
+| 5 | Trust cards | Three numbered cards, each with a title, short text and a button | Three cards from `home.trust`, each with a title, short text and a text link. No numbers: the three are reasons, not steps. Three columns from 768px |
 | 6 | Latest notices | Three cards showing date, linked title and a "read" link. The first is labelled as the newest. A link leads to the full list | The three newest published notices from the database. "View all notices" goes to `/news`. Hidden when there are none |
-| 7 | Featured links | Three columns, each with a small label, title, subtitle, description and one or two links, mostly to the organisation's other websites | Up to three items from `home.featured`. Hidden when it is `null` |
-| 8 | Values | Full-width photo with a caption band, then three numbered cards with a heading and one line each, and one button | From `home.values`. Up to four cards, because the client's mission has four points. A card's line of text is optional. The button goes to `/about` |
-| 9 | Contact call to action | Heading, short text and one button that starts an email | The button is a `mailto:` link to `site.email`. Show the main phone number as a link beside it |
+| 7 | Featured links | Three columns, each with a small label, title, subtitle, description and one or two links, mostly to the organisation's other websites | Up to three cards from `home.featured`. The subtitle and the description are left out when empty. Hidden when it is `null` |
+| 8 | Values | Full-width photo with a caption band, then three numbered cards with a heading and one line each, and one button | From `home.values`. The heading, then the photo at 4:3 with the caption beside it as a large statement, then up to four numbered cards, because the client's mission has four points. A card's line of text is optional. The button goes to `/about` |
+| 9 | Contact call to action | Heading, short text and one button that starts an email | A band on the brand green. The filled button is a `mailto:` link to `site.email`. The main phone number is a quiet button beside it |
 
 "Read notice" links include the notice title for screen readers, so no two links on the page have the same accessible name.
 
@@ -798,14 +805,26 @@ repairs.
 
 ### 10.1 What carries over from the reference
 
-- Navigation labels in capitals
-- Large, bold headings over lighter body text
-- Two-digit numbers on cards where other sites would use icons
-- Full-width photo bands with text laid over them
-- Generous white space and cards with thin borders
+The first version of the site followed the reference closely. On 5 December 2026 Evans asked for a
+look that is catchier and more modern, with the same pages and sections. The direction came from a
+design made in Google Stitch, "Editorial Bento & Deep Green", in his project "KENDSA website
+redesign". Its filler text and stock photos were not used.
+
+Still carried over from the reference:
+
+- The same pages, the same parts of the header and footer, and the same nine sections on Home
+- Two-digit numbers on cards where other sites would use icons, now in a small tile
+- A full-width photo band with text laid over it
+- Generous white space
 - A dark footer
 
-*Check screenshots* for spacing, proportions and the look of buttons and cards.
+New in version 1.5:
+
+- A header that floats as one rounded bar and stays in view
+- Deep green opening sections: the hero, the page header and the closing band
+- Headings in a second, heavier typeface
+- Rounder shapes: pill buttons and fields, and cards with 16px corners and a soft shadow
+- A services grid that leads with one large card
 
 ### 10.2 Colour tokens
 
@@ -827,43 +846,50 @@ design review and the client has not approved it yet.
 | `--color-border` | Card and divider lines | `#d4dfd7` | `#24322a` |
 | `--color-primary` | Buttons and links | `#026b09` | `#3ccb74` |
 | `--color-on-primary` | Text on primary | `#ffffff` | `#04130a` |
-| `--color-accent` | The logo's green. Card numbers, chips, decorative lines and large fills | `#11a24a` | `#11a24a` |
+| `--color-accent` | The logo's green. The highlight strip, chips, decorative lines and large fills | `#11a24a` | `#11a24a` |
 | `--color-on-accent` | Text on the accent | `#04130a` | `#04130a` |
 | `--color-footer-bg` | Footer background | `#050807` | `#050807` |
 | `--color-footer-text` | Footer text and links | `#e8efe9` | `#e8efe9` |
-| `--color-focus` | Focus ring. The same green as the primary, except on the footer and top bar, where it takes the footer text colour | `#026b09` | `#3ccb74` |
+| `--color-focus` | Focus ring. The same green as the primary, except on the footer, the brand green and the accent strip, where it takes that surface's text colour | `#026b09` | `#3ccb74` |
+| `--color-brand` | The brand surfaces: the block under the header, the hero, the page header, the large services card and the closing band | `#026b09` | `#026b09` |
+| `--color-brand-deep` | The top bar | `#014d06` | `#014d06` |
+| `--color-on-brand` | Headings, links and the filled button on the brand surfaces | `#ffffff` | `#ffffff` |
+| `--color-on-brand-muted` | Running text on the brand surfaces | `#d3f2d5` | `#d3f2d5` |
 
 Rules that keep text readable:
 
-- The accent green is too light for small text on a light background. Use it for text only at 28px and larger, such as card numbers. For smaller text use the primary colour
+- The accent green is too light for small text on a light background. Use it for text only at 28px and larger. For smaller text use the primary colour. A card's number is in the primary colour on a tile tinted with it
 - Text on the accent is `--color-on-accent`. White on the accent is allowed only at 24px and larger, as in the logo
 - Links in the footer use `--color-footer-text`. The light-theme primary is too dark to read on the footer
-- The top bar uses the footer colours, so it is dark in both themes. Buttons on the footer use the accent with `--color-on-accent` text, because the light-theme primary nearly disappears there (2.98 to 1)
+- Buttons on the footer use the accent with `--color-on-accent` text, because the light-theme primary nearly disappears there (2.98 to 1)
+- The brand surfaces are the same green in both themes, as the footer is dark in both. White on `--color-brand` is 6.7 to 1 and `--color-on-brand-muted` on it is 5.6 to 1. The quiet button there is white text on the brand green lightened by a tenth, which stays above 4.5 to 1, also on hover
+- White on the accent is only 3.3 to 1, so the highlight strip uses `--color-on-accent` for all its text (5.7 to 1) and a dark button
 - Form fields are outlined in `--color-text-muted`, because `--color-border` is too faint to mark the edge of a control
 
-Every pairing in the table was checked by calculation. Text pairings reach at least 4.5 to 1 and
-the large card numbers at least 3 to 1, in both themes. After any colour change, the accessibility
+Every pairing in the table was checked by calculation. Text pairings reach at least 4.5 to 1 in
+both themes. After any colour change, the accessibility
 tests must report no contrast failures in either theme.
 
 ### 10.3 Type and spacing
 
-- One sans-serif family, loaded through `next/font` so it is served from the site itself. Weights 400, 600 and 700. The family is chosen at the design review (section 14, D2)
-- Sizes: H1 from 2rem on phones to 3.25rem on desktop; H2 from 1.75rem to 2.25rem; H3 from 1.25rem to 1.5rem; body 1rem with 1.6 line height; small text 0.875rem
-- Navigation labels: 0.8125rem, capitals, slightly letter-spaced
+- Two families, both loaded through `next/font` so they are served from the site itself: Inter for text, at weights 400 and 600, and Plus Jakarta Sans for headings, at weights 700 and 800. The client has not approved either yet (section 14, D2)
+- Sizes: the display size, for the home page's headline and its closing band, from 2.25rem on phones to 3.75rem on desktop; H1 from 2rem to 3.25rem; H2 from 1.75rem to 2.5rem; H3 from 1.25rem to 1.5rem; body 1rem with 1.6 line height; small text 0.875rem
+- Navigation items: 0.9375rem, weight 600, sentence case. Small labels, such as the footer's column headings: 0.75rem, weight 700, capitals, letter-spaced
 - Content width up to 1200px, with side padding of 16px on phones, 24px on tablets and 32px on desktop
 - Vertical space between sections: 48px on phones and 80px on desktop
-- Corner radius: 8px on cards, 6px on buttons and fields
+- Corner radius: 16px on cards, 24px on photos and large panels, and fully rounded buttons, fields and the header bar
+- Shadows: a soft one under white cards and a deeper one under the header bar, photos and a card that is hovered
 - Breakpoints are Tailwind's defaults: 640, 768, 1024 and 1280px
 
 ### 10.4 Components
 
 | Component | Notes |
 | - | - |
-| Button | Primary (filled), secondary (outline) and text link with arrow. Hover, active, focus and disabled states |
-| Card | Surface background and a thin border. Lifts slightly on hover when the whole card is a link |
-| Numbered card | Card with a two-digit number in the accent colour, 28px or larger, set in tabular figures |
+| Button | Primary (filled), secondary (outline) and text link with arrow, all fully rounded. Three more for coloured surfaces: filled and quiet on the brand green, and dark on the accent strip. Hover, active, focus and disabled states |
+| Card | Surface background and a thin border, or white with a soft shadow on a tinted section. Lifts slightly on hover when the whole card is a link |
+| Numbered card | Card with a two-digit number in a small tinted tile, set in tabular figures in the heading typeface |
 | Chip | Small label such as "Latest": accent background with `--color-on-accent` text |
-| Page header | Breadcrumbs, H1 and an optional introduction |
+| Page header | Breadcrumbs, H1 and an optional introduction, on the brand green |
 | Prose | Styles for rendered Markdown: headings, lists, links, tables, quotes |
 | Pagination | See section 6.4 |
 | Image | See section 9.1 |
@@ -974,7 +1000,7 @@ These are Evans's to settle, mostly with the client. None of them blocks the sta
 | # | Decision | Default until decided | Needed by |
 | - | - | - | - |
 | D1 | KENDSA's contact details and page content, and its approval of the colours in section 10.2. The name and logo arrived on 1 December 2026, and most of the page content on 3 December 2026 (`docs/CONTENT_BRIEF.md`). The brief's section 11 lists what is still open | `[[TODO: ...]]` placeholders, and the colours taken from the logo | Design review for the colours; launch for the content |
-| D2 | Typeface | Inter | Design review |
+| D2 | Typefaces | Inter for text and, from version 1.5, Plus Jakarta Sans for headings | Design review |
 | D3 | Whether the header stays fixed while scrolling | It scrolls away | Design review |
 | D4 | Whether Google Analytics needs a consent notice. Kenya's Data Protection Act, 2019 applies to visitor data, so check before switching analytics on | Analytics off until decided | Launch |
 | D5 | Which accounts hold the project on Vercel, Neon, Cloudinary and Google until handover. A dedicated project email address makes handover simple | Evans's accounts | Phase 1 |

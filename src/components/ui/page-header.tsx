@@ -8,15 +8,18 @@ type Props = {
   crumbs: Crumb[];
 };
 
-/** What every inner page opens with: breadcrumbs, the H1 and an optional line. */
+/**
+ * What every inner page opens with: breadcrumbs, the H1 and an optional line,
+ * on the deep green brand surface that the floating header sits over.
+ */
 export function PageHeader({ title, intro, crumbs }: Props) {
   return (
-    <div className="border-b border-border bg-surface">
-      <Container className="py-8 lg:py-12">
+    <div className="on-brand bg-brand text-on-brand">
+      <Container className="pt-6 pb-10 lg:pt-8 lg:pb-14">
         <Breadcrumbs items={crumbs} />
-        <h1 className="mt-4 text-h1">{title}</h1>
+        <h1 className="mt-4 max-w-4xl text-h1">{title}</h1>
         {intro && (
-          <p className="mt-3 max-w-2xl text-lg text-text-muted">{intro}</p>
+          <p className="mt-3 max-w-2xl text-lg text-on-brand-muted">{intro}</p>
         )}
       </Container>
     </div>

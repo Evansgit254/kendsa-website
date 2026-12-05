@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const neighbourLink =
-  "border-border hover:border-primary flex h-full flex-col gap-1 rounded-lg border p-4";
+  "border-border hover:border-primary flex h-full flex-col gap-1 rounded-2xl border p-5";
 
 export default async function NoticePage({ params }: Props) {
   const [{ pages, site }, found] = await Promise.all([
@@ -110,7 +110,7 @@ export default async function NoticePage({ params }: Props) {
             sizes="(min-width: 768px) 672px, 100vw"
             // An image on another site is served by that site as it is.
             unoptimized={isRemoteUrl(attachment)}
-            className="mt-8 h-auto w-full max-w-[70ch] rounded-lg border border-border"
+            className="mt-8 h-auto w-full max-w-[70ch] rounded-2xl border border-border"
           />
         )}
 

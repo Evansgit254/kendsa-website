@@ -1,16 +1,23 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { getContent } from "@/lib/data";
 import { analyticsId, getSiteUrl, realText, siteRobots } from "@/lib/seo";
 import "./globals.css";
 
-// One typeface, served from the site itself (spec section 10.3).
+// Two typefaces, both served from the site itself (spec section 10.3): Inter
+// for text and Plus Jakarta Sans for headings.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -45,7 +52,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <Suspense>
       {/* The theme script changes an attribute on <html> before React starts,
           so React is told not to treat that difference as an error. */}
-      <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <html
+        lang="en"
+        className={`${inter.variable} ${jakarta.variable}`}
+        suppressHydrationWarning
+      >
         <head>
           <ThemeScript />
         </head>

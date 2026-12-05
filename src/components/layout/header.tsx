@@ -1,4 +1,6 @@
+import { Search } from "lucide-react";
 import { Suspense } from "react";
+import { AppLink } from "@/components/ui/app-link";
 import { Container } from "@/components/ui/container";
 import type { Link, NavItem, Site } from "@/content/types";
 import { ui } from "@/content/ui";
@@ -8,9 +10,14 @@ import { MobileMenu, MobileMenuView } from "./mobile-menu";
 import { SearchForm } from "./search-form";
 
 /**
- * The main header (spec section 5.3). From 1024px: the logo and the search
- * field, with the navigation in a row under them. Below that: the logo and a
- * menu button.
+ * The main header (spec section 5.3): one rounded bar that floats over the
+ * top of the page and stays in view while the page scrolls. From 1024px it
+ * holds the logo, the navigation and the search. The search is a field from
+ * 1280px and a link to the search page below that, where a field does not
+ * fit. Below 1024px it holds the logo and a menu button.
+ *
+ * Only the bar itself takes clicks. The space around it lets them through to
+ * the page underneath.
  *
  * The navigation marks the current page, which means reading the address.
  * Next.js delivers anything that does so a moment after the rest of the page.
@@ -34,46 +41,57 @@ export function Header({
   };
 
   return (
-    <header className="relative border-b border-border bg-bg">
-      <Container className="flex items-center justify-between gap-4 py-3 lg:py-4">
-        <Logo site={site} />
-        <div className="hidden w-full max-w-sm lg:block">
-          <SearchForm id="header-search" />
-        </div>
-        <div className="lg:hidden">
-          <Suspense
-            fallback={
-              <MobileMenuView
+    <header className="pointer-events-none sticky top-0 z-40">
+      <Container className="flex h-(--header-height) items-center">
+        <div className="pointer-events-auto relative flex h-14 w-full items-center justify-between gap-3 rounded-full border border-border bg-bg pr-1.5 pl-2 shadow-float lg:h-16 lg:pr-2.5 lg:pl-3">
+          <Logo site={site} />
+          <div className="hidden lg:block">
+            <Suspense
+              fallback={
+                <MainNavView
+                  items={mainNav}
+                  label={ui.mainNav}
+                  pathname={null}
+                />
+              }
+            >
+              <MainNav items={mainNav} label={ui.mainNav} />
+            </Suspense>
+          </div>
+          <div className="hidden w-60 xl:block">
+            <SearchForm id="header-search" />
+          </div>
+          <AppLink
+            href="/search"
+            className="hidden min-h-11 min-w-11 items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary/90 lg:inline-flex xl:hidden"
+          >
+            <Search aria-hidden="true" className="size-5" />
+            <span className="sr-only">{ui.search}</span>
+          </AppLink>
+          <div className="lg:hidden">
+            <Suspense
+              fallback={
+                <MobileMenuView
+                  items={mainNav}
+                  quickLinks={quickLinks}
+                  labels={menuLabels}
+                  pathname={null}
+                >
+                  <SearchForm id="menu-search" />
+                </MobileMenuView>
+              }
+            >
+              <MobileMenu
                 items={mainNav}
                 quickLinks={quickLinks}
                 labels={menuLabels}
-                pathname={null}
               >
                 <SearchForm id="menu-search" />
-              </MobileMenuView>
-            }
-          >
-            <MobileMenu
-              items={mainNav}
-              quickLinks={quickLinks}
-              labels={menuLabels}
-            >
-              <SearchForm id="menu-search" />
-            </MobileMenu>
-          </Suspense>
+              </MobileMenu>
+            </Suspense>
+          </div>
         </div>
       </Container>
-      <div className="hidden border-t border-border lg:block">
-        <Container>
-          <Suspense
-            fallback={
-              <MainNavView items={mainNav} label={ui.mainNav} pathname={null} />
-            }
-          >
-            <MainNav items={mainNav} label={ui.mainNav} />
-          </Suspense>
-        </Container>
-      </div>
     </header>
   );
 }

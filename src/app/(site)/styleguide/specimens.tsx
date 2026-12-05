@@ -31,7 +31,7 @@ const swatches = [
   },
   {
     token: "--color-accent",
-    role: "Card numbers, chips and lines",
+    role: "The highlight strip, chips and lines",
     fill: "bg-accent",
   },
   {
@@ -41,13 +41,33 @@ const swatches = [
   },
   {
     token: "--color-footer-bg",
-    role: "Footer and top bar",
+    role: "Footer",
     fill: "bg-footer-bg",
   },
   {
     token: "--color-footer-text",
     role: "Footer text and links",
     fill: "bg-footer-text",
+  },
+  {
+    token: "--color-brand",
+    role: "Hero, page header and closing band",
+    fill: "bg-brand",
+  },
+  {
+    token: "--color-brand-deep",
+    role: "Top bar",
+    fill: "bg-brand-deep",
+  },
+  {
+    token: "--color-on-brand",
+    role: "Headings and buttons on the brand green",
+    fill: "bg-on-brand",
+  },
+  {
+    token: "--color-on-brand-muted",
+    role: "Running text on the brand green",
+    fill: "bg-on-brand-muted",
   },
 ];
 
@@ -95,7 +115,7 @@ export function Specimens({ id }: { id: string }) {
           {swatches.map((swatch) => (
             <li key={swatch.token} className="flex items-center gap-3">
               <span
-                className={`size-12 shrink-0 rounded-md border border-text-muted ${swatch.fill}`}
+                className={`size-12 shrink-0 rounded-xl border border-text-muted ${swatch.fill}`}
               />
               <span className="text-sm">
                 <code className="font-semibold">{swatch.token}</code>
@@ -108,17 +128,20 @@ export function Specimens({ id }: { id: string }) {
 
       <Block title="Type scale">
         <div className="space-y-4">
+          <p className="text-display">Display heading</p>
           <p className="text-h1">Heading one</p>
           <p className="text-h2">Heading two</p>
           <p className="text-h3">Heading three</p>
           <p>
             Body text at 1rem with a line height of 1.6. It is set in Inter at
-            weight 400, with 600 and 700 for emphasis and headings.
+            weight 400, with 600 for emphasis. Headings are set in Plus Jakarta
+            Sans at weights 700 and 800.
           </p>
           <p className="text-sm text-text-muted">
             Small, secondary text at 0.875rem.
           </p>
-          <p className="text-nav">Navigation label</p>
+          <p className="text-nav">Navigation item</p>
+          <p className="text-label">Small label</p>
         </div>
       </Block>
 
@@ -131,10 +154,25 @@ export function Specimens({ id }: { id: string }) {
           <Button disabled>Disabled</Button>
           <TextLink href="/styleguide">Text link</TextLink>
         </div>
-        <div className="on-dark mt-5 inline-block rounded-lg bg-footer-bg p-5">
-          <ButtonLink href="/styleguide" variant="onDark">
-            On a dark surface
-          </ButtonLink>
+        <div className="mt-5 flex flex-wrap gap-4">
+          <div className="on-dark rounded-2xl bg-footer-bg p-5">
+            <ButtonLink href="/styleguide" variant="onDark">
+              On the footer
+            </ButtonLink>
+          </div>
+          <div className="on-brand flex flex-wrap gap-3 rounded-2xl bg-brand p-5">
+            <ButtonLink href="/styleguide" variant="onBrand">
+              On the brand green
+            </ButtonLink>
+            <ButtonLink href="/styleguide" variant="onBrandGhost">
+              Quiet
+            </ButtonLink>
+          </div>
+          <div className="on-accent rounded-2xl bg-accent p-5">
+            <ButtonLink href="/styleguide" variant="onAccent">
+              On the accent
+            </ButtonLink>
+          </div>
         </div>
       </Block>
 
@@ -145,7 +183,7 @@ export function Specimens({ id }: { id: string }) {
               <Chip>Latest</Chip>
               <p className="mt-3 text-h3">A card</p>
               <p className="mt-2 text-text-muted">
-                Surface background and a thin border.
+                Surface background, a thin border and rounded corners.
               </p>
             </Card>
           </li>
@@ -162,7 +200,7 @@ export function Specimens({ id }: { id: string }) {
       </Block>
 
       <Block title="Page header">
-        <div className="overflow-hidden rounded-lg border border-border">
+        <div className="overflow-hidden rounded-2xl border border-border">
           <PageHeaderSample />
         </div>
       </Block>
@@ -187,10 +225,10 @@ export function Specimens({ id }: { id: string }) {
 /** The page header, with a paragraph in place of the H1 the real one has. */
 function PageHeaderSample() {
   return (
-    <div className="bg-surface p-6">
-      <p className="text-sm text-text-muted">Home › Section › This page</p>
+    <div className="bg-brand p-6 text-on-brand">
+      <p className="text-sm text-on-brand-muted">Home › Section › This page</p>
       <p className="mt-4 text-h1">Page title</p>
-      <p className="mt-3 max-w-2xl text-lg text-text-muted">
+      <p className="mt-3 max-w-2xl text-lg text-on-brand-muted">
         An optional one-line introduction.
       </p>
     </div>

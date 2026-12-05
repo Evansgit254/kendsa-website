@@ -4,12 +4,12 @@ import { AppLink } from "./app-link";
 
 type Tone = "surface" | "plain";
 
-const shell = "rounded-lg border border-border p-6";
+const shell = "rounded-2xl border border-border p-6";
 
 const tones: Record<Tone, string> = {
   surface: "bg-surface",
   // For cards that sit on a tinted section.
-  plain: "bg-bg",
+  plain: "bg-bg shadow-card",
 };
 
 type CardProps = {
@@ -37,7 +37,7 @@ export function LinkCard({
       className={cx(
         shell,
         tones[tone],
-        "block h-full transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md motion-reduce:transform-none",
+        "block h-full transition hover:-translate-y-0.5 hover:border-primary hover:shadow-float motion-reduce:transform-none",
         className,
       )}
     >
@@ -47,15 +47,27 @@ export function LinkCard({
 }
 
 /**
- * The two-digit number on a numbered card, where other sites would put an
- * icon. It is decoration: the cards sit in a list, which already gives their
- * order to screen readers.
+ * The two-digit number on a numbered card, in a small tile where other sites
+ * would put an icon. It is decoration: the cards sit in a list, which already
+ * gives their order to screen readers. `onBrand` is for a card on the deep
+ * green brand surface.
  */
-export function CardNumber({ value }: { value: number }) {
+export function CardNumber({
+  value,
+  tone = "tint",
+}: {
+  value: number;
+  tone?: "tint" | "onBrand";
+}) {
   return (
     <span
       aria-hidden="true"
-      className="block text-3xl leading-none font-bold text-accent tabular-nums"
+      className={cx(
+        "inline-flex size-12 items-center justify-center rounded-xl font-display text-lg leading-none font-extrabold tabular-nums",
+        tone === "onBrand"
+          ? "bg-on-brand/15 text-on-brand"
+          : "bg-primary/10 text-primary",
+      )}
     >
       {String(value).padStart(2, "0")}
     </span>

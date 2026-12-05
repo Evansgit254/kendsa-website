@@ -18,23 +18,25 @@ export function LatestNoticesList({ heading, notices }: ListProps) {
   if (notices.length === 0) return null;
 
   return (
-    <Section data-section="notices">
+    <Section data-section="notices" tone="surface">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <h2 className="text-h2">{heading}</h2>
-          <TextLink href="/news">{ui.viewAllNotices}</TextLink>
+          <TextLink href="/news" className="min-h-11">
+            {ui.viewAllNotices}
+          </TextLink>
         </div>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {notices.map((notice, index) => (
             <li key={notice.slug}>
-              <Card className="flex h-full flex-col">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted">
+              <Card tone="plain" className="flex h-full flex-col">
+                <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-text-muted">
                   <time dateTime={notice.publishedAt}>
                     {formatDate(notice.publishedAt)}
                   </time>
                   {index === 0 && <Chip>{ui.latest}</Chip>}
                 </p>
-                <h3 className="mt-3 text-lg leading-snug font-semibold">
+                <h3 className="mt-3 font-display text-xl leading-snug font-bold">
                   <AppLink
                     href={`/news/${notice.slug}`}
                     className="underline-offset-4 hover:text-primary hover:underline"
@@ -45,7 +47,7 @@ export function LatestNoticesList({ heading, notices }: ListProps) {
                 <p className="mt-auto pt-5">
                   {/* The title is added for screen readers, so that no two
                       links on the page have the same name. */}
-                  <TextLink href={`/news/${notice.slug}`}>
+                  <TextLink href={`/news/${notice.slug}`} className="min-h-11">
                     {ui.readNotice}
                     <span className="sr-only">: {notice.title}</span>
                   </TextLink>

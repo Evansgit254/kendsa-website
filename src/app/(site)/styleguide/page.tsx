@@ -20,7 +20,7 @@ export default function StyleguidePage() {
         <section
           data-theme="light"
           aria-labelledby="styleguide-light"
-          className="rounded-lg border border-border bg-bg p-5 text-text lg:p-8"
+          className="rounded-2xl border border-border bg-bg p-5 text-text lg:p-8"
         >
           <h2 id="styleguide-light" className="mb-6 text-h2">
             Light theme
@@ -30,7 +30,7 @@ export default function StyleguidePage() {
         <section
           data-theme="dark"
           aria-labelledby="styleguide-dark"
-          className="rounded-lg border border-border bg-bg p-5 text-text lg:p-8"
+          className="rounded-2xl border border-border bg-bg p-5 text-text lg:p-8"
         >
           <h2 id="styleguide-dark" className="mb-6 text-h2">
             Dark theme

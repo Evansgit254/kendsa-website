@@ -22,7 +22,21 @@
   --color-footer-text: #e8efe9;
   --color-focus: #026b09;
 
+  /* The brand surfaces: the hero, the page header and the closing band. They
+     are deep green in both themes, like the footer is dark in both. */
+  --color-brand: #026b09;
+  --color-brand-deep: #014d06;
+  --color-on-brand: #ffffff;
+  --color-on-brand-muted: #d3f2d5;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Headings. Body text stays in the sans family above. */
+  --font-display:
+    var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* The soft shadow under cards and the floating header. */
+  --shadow-card: 0 8px 24px -8px rgb(14 20 16 / 0.12);
+  --shadow-float: 0 12px 32px -8px rgb(14 20 16 / 0.22);
 
   /* Content width: 1200px. */
   --container-site: 75rem;
@@ -69,17 +83,45 @@
   }
 }
 
-/* The top bar and footer are dark in both themes. The light theme's primary
-   green is too dark to see on them, so the focus ring changes colour there. */
+/* The footer is dark in both themes. The light theme's primary green is too
+   dark to see on it, so the focus ring changes colour there. */
 .on-dark {
   --color-focus: var(--color-footer-text);
+}
+
+/* The same for the deep green brand surfaces and the bright accent strip. */
+.on-brand {
+  --color-focus: var(--color-on-brand);
+}
+
+.on-accent {
+  --color-focus: var(--color-on-accent);
+}
+
+/* The header floats over the top of the page and stays in view. The green
+   block under it starts behind it, so the header sits on green at the top of
+   every page. Both use this height: the bar and the space around it. */
+:root {
+  --header-height: 5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}
+
+.header-underlay {
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Keeps a heading reached by an in-page link clear of the top of the window. */
-    scroll-padding-top: 1.5rem;
+    /* Keeps a heading reached by an in-page link, and anything reached with
+       the Tab key, clear of the header that stays at the top of the window. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
   }
 
   body {
@@ -116,31 +158,51 @@
 }
 
 /* Type scale (spec section 10.3). Each size grows smoothly from a 360px phone
-   to a 1280px desktop. */
+   to a 1280px desktop. Headings are set in the display family. */
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.663rem + 2.609vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
 @utility text-h1 {
+  font-family: var(--font-display);
   font-size: clamp(2rem, 1.511rem + 2.174vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 @utility text-h2 {
-  font-size: clamp(1.75rem, 1.554rem + 0.87vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.457rem + 1.304vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 @utility text-h3 {
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
+/* Navigation items. */
 @utility text-nav {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+}
+
+/* Small labels in capitals: column headings in the footer, the label over a
+   featured item. */
+@utility text-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -156,15 +218,18 @@
 
   .prose h2 {
     margin-top: 1.8em;
+    font-family: var(--font-display);
     font-size: clamp(1.375rem, 1.277rem + 0.435vw, 1.625rem);
     font-weight: 700;
     line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .prose h3 {
     margin-top: 1.6em;
+    font-family: var(--font-display);
     font-size: 1.1875rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.3;
   }
 

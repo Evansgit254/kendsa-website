@@ -130,7 +130,7 @@ export default async function ContactPage() {
               width={1200}
               height={675}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="mt-4 aspect-video w-full rounded-lg border border-border object-cover"
+              className="mt-4 aspect-video w-full rounded-2xl border border-border object-cover"
             />
             <p className="mt-3">
               {isRemoteUrl(mapUrl) ? (

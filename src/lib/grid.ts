@@ -1,10 +1,38 @@
 /**
- * How many columns the home page's services grid has from 1024px up (spec
- * section 6.1): four for eight cards, three for five or six, and whatever
- * leaves no lonely card for fewer.
+ * How many columns the home page's services grid has from 1024px up when it
+ * is a plain grid (spec section 6.1): four for eight cards, three for five or
+ * six, and whatever leaves no lonely card for fewer.
  */
 export function serviceGridColumns(count: number): 2 | 3 | 4 {
   if (count <= 2) return 2;
   if (count === 3 || count === 5 || count === 6) return 3;
   return 4;
+}
+
+/**
+ * From this many services the grid leads with one large card: two columns
+ * wide from 640px, and two rows deep as well from 1024px. With fewer, a large
+ * card would leave holes, so the grid stays plain.
+ */
+export const LEAD_CARD_FROM = 5;
+
+/** Whether the services grid leads with a large card. */
+export function hasLeadCard(count: number): boolean {
+  return count >= LEAD_CARD_FROM;
+}
+
+/**
+ * How many columns the last card takes so that the grid ends with a full
+ * row: in the two-column grid from 640px, and in the four-column grid from
+ * 1024px, where the large card takes four of the cells.
+ */
+export function lastCardSpan(count: number): { sm: 1 | 2; lg: 1 | 2 | 3 | 4 } {
+  if (!hasLeadCard(count)) return { sm: 1, lg: 1 };
+
+  const small = count - 1;
+  const leftOver = (4 + small) % 4;
+  return {
+    sm: small % 2 === 1 ? 2 : 1,
+    lg: leftOver === 0 ? 1 : ((4 - leftOver + 1) as 2 | 3 | 4),
+  };
 }

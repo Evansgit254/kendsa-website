@@ -310,7 +310,7 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
       values: group("Values", {
         heading: requiredText("Heading", 80),
         image: image("Photo"),
-        caption: text("Words on the photo", 120),
+        caption: text("Words beside the photo", 120),
         cards: list(
           "Values",
           "value",

@@ -36,9 +36,9 @@ export default async function DownloadsPage() {
         {groups.length > 4 && (
           <nav
             aria-label={ui.categories}
-            className="mb-10 max-w-3xl rounded-lg border border-border bg-surface p-5"
+            className="mb-10 max-w-3xl rounded-2xl border border-border bg-surface p-5"
           >
-            <p className="text-nav text-text-muted">{ui.categories}</p>
+            <p className="text-label text-text-muted">{ui.categories}</p>
             <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
               {groups.map((group) => (
                 <li key={group.id}>

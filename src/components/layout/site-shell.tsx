@@ -11,6 +11,10 @@ import { TopBar } from "./top-bar";
  * What surrounds every public page (spec section 5.1): the skip link, the top
  * bar, the header, the quick links, the page itself and the footer. Their
  * wording and links come from the page content.
+ *
+ * The header floats. The green block that holds the quick links starts behind
+ * it, and the page's own green opening, the hero or the page header, carries
+ * on from there.
  */
 export async function SiteShell({ children }: { children: ReactNode }) {
   const content = await getContent();
@@ -22,7 +26,9 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <SkipLink />
       <TopBar site={site} />
       <Header site={site} mainNav={mainNav} quickLinks={quickLinks} />
-      <QuickLinks links={quickLinks} />
+      <div className="header-underlay bg-brand">
+        <QuickLinks links={quickLinks} />
+      </div>
       <main id="main" tabIndex={-1} className="flex-1">
         {children}
       </main>

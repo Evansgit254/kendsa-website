@@ -77,16 +77,21 @@ test.describe("home page", () => {
     }
   });
 
-  test("the trust, featured and values sections show three items each", async ({
+  test("the trust and featured sections show three items each, and the values four", async ({
     page,
   }) => {
     await page.goto("/");
-    for (const name of ["trust", "featured", "values"]) {
+    // The client's mission has four points (spec section 6.1).
+    for (const [name, count] of [
+      ["trust", 3],
+      ["featured", 3],
+      ["values", 4],
+    ] as const) {
       await expect(
         page
           .locator(`[data-section="${name}"]`)
           .getByRole("heading", { level: 3 }),
-      ).toHaveCount(3);
+      ).toHaveCount(count);
     }
     await expect(
       page.locator('[data-section="values"]').getByRole("link"),
