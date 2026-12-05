@@ -456,6 +456,7 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-05: Neon makes a copy of the database for each preview deployment (the integration's Preview branching is on, Production branching off), so a preview's dashboard cannot change live content. Until launch every commit goes to `main`, so no preview exists yet.
 - 2026-12-05: On Evans's word, `npm run db:migrate` applied the four migrations to the Neon database. `db:seed` was not run, so it holds the two conference notices and no sample rows, no documents and no officer's account.
 - 2026-12-05: Evans chose a Cloudinary account of his own for the photos (spec section 14, D5): the cloud name is `da6qvj8c`. He first named another of his accounts, `dizwm3mic`, which holds his other files, and changed to this one the same day. If the account is not handed to the client, the photos and posters have to be moved at handover to one the client owns, with the same public IDs, and the cloud name changed in Vercel.
+- 2026-12-05: Site search now also looks through the text of Home, About Us, each entry on the services page and Contact Us, not only titles and one-line summaries. Evans found that search "was not working" on the staging site: words from the client's own text, such as "mission" or "Makerere", found nothing. Spec section 6.7 is updated. The parts of About Us that the page does not show yet are left out of the index until their blocks are built.
 
 ## Waiting on Evans or the client
 
@@ -481,7 +482,7 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
 - Whether to go live before 15 January 2027, from Evans and the client (spec section 14, D8). The call for abstracts closes 15 days after the agreed date
 - Evans's go-ahead to change the pages and components that the content brief affects. Nothing was changed for it on 5 Dec 2026. In order of need:
   - Home, values section: show up to four cards and leave out a card's empty line of text. Until then the fourth point of the mission, "Strategic national and global partnerships", is not shown
-  - About Us: build the history timeline, the leadership structure, the standing committees and the partners (spec section 6.2), take out the old leadership cards and the retired `about.leadership`, and point the menu's History link at the timeline
+  - About Us: build the history timeline, the leadership structure, the standing committees and the partners (spec section 6.2), take out the old leadership cards and the retired `about.leadership`, point the menu's History link at the timeline, and add the four blocks' text to the search index (`aboutText` in `src/lib/search-index.ts`)
   - Contact Us: show the social media links, and use one column when there is no map (spec section 6.6). The address and the map already hide when they are empty
   - Menu and labels: the submenu's last link still reads "All Services", and the Services page and the dashboard still say "service" in a few labels. These follow the client's answer on "What We Do"
   - Home, featured links: leave out an item's empty line of text. The conference item has none

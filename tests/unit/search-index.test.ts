@@ -3,7 +3,14 @@ import { defaultContent } from "@/content/defaults";
 import { buildPageIndex, indexSource, searchPages } from "@/lib/search-index";
 
 const index = buildPageIndex({
-  home: { title: "Example Association", description: "A students' body." },
+  home: {
+    title: "Example Association",
+    description: "A students' body.",
+    text: "Welcome from the chairperson.",
+  },
+  pageText: {
+    about: "Our mission is to serve. [[TODO: the founding year]]",
+  },
   pages: {
     about: { title: "About Us", description: "Who we are and our history." },
     news: {
@@ -18,7 +25,8 @@ const index = buildPageIndex({
       slug: "mentoring",
       title: "Mentoring",
       summary: "Guidance for new students.",
-      description: "Long text that is not searched.",
+      description: "Long text about pairing students with seniors.",
+      points: ["Meetings every fortnight"],
     },
   ],
 });
@@ -68,8 +76,44 @@ describe("searchPages", () => {
     expect(results[0].href).toBe("/news");
   });
 
-  it("does not search a service's long description", () => {
-    expect(searchPages("searched", index)).toEqual([]);
+  it("finds a word in the text of a page, not only in its title and summary", () => {
+    expect(searchPages("mission", index).map((e) => e.href)).toEqual([
+      "/about",
+    ]);
+    expect(searchPages("chairperson", index).map((e) => e.href)).toEqual(["/"]);
+    expect(searchPages("seniors", index).map((e) => e.href)).toEqual([
+      "/services#mentoring",
+    ]);
+    expect(searchPages("fortnight", index).map((e) => e.href)).toEqual([
+      "/services#mentoring",
+    ]);
+  });
+
+  it("puts a match in what is shown before a match in the rest of the text", () => {
+    // "students" is in the home page's description, in the Mentoring summary
+    // and, further down, in the Mentoring text only.
+    const results = searchPages("students", index).map((e) => e.href);
+    expect(results).toEqual(["/", "/services#mentoring"]);
+    expect(searchPages("serve history", index).map((e) => e.href)).toEqual([
+      "/about",
+    ]);
+  });
+
+  it("never finds a placeholder", () => {
+    expect(searchPages("todo", index)).toEqual([]);
+    expect(searchPages("founding", index)).toEqual([]);
+  });
+
+  it("finds the client's own words in the real content", () => {
+    const real = buildPageIndex(indexSource(defaultContent));
+    const hrefs = (query: string) =>
+      searchPages(query, real).map((entry) => entry.href);
+    expect(hrefs("mission")).toContain("/about");
+    expect(hrefs("epicentre")).toContain("/about");
+    expect(hrefs("Makerere")).toContain("/services#partnerships");
+    expect(hrefs("Egerton")).toContain("/services#annual-conference");
+    expect(hrefs("kendsaofficial@gmail.com")).toContain("/contact");
+    expect(hrefs("todo")).toEqual([]);
   });
 
   it("returns nothing for an empty query", () => {

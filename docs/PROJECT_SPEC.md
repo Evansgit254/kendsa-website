@@ -315,7 +315,7 @@ page yet: the build plan lists them under "Waiting on Evans or the client".
 - Results page at `/search?q=`, reached from the header form
 - Trim the query and limit it to 80 characters. Under two characters, show the form with a prompt
 - Results in three groups, each with a count: Pages, Notices, Documents
-  - Pages: matches against an index built from the content files, covering each page's title and description and each service's title and summary
+  - Pages: matches against an index built from the page content. It covers each page's title and description, each service's title and summary, and the text that Home, About Us, each service and Contact Us show. A match in a title comes first, then one in a description, then one in the rest of the text. Placeholder text is never searched
   - Notices: Postgres full-text search on title, summary and body, published rows only, best match first, up to 20
   - Documents: match on title, published rows only, up to 20
 - Each result shows a linked title and a line of context. Notices also show their date
