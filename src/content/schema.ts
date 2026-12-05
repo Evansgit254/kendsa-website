@@ -196,7 +196,9 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
       mapUrl: text("Google Maps link", 500, {
         help: "The address of the office on Google Maps, starting with https://. Leave it empty to hide the map.",
       }),
-      mapImage: image("Picture of the map"),
+      mapImage: image("Picture of the map", {
+        optional: { offValue: "missing", switchLabel: "Show a map" },
+      }),
       socials: list(
         "Social media",
         "account",

@@ -75,16 +75,16 @@ test.describe("About Us", () => {
 });
 
 test.describe("Contact Us", () => {
-  test("shows the address, the contact details and a map, and no form", async ({
+  test("shows the contact details, and no address, map or form", async ({
     page,
   }) => {
     await page.goto("/contact");
     const main = page.getByRole("main");
+    // KENDSA has no physical office, so there is nothing to visit or find.
     await expect(main.getByRole("heading", { level: 2 })).toHaveText([
-      "Visit us",
       "Contact details",
-      "Find us",
     ]);
+    await expect(main.locator("img")).toHaveCount(0);
     await expect(
       main.getByRole("link", { name: "+254 733 973 038" }),
     ).toHaveAttribute("href", "tel:+254733973038");

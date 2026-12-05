@@ -38,7 +38,7 @@ export const pages: Pages = {
   contact: {
     title: "Contact Us",
     description:
-      "Phone, email and address of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
+      "Phone number and email address of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
   },
   search: {
     title: "Search",

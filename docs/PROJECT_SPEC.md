@@ -74,7 +74,7 @@ Pages:
 | 3 | Services | The client's services, each with a short description and a link |
 | 4 | News & Notices | A listing page and a page for each notice, managed from the database |
 | 5 | Downloads | Documents and forms for visitors to download |
-| 6 | Contact Us | Phone, email, postal and physical address, and a map |
+| 6 | Contact Us | Phone, email and postal address. A physical address and a map show only if the client has an office, and it has none |
 
 Features:
 
@@ -309,8 +309,8 @@ platform and is not copied.
 - Page header
 - "Visit us": the physical address. Hidden when `site.physicalAddress` is empty
 - "Contact details": postal address, phone numbers as `tel:` links, email as a `mailto:` link, opening hours when `site.hours` is set, and the social media links in `site.socials` when there are any
-- Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map. Hidden when `site.mapUrl` is empty
-- With no address and no map, the page shows email, phone and the social media links in `site.socials`, in one column. The client may have no office (content brief, section 1)
+- Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map. Hidden when `site.mapUrl` is empty or `site.mapImage` is left out
+- With no address and no map, the page shows email, phone and the social media links in `site.socials`, in one column. This is how the page is now: the client has no office (section 7.1)
 - No form
 
 ### 6.7 Search
@@ -360,8 +360,8 @@ type Site = {
   physicalAddress: string[];    // one entry per line
   postalAddress: string;
   hours?: string;
-  mapUrl: string;               // Google Maps link
-  mapImage: Img;
+  mapUrl: string;               // Google Maps link. Empty when there is no office
+  mapImage?: Img;               // left out when there is no map
   socials: { platform: "facebook" | "x" | "instagram" | "linkedin" | "youtube" | "tiktok"; href: string }[];
 };
 
@@ -463,7 +463,7 @@ From the client's two presentations, received on 3 December 2026 (content brief,
 - `site.tagline` is "Advancing Nutrition and Dietetics in Kenya and Beyond"
 - `site.description` is "A professional, student-led national association, established in 2023 to represent nutrition and dietetics students in Kenya."
 - `site.socials` is empty until Evans has the link to each profile from the client. The client's documents give different handles for the same platforms, so no link is safe to publish. This replaces the Instagram link recorded here earlier
-- The addresses and the map link are placeholders. The client has not said whether it has an office
+- KENDSA has no physical office. Evans said so on 5 December 2026, and the client's own material says it has "no permanent office". So `site.physicalAddress` and `site.mapUrl` are empty and `site.mapImage` is left out: the footer and Contact Us show no address to visit and no map. The postal address is still a placeholder, until the client says whether it has one
 
 The client's material says that KENDSA works "under the mentorship of KNDI". The site may say so in
 the client's words. Everything else in section 2 still holds: the site carries KENDSA's own name

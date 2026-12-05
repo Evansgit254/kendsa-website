@@ -35,7 +35,7 @@ A reference such as "D26 s3" means slide 3 of that presentation.
 | `description` | "A professional, student-led national association, established in 2023 to represent nutrition and dietetics students in Kenya." | P25 s3, two lines joined into one sentence |
 | `email` | kendsaofficial@gmail.com | POST, P25 s31 |
 | `phones` | +254 733 973 038 | POST |
-| `physicalAddress`, `postalAddress`, `mapUrl`, `mapImage` | **Confirm.** P25 s20 says the association has no permanent office, so there may be no address to show | |
+| `physicalAddress`, `postalAddress`, `mapUrl`, `mapImage` | No physical address and no map: Evans confirmed on 5 Dec 2026 that KENDSA has no physical office, as P25 s20 says ("no permanent office"). **Confirm** whether there is a postal address | |
 | `socials` | **Confirm.** See below | |
 
 ### Social media
@@ -313,7 +313,7 @@ separate piece of work with its own quotation.
 ## 11. Questions for the client
 
 1. The link to each social media profile (section 1)
-2. Whether there is an office address to show. If there is none, the Contact Us page shows email, phone and social media only
+2. Whether there is an office address to show. **Answered on 5 Dec 2026, by Evans: there is no physical office.** The Contact Us page shows email, phone and social media only. Still open: whether there is a postal address
 3. Whether KNDI knows that the students' site follows the layout of its own site
 4. The label "What We Do" in place of "Services"
 5. Whether to name the current office holders and show their photos
