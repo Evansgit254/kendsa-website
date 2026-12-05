@@ -4,7 +4,10 @@ import type { Home } from "./types";
 // From docs/CONTENT_BRIEF.md, section 2. Text with no wrapper is the client's
 // own wording, from its two presentations and its conference posters. Text
 // marked as a draft was put together from the client's facts and is not
-// approved yet. The three photos are still placeholders.
+// approved yet.
+//
+// The three photos are in Cloudinary, from the client's albums. Evans chose
+// them on 5 December 2026. Their descriptions say only what the photo shows.
 //
 // The callout comes from the call for abstracts (spec section 7.2). After
 // 30 January 2027 it is out of date.
@@ -19,13 +22,19 @@ export const home: Home = {
       label: draft("Call for abstracts"),
       href: "/news/call-for-abstracts-2027",
     },
-    image: { id: "/placeholders/hero.svg", alt: "" },
+    image: {
+      id: "DSC01918",
+      alt: draft(
+        "Four young people standing together and smiling at an outdoor venue",
+      ),
+    },
   },
   // The tagline, split in two.
   band: {
     lineOne: "Advancing Nutrition and Dietetics",
     lineTwo: "in Kenya and Beyond",
-    image: { id: "/placeholders/band.svg", alt: "" },
+    // Behind the tagline, so it has no description of its own.
+    image: { id: "DSC02069", alt: "" },
   },
   callout: {
     heading: "Call for abstracts is now open",
@@ -101,7 +110,10 @@ export const home: Home = {
   // students through", which give a title each and no further text.
   values: {
     heading: "Our North Star",
-    image: { id: "/placeholders/values.svg", alt: "" },
+    image: {
+      id: "DSC03464",
+      alt: draft("Two women smiling at a table during an event"),
+    },
     caption:
       "To be the epicentre of excellence, setting the global standard for nutrition and dietetics innovation.",
     cards: [
