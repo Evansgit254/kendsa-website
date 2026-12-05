@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.5, 5 December 2026. Gives the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6.1 and 10). The pages, their sections and their wording are unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.5, 5 December 2026. Gives the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -163,7 +163,7 @@ site kept the parts and, from version 1.5, not the look.
 - Search form: a `GET` form to `/search` with one field named `q`. It works without JavaScript. The field shows in the bar from 1280px. From 1024px to 1279px, where it does not fit beside the navigation, the bar has a round link to the search page instead
 - Navigation from `buildNavigation()` in `src/content/navigation.ts`. Default items: Home, About Us (menu), What We Do (menu), News & Notices, Downloads
 - The menu label for `/services` is "What We Do", pending the client's answer (content brief, section 3). KENDSA is an association and not a service provider, so "Services" is the wrong word. The label is the page's title, `pages.services.title`, so the page header, the quick links and the footer change with it. The route stays `/services`
-- Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). What We Do holds one link per entry in `services` (`/services#slug`) and a link to the whole page
+- Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`, while `about.events` has entries) and Contact Us (`/contact`). What We Do holds one link per entry in `services` (`/services#slug`) and a link to the whole page, labelled "Overview"
 - A submenu opens from a button with `aria-expanded` and `aria-controls`. It closes on Escape, on a click outside, and when focus leaves it. Only one is open at a time
 - The current page's link carries `aria-current="page"`, and the item of the section in view has a tinted background
 - Navigation labels are in sentence case at 15px, weight 600. They were in capitals until version 1.5
@@ -239,19 +239,18 @@ with a photo, name and title. Several blocks are repeated on the reference page.
 
 - Page header, then the parts of `src/content/about.ts` in this order: introduction; the sections written as text, such as why the association exists (`#why`) or a mandate (`#mandate`); functions as a numbered list; vision, mission and goal; core values; the history timeline (`#history`); the leadership structure; the standing committees (`#committees`); the partners (`#partners`)
 - A part with no content is not rendered
-- Body text is Markdown, set at a comfortable reading width of about 70 characters
-- Vision, mission and goal sit side by side from 768px
-- History timeline, from `about.events`: a list in date order, oldest first. Each entry has its date, a title, an optional line of detail and an optional photo
+- The parts sit on alternating white and tinted backgrounds. The introduction is set larger than body text. Body text is Markdown, at a comfortable reading width of about 70 characters
+- Vision, mission and goal are cards side by side from 768px, each with its name as a small label and its text in the heading typeface. The first, the vision, is on the brand green
+- History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a card with its date, a title, an optional line of detail and an optional photo. From 1024px the heading sits beside the list
 - Leadership structure, from `about.roles`: one card for each role, with its title and what the role does. A role's holder, a name and an optional photo, shows only when `holder` is set. No one is named without their agreement
-- Standing committees, from `about.committees`: each with its name and a list of points
-- Partners, from `about.partners`: each with its name and one line on what the partnership covers
-- Ends with a link to Contact Us
+- Standing committees, from `about.committees`: a card each, with its name and a list of points
+- Partners, from `about.partners`: a card each, with its name and one line on what the partnership covers
+- Ends with a band on the brand green that links to Contact Us
 
 The timeline, the leadership structure, the committees and the partners were added on 5 December
-2026 from the content brief (section 4). They replace the grid of leadership cards with a photo,
-name and title. The content is in `about.ts`. The four blocks are not built yet: the build plan
-lists them under "Waiting on Evans or the client". Until they are, About Us shows no history and the
-menu has no History link.
+2026 from the content brief (section 4), and built the same day. They replace the grid of
+leadership cards with a photo, name and title, and `about.leadership` is gone. Site search covers
+them (section 6.7).
 
 ### 6.3 Services
 
@@ -259,9 +258,9 @@ The reference site has no single services page. Its services grid links to separ
 which are outside this scope. This page takes their place.
 
 - Page header with a one-line introduction
-- One block per entry in `services`, in order, each with its number (matching the home grid), title, description, an optional bullet list, and an optional link
-- Each block has `id` equal to its slug, and enough scroll margin that the header does not cover it
-- From 1024px, a side list of links to the services that stays in view while the page scrolls. Below that width, a jump menu at the top instead
+- One card per entry in `services`, in order, on a tinted background, each with its number (matching the home grid), title, description, an optional bullet list, and an optional link
+- Each card has `id` equal to its slug. The page's scroll padding keeps it clear of the floating header (section 5.3)
+- From 1024px, a side list of links to the entries that stays in view under the header while the page scrolls. Below that width, a jump menu at the top instead. Their labels say "section", not "service": "Jump to a section" and "Sections on this page"
 
 ### 6.4 News & Notices
 
@@ -271,7 +270,7 @@ which are outside this scope. This page takes their place.
 page. Each row has the date, a short label naming the kind of post, the title as a link and a
 truncated excerpt. No thumbnails, authors or tags. Numbered pagination with a next link.
 
-- Each row: date, category label, title as an H2 link, excerpt
+- Each row is a card on a tinted background: date, category label, title as an H2 link, excerpt
 - The excerpt is `summary` when set. Otherwise it is the first 160 characters of the body as plain text, cut at a word boundary, with an ellipsis
 - Ten rows per page. Page 1 is `/news` and later pages are `/news/page/2` and so on. A page number past the end shows the not-found page
 - Pagination with previous, numbered pages with long runs collapsed, and next, in a `nav` labelled "Pagination"
@@ -294,7 +293,7 @@ under bold headings. Each document is a plain text link showing only its title. 
 There is no filter or pagination.
 
 - Page header with a one-line introduction
-- One section per category that has published documents, ordered by `sort_order` then name
+- One section per category that has published documents, ordered by `sort_order` then name. Each is a card on a tinted background
 - Each document: its title as a link, followed by the file type and size when known, for example "PDF, 240 KB"
 - Links open in a new tab
 - With more than four categories, add a jump list of category names at the top
@@ -309,13 +308,10 @@ platform and is not copied.
 
 - Page header
 - "Visit us": the physical address. Hidden when `site.physicalAddress` is empty
-- "Contact details": postal address, phone numbers as `tel:` links, email as a `mailto:` link, and opening hours when `site.hours` is set
+- "Contact details": postal address, phone numbers as `tel:` links, email as a `mailto:` link, opening hours when `site.hours` is set, and the social media links in `site.socials` when there are any
 - Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map. Hidden when `site.mapUrl` is empty
-- With no address and no map, the page shows email, phone and the social media links in `site.socials`. The client may have no office (content brief, section 1)
+- With no address and no map, the page shows email, phone and the social media links in `site.socials`, in one column. The client may have no office (content brief, section 1)
 - No form
-
-The address and the map already hide when they are empty. The social media links are not on this
-page yet: the build plan lists them under "Waiting on Evans or the client".
 
 ### 6.7 Search
 

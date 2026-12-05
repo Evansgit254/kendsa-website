@@ -25,9 +25,10 @@ export type Site = {
   physicalAddress: string[];
   postalAddress: string;
   hours?: string;
-  /** Google Maps link. */
+  /** Google Maps link. Empty when there is no office to find. */
   mapUrl: string;
-  mapImage: Img;
+  /** The still picture of the map. Left out when there is no map. */
+  mapImage?: Img;
   socials: { platform: SocialPlatform; href: string }[];
 };
 
@@ -142,12 +143,6 @@ export type About = {
   roles?: AboutRole[];
   committees?: { name: string; points: string[] }[];
   partners?: { name: string; text: string }[];
-  /**
-   * Retired on 5 December 2026: a holder is now named on a role. The About Us
-   * page still reads this field, and it goes when that page gains the four
-   * blocks above. The dashboard no longer offers it.
-   */
-  leadership?: { name: string; title: string; image: Img }[];
 };
 
 /**

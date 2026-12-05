@@ -76,9 +76,9 @@ function headed(heading: string, ...parts: (string | undefined)[]): string[] {
   return text ? [heading, text] : [];
 }
 
-// Only the parts the About Us page shows. The timeline, the roles, the
-// committees and the partners join this when the page gains their blocks
-// (spec section 6.2), so that no search leads to text that is not there.
+// Every part the About Us page shows (spec section 6.2), each under the
+// heading the page gives it. No office holder is in the content until they
+// agree to be named, so none can be found here either.
 function aboutText({ about }: Pick<Content, "about">): string {
   return join(
     about.intro,
@@ -90,6 +90,36 @@ function aboutText({ about }: Pick<Content, "about">): string {
     ...headed(
       ui.coreValues,
       ...(about.values ?? []).flatMap((value) => [value.label, value.text]),
+    ),
+    ...headed(
+      ui.history,
+      ...(about.events ?? []).flatMap((event) => [
+        event.date,
+        event.title,
+        event.detail,
+      ]),
+    ),
+    ...headed(
+      ui.leadershipStructure,
+      ...(about.roles ?? []).flatMap((role) => [
+        role.title,
+        role.holder?.name,
+        role.text,
+      ]),
+    ),
+    ...headed(
+      ui.committees,
+      ...(about.committees ?? []).flatMap((committee) => [
+        committee.name,
+        ...committee.points,
+      ]),
+    ),
+    ...headed(
+      ui.partners,
+      ...(about.partners ?? []).flatMap((partner) => [
+        partner.name,
+        partner.text,
+      ]),
     ),
   );
 }

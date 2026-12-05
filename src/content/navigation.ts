@@ -26,9 +26,8 @@ export function buildNavigation({
   const contact: Link = { label: pages.contact.title, href: "/contact" };
 
   // A link to a part of the About page only shows while that part has content.
-  const hasHistory = aboutContent.sections.some(
-    (section) => section.id === "history" && section.body.trim() !== "",
-  );
+  // The history is the timeline (spec section 6.2).
+  const hasHistory = (aboutContent.events ?? []).length > 0;
 
   return {
     mainNav: [
@@ -48,7 +47,7 @@ export function buildNavigation({
             label: service.title,
             href: `/services#${service.slug}`,
           })),
-          { label: "All Services", href: "/services" },
+          { label: "Overview", href: "/services" },
         ],
       },
       news,

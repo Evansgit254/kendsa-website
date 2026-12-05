@@ -110,6 +110,12 @@ describe("searchPages", () => {
       searchPages(query, real).map((entry) => entry.href);
     expect(hrefs("mission")).toContain("/about");
     expect(hrefs("epicentre")).toContain("/about");
+    // The history, the roles, the committees and the partners on About Us.
+    expect(hrefs("history")).toContain("/about");
+    expect(hrefs("millet quest")).toContain("/about");
+    expect(hrefs("treasurer")).toContain("/about");
+    expect(hrefs("1,000 days")).toContain("/about");
+    expect(hrefs("Hawassa")).toContain("/about");
     expect(hrefs("Makerere")).toContain("/services#partnerships");
     expect(hrefs("Egerton")).toContain("/services#annual-conference");
     expect(hrefs("kendsaofficial@gmail.com")).toContain("/contact");

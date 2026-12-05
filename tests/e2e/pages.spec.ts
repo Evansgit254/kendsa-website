@@ -9,7 +9,36 @@ test.describe("About Us", () => {
       .allTextContents();
     // The parts the client has sent text for. Functions, Goal and Core values
     // show again, in the order of the spec, when they have content.
-    expect(headings).toEqual(["Why It Exists", "Vision", "Mission"]);
+    expect(headings).toEqual([
+      "Why It Exists",
+      "Vision",
+      "Mission",
+      "History",
+      "Leadership structure",
+      "Standing committees",
+      "Partners",
+    ]);
+  });
+
+  test("shows the history, the roles, the committees and the partners", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const main = page.getByRole("main");
+    const history = main.locator("#history");
+    await expect(history.getByRole("listitem")).toHaveCount(12);
+    await expect(history.getByRole("listitem").first()).toContainText(
+      "KENDSA launched",
+    );
+    await expect(
+      main.getByRole("heading", { level: 3, name: "President", exact: true }),
+    ).toBeVisible();
+    await expect(
+      main.locator("#committees").getByRole("heading", { level: 3 }),
+    ).toHaveCount(3);
+    await expect(
+      main.locator("#partners").getByRole("heading", { level: 3 }),
+    ).toHaveCount(8);
   });
 
   test("a link from the home page lands on the part of the page it names", async ({
@@ -25,10 +54,7 @@ test.describe("About Us", () => {
     await expect(page.locator("#why")).toBeInViewport();
   });
 
-  // The history is now a timeline (`about.events`, spec section 6.2), and the
-  // block that shows it is not built yet. Until it is, About Us has no history
-  // section and the menu has no History link. Take `fixme` off when it is.
-  test.fixme("the History link in the menu lands on the history section", async ({
+  test("the History link in the menu lands on the history section", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });

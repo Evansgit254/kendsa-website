@@ -67,7 +67,14 @@ describe("links to parts of pages", () => {
   });
 
   it("finds every section of About Us it links to", () => {
-    const ids = defaultContent.about.sections.map((section) => section.id);
+    // The sections written as text, and the blocks with an address of their
+    // own (spec section 6.2).
+    const ids = [
+      ...defaultContent.about.sections.map((section) => section.id),
+      "history",
+      "committees",
+      "partners",
+    ];
     for (const anchor of anchors("/about")) {
       expect(ids, `/about#${anchor}`).toContain(anchor);
     }

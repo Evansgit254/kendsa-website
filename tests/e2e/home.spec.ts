@@ -150,7 +150,7 @@ test.describe("Services page", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/services");
     const side = page.getByRole("navigation", {
-      name: "Services on this page",
+      name: "Sections on this page",
     });
     await expect(side).toBeVisible();
     const { slug } = services[5];
@@ -162,9 +162,9 @@ test.describe("Services page", () => {
   test("the jump menu shows below 1024px and works", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto("/services");
-    await page.getByText("Jump to a service").click();
+    await page.getByText("Jump to a section").click();
     const menu = page.getByRole("navigation", {
-      name: "Services on this page",
+      name: "Sections on this page",
     });
     await expect(menu).toBeVisible();
     const { slug } = services[2];
