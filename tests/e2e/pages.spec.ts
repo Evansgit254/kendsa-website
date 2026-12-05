@@ -7,19 +7,28 @@ test.describe("About Us", () => {
       .getByRole("main")
       .getByRole("heading", { level: 2 })
       .allTextContents();
-    // The Mandate section sits between History and Functions when it has text.
-    expect(headings).toEqual([
-      "History",
-      "Functions",
-      "Vision",
-      "Mission",
-      "Goal",
-      "Core values",
-      "Leadership",
-    ]);
+    // The parts the client has sent text for. Functions, Goal and Core values
+    // show again, in the order of the spec, when they have content.
+    expect(headings).toEqual(["Why It Exists", "Vision", "Mission"]);
   });
 
-  test("the History link in the menu lands on the history section", async ({
+  test("a link from the home page lands on the part of the page it names", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .locator('[data-section="trust"]')
+      .getByRole("link")
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/about#why$/);
+    await expect(page.locator("#why")).toBeInViewport();
+  });
+
+  // The history is now a timeline (`about.events`, spec section 6.2), and the
+  // block that shows it is not built yet. Until it is, About Us has no history
+  // section and the menu has no History link. Take `fixme` off when it is.
+  test.fixme("the History link in the menu lands on the history section", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });

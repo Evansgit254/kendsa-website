@@ -113,6 +113,43 @@ describe("checkContent", () => {
     expect(result.value[0]).not.toHaveProperty("link");
   });
 
+  it("names an office holder only when a name is given", () => {
+    const about = copy(defaultContent.about);
+    const roles = about.roles ?? [];
+    roles[0].holder = { name: "  " };
+    roles[1].holder = {
+      name: "An Example Person",
+      image: { id: "site/example-person", alt: "" },
+    };
+    const result = checkContent("about", about);
+    expect(result.ok).toBe(true);
+    expect(result.value.roles?.[0]).not.toHaveProperty("holder");
+    expect(result.value.roles?.[1].holder).toEqual({
+      name: "An Example Person",
+      image: { id: "site/example-person", alt: "" },
+    });
+  });
+
+  it("needs a date and a title for each event in the timeline", () => {
+    const about = copy(defaultContent.about);
+    about.events = [{ date: "", title: "", detail: "Somewhere" }];
+    const result = checkContent("about", about);
+    expect(result.ok ? {} : result.errors).toEqual({
+      "events.0.date": "This is needed.",
+      "events.0.title": "This is needed.",
+    });
+    expect(result.value.events?.[0]).not.toHaveProperty("image");
+  });
+
+  it("allows four values on the home page, and no more", () => {
+    const home = copy(defaultContent.home);
+    expect(home.values.cards).toHaveLength(4);
+    expect(checkContent("home", home).ok).toBe(true);
+    home.values.cards.push({ title: "A fifth", text: "" });
+    const result = checkContent("home", home);
+    expect(result.ok ? {} : result.errors).toHaveProperty("values.cards");
+  });
+
   it("drops empty lines from a list, and marks a problem on the right entry", () => {
     const about = copy(defaultContent.about);
     about.functions = ["First", "   ", "b".repeat(241)];

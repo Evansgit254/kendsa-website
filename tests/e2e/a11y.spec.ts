@@ -1,4 +1,5 @@
 import { test } from "@playwright/test";
+import { pages } from "../../src/content/pages";
 import {
   allRoutes,
   expectNoSeriousViolations,
@@ -30,7 +31,7 @@ test("the open mobile menu has no serious accessibility issues", async ({
     await page.getByRole("button", { name: "Menu" }).click();
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("button", { name: "Services" })
+      .getByRole("button", { name: pages.services.title })
       .click();
     await expectNoSeriousViolations(page);
   }

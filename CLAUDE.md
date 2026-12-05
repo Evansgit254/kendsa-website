@@ -18,6 +18,7 @@ The scope was fixed by a signed proposal (version 1.1, 30 November 2026) and is 
 | `docs/PROJECT_SPEC.md` | What to build. Read the sections a task touches before writing code. |
 | `docs/BUILD_PLAN.md` | Order of work, checklists and the progress log. Read it at the start of every session. |
 | `docs/kendsa-logo.png` | The client's logo: 1024px, transparent background. Phase 2 copies it into `public/brand/`. |
+| `docs/CONTENT_BRIEF.md` | The client's own material, mapped onto the content files: its wording, what is still a draft, what to confirm, and what must not go on the site. Read it before changing `src/content/`. |
 | `docs/client-material/` | Posters the client supplied. They are the attachments for the notices in spec section 7.2. |
 | `docs/reference/` | Screenshots of the reference site, for layout study only. Gitignored. |
 | `node_modules/next/dist/docs/` | Next.js docs matching the installed version. Read before writing Next.js code. |

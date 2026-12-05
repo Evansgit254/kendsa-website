@@ -1,26 +1,28 @@
-import { draft } from "./draft";
 import type { Site } from "./types";
 
-// The name, short name, phone, email and Instagram link come from the client's
-// logo and conference posters (spec section 7.1). The rest is draft wording.
-// No address has been supplied, so the address lines are stand-ins, not facts.
+// From the client's own material, as mapped in docs/CONTENT_BRIEF.md,
+// section 1. The tagline and description are the client's wording.
+//
+// The client has not said whether it has an office, so the addresses and the
+// map link are placeholders. Its social media handles differ between its
+// documents, so no profile is linked until Evans has each link from the client.
 export const site: Site = {
   name: "Kenya Nutrition and Dietetics Students Association",
   shortName: "KENDSA",
-  tagline: draft("Kenya's nutrition and dietetics students, together"),
-  description: draft(
-    "KENDSA is a student-led association that brings together students of nutrition and dietetics in universities and colleges across Kenya.",
-  ),
+  tagline: "Advancing Nutrition and Dietetics in Kenya and Beyond",
+  description:
+    "A professional, student-led national association, established in 2023 to represent nutrition and dietetics students in Kenya.",
   phones: ["+254 733 973 038"],
   email: "kendsaofficial@gmail.com",
-  physicalAddress: [draft("Office address to be confirmed")],
-  postalAddress: draft("To be confirmed"),
-  mapUrl: draft("Map link to be confirmed"),
+  physicalAddress: [
+    "[[TODO: office address, one line per entry, or nothing if KENDSA has no office]]",
+  ],
+  postalAddress: "[[TODO: postal address, or nothing if there is none]]",
+  mapUrl:
+    "[[TODO: Google Maps link for the office, or nothing if there is no office]]",
   mapImage: {
     id: "/placeholders/map.svg",
     alt: "",
   },
-  socials: [
-    { platform: "instagram", href: "https://www.instagram.com/kendsa/" },
-  ],
+  socials: [],
 };

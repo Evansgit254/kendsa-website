@@ -1,24 +1,30 @@
 import { draft } from "./draft";
 import type { Home } from "./types";
 
-// The callout is real: it comes from the client's call for abstracts (spec
-// section 7.2). After 30 January 2027 it is out of date. Everything else is
-// draft wording, and the three photos are still placeholders.
+// From docs/CONTENT_BRIEF.md, section 2. Text with no wrapper is the client's
+// own wording, from its two presentations and its conference posters. Text
+// marked as a draft was put together from the client's facts and is not
+// approved yet. The three photos are still placeholders.
+//
+// The callout comes from the call for abstracts (spec section 7.2). After
+// 30 January 2027 it is out of date.
 export const home: Home = {
   hero: {
-    headline: draft(
-      "Bringing together Kenya's nutrition and dietetics students",
-    ),
-    intro: draft(
-      "KENDSA is a student-led association for students of nutrition and dietetics in universities and colleges across Kenya. We learn together, share our research and serve our communities.",
-    ),
+    headline: "The Pulse of Kenya’s Future Nutritionists",
+    // Shortened from the client's introduction, which About Us gives in full.
+    intro:
+      "Launched in September 2023, we connect aspiring nutritionists and dieticians across 80+ campuses in Kenya under the mentorship of KNDI.",
     primary: { label: draft("About KENDSA"), href: "/about" },
-    secondary: { label: draft("What we do"), href: "/services" },
+    secondary: {
+      label: draft("Call for abstracts"),
+      href: "/news/call-for-abstracts-2027",
+    },
     image: { id: "/placeholders/hero.svg", alt: "" },
   },
+  // The tagline, split in two.
   band: {
-    lineOne: draft("Students today."),
-    lineTwo: draft("Nutrition professionals tomorrow."),
+    lineOne: "Advancing Nutrition and Dietetics",
+    lineTwo: "in Kenya and Beyond",
     image: { id: "/placeholders/band.svg", alt: "" },
   },
   callout: {
@@ -29,102 +35,86 @@ export const home: Home = {
       href: "/news/call-for-abstracts-2027",
     },
   },
-  servicesHeading: draft("What we do"),
+  servicesHeading: draft("What does KENDSA do?"),
   trust: {
-    heading: draft("Why join KENDSA"),
+    heading: "Why KENDSA exists",
     cards: [
       {
-        title: draft("A national network"),
-        text: draft(
-          "Meet students of nutrition and dietetics from universities and colleges across Kenya.",
-        ),
-        link: { label: draft("Membership"), href: "/services#membership" },
+        title: "Unify the Tribe",
+        text: "Breaking silos between Universities, KMTCs, and TVETs.",
+        link: { label: draft("Why we exist"), href: "/about#why" },
       },
       {
-        title: draft("Learning beyond the classroom"),
-        text: draft(
-          "Conferences, workshops and mentorship add to what you learn in class.",
-        ),
-        link: { label: draft("See what we do"), href: "/services" },
+        title: "Ignite Ambition",
+        text: 'Turning "just students" into industry-ready innovators.',
+        link: { label: draft("Why we exist"), href: "/about#why" },
       },
       {
-        title: draft("A voice for students"),
-        text: draft(
-          "We speak for students of nutrition and dietetics, and for better nutrition in Kenya.",
-        ),
-        link: { label: draft("About KENDSA"), href: "/about" },
+        title: "Amplify the Voice",
+        text: "Making sure the next generation of health leaders is heard now, not later.",
+        link: { label: draft("Why we exist"), href: "/about#why" },
       },
     ],
   },
   noticesHeading: "Latest notices",
   // Set to null if the client has no featured links. The section then hides.
   featured: {
-    heading: draft("Get involved"),
+    heading: draft("More from KENDSA"),
     items: [
       {
-        label: draft("Conference"),
-        title: draft("4th Annual Scientific Conference & Awards"),
-        text: draft(
-          "Kisii University, 3 and 4 March 2027. Abstracts close on 30 January 2027.",
-        ),
+        label: "Conference",
+        title:
+          "4th Annual KENDSA Scientific Food and Nutrition Conference & Awards",
+        subtitle: "Kisii University, 3 and 4 March 2027",
+        text: "",
         links: [
           {
-            label: draft("Conference announcement"),
-            href: "/news/conference-theme-2027",
-          },
-          {
-            label: draft("Call for abstracts"),
+            label: draft("Read the call for abstracts"),
             href: "/news/call-for-abstracts-2027",
           },
         ],
       },
       {
-        label: draft("Membership"),
-        title: draft("Join KENDSA"),
+        label: "Webinars",
+        title: "Webinars and Professional Development",
         text: draft(
-          "Open to students of nutrition and dietetics at certificate, diploma and degree level.",
+          "KENDSA conducted 22 webinars in 2024, on maternal and child health, lifestyle diseases, public health, research and nutrition education.",
         ),
-        links: [{ label: draft("Ask about joining"), href: "/contact" }],
+        links: [
+          { label: draft("About our webinars"), href: "/services#webinars" },
+        ],
       },
       {
-        label: draft("Documents"),
-        title: draft("Forms and documents"),
-        text: draft("Find the association's forms and documents in one place."),
-        links: [{ label: draft("Go to Downloads"), href: "/downloads" }],
+        label: "Partnerships",
+        title: "Partnerships Across Borders",
+        text: draft(
+          "KENDSA collaborates with eight student and professional bodies outside Kenya.",
+        ),
+        links: [
+          { label: draft("See our partners"), href: "/services#partnerships" },
+        ],
       },
     ],
   },
+  // The heading and the caption are the client's vision. The cards are the
+  // four points of its mission, "To empower, equip, and elevate nutrition
+  // students through", which give a title each and no further text.
   values: {
-    heading: draft("What we stand for"),
+    heading: "Our North Star",
     image: { id: "/placeholders/values.svg", alt: "" },
-    caption: draft("Learning, research and service to the community"),
+    caption:
+      "To be the epicentre of excellence, setting the global standard for nutrition and dietetics innovation.",
     cards: [
-      {
-        title: draft("Professionalism"),
-        text: draft(
-          "We hold ourselves to the standards of the profession we are joining.",
-        ),
-      },
-      {
-        title: draft("Collaboration"),
-        text: draft(
-          "We work together across institutions and levels of study.",
-        ),
-      },
-      {
-        title: draft("Service"),
-        text: draft(
-          "We use what we learn to improve nutrition in our communities.",
-        ),
-      },
+      { title: "Cutting-edge research engagement", text: "" },
+      { title: "Professional and leadership development", text: "" },
+      { title: "Evidence-based advocacy", text: "" },
+      { title: "Strategic national and global partnerships", text: "" },
     ],
-    link: { label: draft("More about KENDSA"), href: "/about" },
+    link: { label: draft("About KENDSA"), href: "/about" },
   },
   cta: {
-    heading: draft("Get in touch"),
-    text: draft(
-      "Have a question about membership, the conference or working with KENDSA? We would be glad to hear from you.",
-    ),
+    heading: "Join Us!",
+    text: "Be part of KENDSA and shape the future of Nutrition & Dietetics.",
     buttonLabel: "Email us",
   },
 };

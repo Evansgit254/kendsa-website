@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { pages } from "../../src/content/pages";
+import { site } from "../../src/content/site";
 
 const meta = (page: Page, selector: string) =>
   page.locator(selector).first().getAttribute("content");
@@ -22,7 +24,7 @@ test.describe("page titles, descriptions and share previews", () => {
 
   for (const [route, name] of [
     ["/about", "About Us"],
-    ["/services", "Services"],
+    ["/services", pages.services.title],
     ["/news", "News & Notices"],
     ["/news/page/2", "News & Notices, page 2"],
     ["/downloads", "Downloads"],
@@ -107,8 +109,9 @@ test.describe("structured data", () => {
       name: "Kenya Nutrition and Dietetics Students Association",
       alternateName: "KENDSA",
       email: "kendsaofficial@gmail.com",
-      sameAs: ["https://www.instagram.com/kendsa/"],
     });
+    // No social media profile is linked until the client confirms each one.
+    expect(organisation).not.toHaveProperty("sameAs");
     expect(JSON.stringify(organisation)).not.toContain("[[TODO");
   });
 
@@ -213,6 +216,14 @@ test.describe("links to other sites", () => {
   test("open in a new tab, say so, and carry noopener noreferrer", async ({
     page,
   }) => {
+    // The only links to other sites in the built-in content are the social
+    // media profiles in the footer, and none is linked until the client
+    // confirms each one. tests/unit/app-link.test.tsx checks the same thing
+    // without needing one.
+    test.skip(
+      site.socials.length === 0,
+      "The content holds no link to another site yet.",
+    );
     await page.goto("/");
     const external = page.locator('a[href^="http"]:not([href*="localhost"])');
     const count = await external.count();

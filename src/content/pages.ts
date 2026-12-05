@@ -3,20 +3,24 @@ import type { Pages } from "./types";
 
 // The header, metadata and search text of each inner page. The home page takes
 // its title and description from `site`.
+//
+// The client has not been asked yet whether "What We Do" may replace
+// "Services" (docs/CONTENT_BRIEF.md, section 3), so that title is a draft. The
+// title is also the page's name in the menu, the quick links and the footer.
 export const pages: Pages = {
   about: {
     title: "About Us",
     description: draft(
-      "Who KENDSA is, what it works for and who leads it: the student-led association of nutrition and dietetics students in Kenya.",
+      "Who KENDSA is, why it exists and what it works towards: the student-led national association of nutrition and dietetics students in Kenya.",
     ),
   },
   services: {
-    title: "Services",
+    title: draft("What We Do"),
     intro: draft(
       "What KENDSA does for students of nutrition and dietetics, and what they do together.",
     ),
     description: draft(
-      "Membership, the annual scientific conference, mentorship, training, outreach and the other work of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
+      "The annual scientific conference, webinars, research, leadership development, advocacy, community outreach, committees and partnerships of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
     ),
   },
   news: {

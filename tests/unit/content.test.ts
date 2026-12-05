@@ -24,10 +24,10 @@ describe("content limits", () => {
     expect(footer.columns[1].links.length).toBeLessThanOrEqual(3);
   });
 
-  it("has at most three trust cards, featured links and values", () => {
+  it("has at most three trust cards and featured links, and four values", () => {
     expect(home.trust.cards.length).toBeLessThanOrEqual(3);
     expect(home.featured?.items.length ?? 0).toBeLessThanOrEqual(3);
-    expect(home.values.cards.length).toBeLessThanOrEqual(3);
+    expect(home.values.cards.length).toBeLessThanOrEqual(4);
   });
 });
 
@@ -37,6 +37,39 @@ describe("services", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) {
       expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+  });
+});
+
+// The home page, the footer and the menu link to parts of pages by name. A
+// link to a part that is not there lands at the top of the page instead.
+describe("links to parts of pages", () => {
+  const anchors = (page: string) =>
+    [
+      home.hero.primary,
+      home.hero.secondary,
+      ...home.trust.cards.map((card) => card.link),
+      ...(home.featured?.items.flatMap((item) => item.links) ?? []),
+      home.values.link,
+      ...(footer.cta ? [footer.cta] : []),
+      ...footer.featuredLinks,
+      ...footer.columns[1].links,
+    ]
+      .map((link) => link.href)
+      .filter((href) => href.startsWith(`${page}#`))
+      .map((href) => href.slice(page.length + 1));
+
+  it("finds every service it links to", () => {
+    const slugs = services.map((service) => service.slug);
+    for (const anchor of anchors("/services")) {
+      expect(slugs, `/services#${anchor}`).toContain(anchor);
+    }
+  });
+
+  it("finds every section of About Us it links to", () => {
+    const ids = defaultContent.about.sections.map((section) => section.id);
+    for (const anchor of anchors("/about")) {
+      expect(ids, `/about#${anchor}`).toContain(anchor);
     }
   });
 });

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { pages } from "../../src/content/pages";
 import { allRoutes, gotoInTheme } from "./helpers";
 
 test.describe("navigation at 1280px", () => {
@@ -8,7 +9,7 @@ test.describe("navigation at 1280px", () => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
     const about = nav.getByRole("button", { name: "About Us" });
-    const services = nav.getByRole("button", { name: "Services" });
+    const services = nav.getByRole("button", { name: pages.services.title });
     const whoWeAre = nav.getByRole("link", { name: "Who We Are" });
 
     await expect(about).toHaveAttribute("aria-expanded", "false");

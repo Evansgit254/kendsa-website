@@ -313,43 +313,49 @@ Identity and brand:
 - [x] Confirmation of the name. Confirmed by Evans on 1 Dec 2026: Kenya Nutrition and Dietetics Students Association (KENDSA), as on the logo and posters. The payment accounts on one poster say Association of Nutrition and Dietetics Students of Kenya; the site does not use that name
 - [ ] The original logo artwork, if the client has it. The centre of the PDF version is a small bitmap
 - [ ] Approval of the colours taken from the logo (spec section 10.2), or the client's own brand colours
-- [ ] Tagline and a one-sentence description
+- [x] Tagline and a one-sentence description. Received 3 Dec 2026, in the two presentations (content brief, section 1)
 - [ ] Domain name wanted, or access to an existing one
 
 Contact:
 
 - [x] Email address and one phone number. Received 1 Dec 2026, on the conference poster
-- [ ] Postal address and physical address, and a second phone number if there is one
+- [ ] Postal address and physical address, and a second phone number if there is one. The client may have no office: asked in the brief, question 2
 - [ ] Google Maps link for the office
 - [ ] Opening hours, if they want them shown
-- [x] Instagram handle, `@KENDSA`. Received 1 Dec 2026, in the conference announcement
-- [ ] Any other social media accounts
+- [x] Instagram handle, `@KENDSA`. Received 1 Dec 2026, in the conference announcement. The presentations give other handles, so no profile is linked until the client sends each link
+- [ ] Any other social media accounts. Handles for TikTok, X and LinkedIn arrived on 3 Dec 2026, but the sources disagree. The link to each profile is still needed
 
 Home page:
 
-- [ ] Hero headline, introduction and the two buttons
-- [ ] Hero photo, image band photo and its two-line tagline, and the values photo
-- [ ] The highlight callout: heading, one line of text and where its button goes
-- [ ] Three trust cards
-- [ ] Up to three featured links
-- [ ] Three values, each with a heading and one line
+- [x] Hero headline and introduction. Received 3 Dec 2026. The labels of the two buttons are drafts
+- [x] The image band's two-line tagline. Received 3 Dec 2026: the tagline, split in two
+- [ ] Hero photo, image band photo and the values photo. Five photo albums arrived on 3 Dec 2026. Evans chooses the photos, checks that they may be published and uploads them (brief, section 8)
+- [x] The highlight callout: heading, one line of text and where its button goes. From the call for abstracts, received 1 Dec 2026 (spec section 7.2)
+- [x] Three trust cards. Received 3 Dec 2026
+- [ ] Up to three featured links. The brief drafts three from the client's facts. They need the client's approval
+- [x] The values. Received 3 Dec 2026: the vision as the caption, and the four points of the mission as four cards with a heading each and no line of text
 
 Services:
 
-- [ ] Up to eight services, each with a title, a one-line summary, a description and a link if there is one
+- [ ] Up to eight services, each with a title, a one-line summary, a description and a link if there is one. The facts for eight entries arrived on 3 Dec 2026. Their summaries and descriptions are drafts, and the menu label "What We Do" is still to be confirmed
 
 About Us:
 
-- [ ] Who they are, their history and their mandate
-- [ ] Vision, mission and goal
-- [ ] Core values
-- [ ] Leadership: names, titles and photos, if they want this shown
+- [x] Who they are and their history. Received 3 Dec 2026: an introduction, why the association exists, and a timeline of twelve events
+- [ ] Their mandate, if they want one shown. None was sent
+- [x] Vision and mission. Received 3 Dec 2026. No goal was sent
+- [ ] Core values. None were sent
+- [x] The leadership structure: six roles and what each does. Received 3 Dec 2026
+- [ ] Leadership: names and photos, if they want them shown. Asked in the brief, question 5
+- [x] Standing committees and partners. Received 3 Dec 2026. The client is to confirm that both lists are current
 
 News and downloads:
 
 - [x] Two notices: the 2027 conference theme and the call for abstracts. Posters and announcement texts received 1 Dec 2026 (spec section 7.2)
 - [ ] At least one more notice, with its date, so the home page can show three
 - [ ] Documents and forms for the Downloads page, and the headings to group them under
+
+All of the material that arrived on 3 Dec 2026 is mapped onto the content files in `docs/CONTENT_BRIEF.md`: five photo albums, the themes of the first three conferences, and two presentations.
 
 ---
 
@@ -435,6 +441,15 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-01: A published notice or document cannot be deleted in the dashboard, only taken down first. Deleting asks for a tick, and the server checks both.
 - 2026-12-02: Evans asked for sign-in by username as well as by email address, and for the sign-in `admin` with a short password for now. The username is an optional column (migration 004). The short password is allowed only for an account that `npm run dev` makes in the local database from `.env.local`. The 12-character rule still applies to `npm run admin:create` and to changing a password, so that sign-in cannot be given to an account on the real database.
 - 2026-12-01: The drafts leave out what only the client can supply: when and how the association was founded, how many members and chapters it has, its registration, any link to KNDI, and the names of its leaders. The leaders and the addresses are stand-ins ("Name to be confirmed"), and the Mandate section of About Us was removed. The six photos are still placeholders.
+- 2026-12-05: The content brief (`docs/CONTENT_BRIEF.md`) was at the top of the repository. It was moved into `docs/`, where the brief itself and `CLAUDE.md` say it lives.
+- 2026-12-05: How the brief's three markings went into `src/content/`. The client's wording in quotation marks went in as written, with no `draft()` wrapper, in the client's own spellings ("Organizing Secretary", "programs"). Lines marked Draft, and the labels and linking sentences Claude added around the client's facts, are wrapped in `draft()`. A line marked Confirm is a `[[TODO: ...]]` placeholder where a field needs a value: the addresses, the map link, the theme of the first conference and the venue of the February 2025 gala. Where the content is optional it is left out and the question is listed below: the social media links, the office holders' names, the mentorship programme, the "Vision 2026 & Beyond" aims, the two awards, the stray sub-theme and the events the brief sets aside.
+- 2026-12-05: The standing committees, the partners and the client's figures (80+ campuses, 22 webinars, 57 leaders, 1,086 participants, 120+ viewers) went in as the client gave them, although the brief asks the client to confirm that they are current. The brief's own field values use them, and each figure is tied to its year. They are checked again before launch (brief, questions 6, 7 and 13).
+- 2026-12-05: Claude's earlier drafts that the client's material does not support were removed, not kept beside the real content: the Functions, Goal and Core values on About Us, the two leadership stand-ins, and the Membership, Mentorship, Training and Competitions entries on the services page. The brief says not to mention mentorship until the client confirms it has started, and plans for a membership fee are not for the site. The footer was redrafted so that none of its links points at a removed entry.
+- 2026-12-05: The client wrote its mission as an opening line and four points. On About Us they are joined into one sentence with no word changed, because the Mission card holds plain text. On the home page the four points are the four values cards.
+- 2026-12-05: A timeline entry's date is a short label as it reads on the page, such as "8 Mar 2024", "Mar 2024", "2024" or "7–8 Mar 2025", because the client gives some dates to the day and others to the month or the year. The entries are kept in order by hand, oldest first.
+- 2026-12-05: The first conference keeps its date, venue and attendance, and its theme and sub-themes are one placeholder, because the client's message and its presentation describe the theme differently (brief, question 10).
+- 2026-12-05: The committees and partners are written once, in `about.ts`. The two entries on the services page that list them read them from there.
+- 2026-12-05: On Evans's instruction, no page or component was changed for the brief. The content shapes changed (`types.ts`, `schema.ts` and spec section 7 together), so the dashboard already has forms for the new parts of About Us. Until the pages are changed: About Us does not show the timeline, the roles, the committees or the partners, and has no History link in the menu; the home page shows three of the four values cards; Contact Us shows no social media links. The retired `about.leadership` stays in the type, because the About Us page still reads it. The end-to-end test of the History link is marked `fixme` until the timeline is built.
 
 ## Waiting on Evans or the client
 
@@ -444,7 +459,7 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
 - The Vercel project, from Evans (Phase 1): import the GitHub repository. No environment variables are needed for the first deployment. Then check that the site loads and that `/robots.txt` says `Disallow: /`. Blocks everything on the Vercel address: the design review, the staging review and launch
 - The Neon database, from Evans (Phase 4): add it to the Vercel project, pull the variables into `.env.local`, then say when to run `npm run db:migrate`. Until then the dashboard works only on this machine, against the local database, and no query has run against Neon
 - Which Vercel account or team holds the project, Hobby or Pro, and who pays, from Evans (spec section 14, D5). The client may also need a seat to reach the Neon console (spec section 8.6). Blocks the last task of Phase 1
-- The Cloudinary account, the client's photos and their public IDs, and the two posters uploaded and attached to their notices, from Evans (Phase 7). Until then every photo is a placeholder and the call for abstracts notice has no poster
+- The Cloudinary account, the client's photos and their public IDs, and the two posters uploaded and attached to their notices, from Evans (Phase 7). The client shared five albums on 3 Dec 2026. Evans chooses photos for the hero, the image band, the values section, About Us and the timeline, preferring the newest for the home page, and first confirms with the client that each may be published and whether the photographer is credited (brief, section 8). Until then every photo is a placeholder and the call for abstracts notice has no poster
 - The design review with the client on Home, Services and `/styleguide`, and its written approval, from Evans (Phase 3). The site was built past this point without it, so changes the client asks for will touch finished pages. Up to two rounds are included
 - Lighthouse run again on the Vercel address, and once more after launch, by Claude when Evans asks (Phase 6). The SEO score cannot reach its target while the site is marked noindex
 - The client guide checked against the dashboard on the live site and against the real Cloudinary screens, with screenshots added, by Evans and Claude (Phase 9). It was rewritten for the dashboard and is still a draft
@@ -456,10 +471,33 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
 - The dates the two conference announcements were first posted, from the client. Recommended, because otherwise both notices carry the date Phase 4 runs, which is neither the announcement date nor launch day. Needed by Phase 4
 - Whether the client has an office, and where the Contact page's map image comes from, from Evans and the client. Google's Static Maps needs a key and a billing account; an OpenStreetMap image needs a credit line. If there is no office, the address and map fields in spec section 7 become optional. Needed by Phase 5
 - How readers who cannot see the call for abstracts poster get the payment details, from Evans. Suggested: Evans copies them from the client's own text into the notice in the Neon console in Phase 7. Claude never types them
-- Content for the design review, from the client, by about 8 Dec 2026: hero text, the list of services and a few photos. Without them the design is approved on Claude's drafts and on placeholder photos
-- The client's approval or replacement of every draft in `src/content/`, through Evans. `npm run content:check` lists them and fails until none is left. Check first the About Us history, whose conference hosts and dates come from the universities' pages and not from the client, and the two leadership titles, which come from members' public profiles
+- Photos for the design review, from the client through Evans, by about 8 Dec 2026. The hero text and the list of what KENDSA does arrived on 3 Dec 2026. Without photos the design is approved on placeholder shapes
+- The client's approval or replacement of every draft in `src/content/`, through Evans. `npm run content:check` lists them and fails until none is left. On 5 Dec 2026, 42 are left: the summaries and descriptions of the eight entries on the services page, two of the featured items, the button and link labels, the footer, the menu label "What We Do" and three page descriptions. Both presentations were written to be spoken at a conference, so the client also reads its own wording on the pages at the design review
 - Approval of the colours in spec section 10.2, from the client. Due at the design review (Phase 3)
 - Whether to go live before 15 January 2027, from Evans and the client (spec section 14, D8). The call for abstracts closes 15 days after the agreed date
+- Evans's go-ahead to change the pages and components that the content brief affects. Nothing was changed for it on 5 Dec 2026. In order of need:
+  - Home, values section: show up to four cards and leave out a card's empty line of text. Until then the fourth point of the mission, "Strategic national and global partnerships", is not shown
+  - About Us: build the history timeline, the leadership structure, the standing committees and the partners (spec section 6.2), take out the old leadership cards and the retired `about.leadership`, and point the menu's History link at the timeline
+  - Contact Us: show the social media links, and use one column when there is no map (spec section 6.6). The address and the map already hide when they are empty
+  - Menu and labels: the submenu's last link still reads "All Services", and the Services page and the dashboard still say "service" in a few labels. These follow the client's answer on "What We Do"
+  - Home, featured links: leave out an item's empty line of text. The conference item has none
+- From Evans to the client: the "member portal" in both presentations is not part of this project. It needs sign-in and member records, which spec section 3.2 excludes, so it is a separate piece of work with its own quotation (brief, section 10). No part of it is built
+- Questions for the client, from the content brief of 3 Dec 2026 (section 11), through Evans. Each one names what waits for it:
+  1. The link to each social media profile. Until then `site.socials` is empty and the footer shows no social media icons
+  2. Whether there is an office address to show. If there is none, Contact Us shows email, phone and social media only. Until then the two addresses and the map link are placeholders. See also the map question above
+  3. Whether KNDI knows that the students' site follows the layout of its own site. The hero and About Us now say "under the mentorship of KNDI", in the client's words
+  4. The label "What We Do" in place of "Services". It is in use as a draft
+  5. Whether to name the current office holders and show their photos. Until then the leadership structure is roles only
+  6. The current list of standing committees. The three from the 2026 presentation are in; the 2025 one also mentions Research and Public Health
+  7. Whether each of the eight partners is still current
+  8. Whether the mentorship programme has started. It is not mentioned anywhere on the site
+  9. Whether the "Vision 2026 & Beyond" aims should be published. They include targets, and are left out
+  10. The theme of the first conference, and where "Artificial intelligence and personalized nutrition" belongs. The first conference's theme and sub-themes are a placeholder on the services page, and the stray line is left out
+  11. Who gave the two awards, and when. They are left out
+  12. Whether the album of 7 February 2025 is the NDA Awards Gala. The gala is in the timeline with a placeholder for its venue
+  13. Current figures for chapters, leaders and webinars. The site uses the figures from the presentations, each tied to its year. Check them before launch
+  14. Permission to publish the photos, and any photographer credit. Blocks every photo
+  15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
 
 ## Progress log
 
@@ -477,3 +515,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-01: On Evans's instruction, draft wording replaced every text placeholder on Home, About Us, Services, the footer and the page descriptions, marked with `draft()`. `npm run content:check` now reports 6 placeholder photos and 108 drafts the client has not approved. Nothing was invented about people, numbers, dates of founding, addresses or legal status. Next: Evans creates the Vercel project and the database, then the design review.
 - 2026-12-01: On Evans's instruction, built the admin dashboard (spec section 15): sign-in, notices, downloads and categories, an editor for all six content documents, and change of password. The public pages now read their content through the data layer, so a save shows at once. Added migration 003, a local database for development and tests, and `npm run admin:create`. 244 unit tests and 210 end-to-end tests pass, including the dashboard at 360px and axe on every admin page in both themes. Not done: nothing has run against Neon, no officer has an account on a real database, and the client guide is an untested draft. Next: Evans creates the Vercel project and the database, then makes the officers' accounts.
 - 2026-12-02: Added sign-in by username or email address (migration 004), and an optional local-only account from `.env.local`. 250 unit tests pass. Next: Evans creates the Vercel project and the database, then makes the officers' accounts with `npm run admin:create`.
+- 2026-12-05: The client's material of 3 Dec 2026 went in from `docs/CONTENT_BRIEF.md`: spec version 1.4 (the brief's section 12), the content files, and the types and schema for the new parts of About Us. On Evans's instruction no page or component was changed, so the timeline, the roles, the committees and the partners are in the content and the dashboard but not on the About Us page yet. 258 unit tests pass. 210 end-to-end tests pass and 2 are skipped on purpose: the History link, and links to other sites, which the content no longer holds. `npm run content:check` reports 10 placeholders and 42 drafts. Next: Evans's go-ahead for the page changes listed under "Waiting on Evans or the client", and the client's answers to the brief's 15 questions.

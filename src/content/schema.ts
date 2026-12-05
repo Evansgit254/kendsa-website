@@ -66,7 +66,7 @@ export type Field =
   TextField | HrefField | ChoiceField | ObjectField | ListField;
 
 const HREF_HELP =
-  "A page on this site, such as /about or /services#membership, or a full address starting with https://";
+  "A page on this site, such as /about or /services#webinars, or a full address starting with https://";
 
 const text = (
   label: string,
@@ -119,16 +119,23 @@ const link = (
   );
 
 /** A picture: where it is kept, and the words that describe it. */
-const image = (label: string): ObjectField =>
-  group(label, {
-    id: requiredText("Image", 300, {
-      format: "image",
-      help: "A Cloudinary public ID such as site/hero, a Cloudinary image address, or a path on this site such as /placeholders/hero.svg",
-    }),
-    alt: text("Description of the image", 200, {
-      help: "Read aloud to people who cannot see the picture. Leave it empty when the picture is only decoration.",
-    }),
-  });
+const image = (
+  label: string,
+  options: Partial<Omit<ObjectField, "kind" | "label" | "fields">> = {},
+): ObjectField =>
+  group(
+    label,
+    {
+      id: requiredText("Image", 300, {
+        format: "image",
+        help: "A Cloudinary public ID such as site/hero, a Cloudinary image address, or a path on this site such as /placeholders/hero.svg",
+      }),
+      alt: text("Description of the image", 200, {
+        help: "Read aloud to people who cannot see the picture. Leave it empty when the picture is only decoration.",
+      }),
+    },
+    options,
+  );
 
 const pageText = (label: string): ObjectField =>
   group(label, {
@@ -311,7 +318,7 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
             title: requiredText("Title", 60),
             text: text("Text", 200, { rows: 2 }),
           }),
-          3,
+          4,
         ),
         link: link("Button"),
       }),
@@ -326,7 +333,7 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
   about: {
     title: "About Us page",
     description:
-      "Who the association is, its history, vision, mission, values and leaders. A part left empty is not shown.",
+      "Who the association is, its vision and mission, its history, leadership structure, committees and partners. A part left empty is not shown.",
     field: group("About Us page", {
       intro: markdown("Who we are", 4000),
       sections: list(
@@ -341,7 +348,10 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
           body: markdown("Text", 8000),
         }),
         6,
-        { uniqueBy: "id", help: "Such as History." },
+        {
+          uniqueBy: "id",
+          help: "Parts written as text, such as Why It Exists.",
+        },
       ),
       functions: list("Functions", "function", text("Function", 240), 12, {
         help: "A numbered list of what the association does.",
@@ -360,18 +370,67 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         }),
         8,
       ),
-      leadership: list(
-        "Leadership",
-        "person",
-        group("Person", {
-          name: requiredText("Name", 80),
-          title: text("Title", 80),
-          image: image("Photo"),
+      events: list(
+        "History timeline",
+        "event",
+        group("Event", {
+          date: requiredText("Date", 40, {
+            help: "As it should read, such as 8 Mar 2024, Mar 2024 or 2024.",
+          }),
+          title: requiredText("What happened", 140),
+          detail: text("Detail", 300, {
+            rows: 2,
+            help: "The place, and a line about the event.",
+          }),
+          image: image("Photo", {
+            optional: { offValue: "missing", switchLabel: "Show a photo" },
+          }),
+        }),
+        40,
+        { help: "Oldest first." },
+      ),
+      roles: list(
+        "Leadership structure",
+        "role",
+        group("Role", {
+          title: requiredText("Role", 80),
+          text: text("What the role does", 300, { rows: 2 }),
+          holder: group(
+            "Office holder",
+            {
+              name: requiredText("Name", 80),
+              image: image("Photo", {
+                optional: { offValue: "missing", switchLabel: "Show a photo" },
+              }),
+            },
+            {
+              optional: {
+                offValue: "missing",
+                switchLabel: "Name the office holder",
+              },
+              help: "Name a person, and show their photo, only with their agreement.",
+            },
+          ),
         }),
         12,
-        {
-          help: "Show a person only with their agreement.",
-        },
+      ),
+      committees: list(
+        "Standing committees",
+        "committee",
+        group("Committee", {
+          name: requiredText("Name", 80),
+          points: list("What it does", "point", text("Point", 240), 8),
+        }),
+        8,
+      ),
+      partners: list(
+        "Partners",
+        "partner",
+        group("Partner", {
+          name: requiredText("Partner", 120),
+          text: text("What the partnership covers", 240),
+        }),
+        16,
       ),
     }),
   },

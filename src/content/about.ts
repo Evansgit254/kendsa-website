@@ -1,89 +1,192 @@
-import { draft } from "./draft";
 import type { About } from "./types";
 
-// Draft wording. Nothing here has come from the client yet. A section with no
-// content is not rendered, so delete any block the client does not want.
+// From docs/CONTENT_BRIEF.md, sections 4 and 5. Nearly all of it is the
+// client's own wording, from its 2026 conference presentation, so it is not
+// marked as a draft. The spellings are the client's.
 //
-// What is left out on purpose, because only the client can supply it: when and
-// how the association was founded, how many members and chapters it has, its
-// registration, and the names of its leaders. The "Mandate" section was
-// removed for the same reason. Add it back to `sections` if the client wants it.
+// Left out until the client answers (brief, section 11): the names and photos
+// of the office holders, the "Vision 2026 & Beyond" aims, the two awards, and
+// the events whose part in KENDSA's story is not clear. The client is also to
+// confirm the list of committees and that each partner is still current.
+//
+// The client sent no mandate, functions, goal or core values, so those parts
+// are empty and the page leaves them out.
 export const about: About = {
-  intro: draft(
-    `The Kenya Nutrition and Dietetics Students Association (KENDSA) is a national association run by students, for students. It brings together students of nutrition and dietetics from universities and colleges across Kenya, at certificate, diploma and degree level.
-
-KENDSA gives students a place to learn from one another, to share their research and to prepare for work in the profession. It is non-political and non-religious.`,
-  ),
+  intro:
+    "The Kenya Nutrition and Dietetics Students Association isn’t just an organisation; it’s a movement. Launched in September 2023, we are the official national heartbeat of the next generation of nutrition and dietetics experts in Kenya. Born from the need to unite, inspire, and elevate, we connect aspiring nutritionists and dieticians across 80+ campuses in Kenya under the mentorship of KNDI.",
   sections: [
     {
-      id: "history",
-      heading: "History",
-      // The hosts and dates of the earlier conferences come from the host
-      // universities' own pages, not from the client. Check them with KENDSA.
-      body: draft(
-        "KENDSA holds a scientific conference every year. Egerton University hosted the second in March 2025, and Kenyatta University hosted the third in March 2026. Kisii University hosts the fourth on 3 and 4 March 2027.",
-      ),
+      id: "why",
+      heading: "Why It Exists",
+      body: `We didn't just want a club; we wanted a catalyst to:
+
+- **Unify the Tribe:** Breaking silos between Universities, KMTCs, and TVETs.
+- **Ignite Ambition:** Turning "just students" into industry-ready innovators.
+- **Amplify the Voice:** Making sure the next generation of health leaders is heard now, not later.`,
     },
-  ],
-  functions: [
-    draft(
-      "Bring together students of nutrition and dietetics from universities and colleges across Kenya",
-    ),
-    draft(
-      "Hold a scientific conference each year, where students present their research",
-    ),
-    draft("Link students with mentors who work in the profession"),
-    draft("Run training, competitions and awards that recognise good work"),
-    draft("Promote good nutrition in communities through outreach"),
-    draft("Speak for students of nutrition and dietetics"),
   ],
   statements: {
-    vision: draft(
-      "A Kenya where every student of nutrition and dietetics is ready to lead in improving the nation's health.",
-    ),
-    mission: draft(
-      "To bring together students of nutrition and dietetics, and to build their knowledge, skills and professional character through learning, research, mentorship and service.",
-    ),
-    goal: draft(
-      "To give every member the chance to learn, to share their work and to serve their community before they graduate.",
-    ),
+    vision:
+      "To be the epicentre of excellence, setting the global standard for nutrition and dietetics innovation.",
+    // The client wrote the mission as an opening line and four points. They
+    // are joined into one sentence here, with no word changed.
+    mission:
+      "To empower, equip, and elevate nutrition students through cutting-edge research engagement, professional and leadership development, evidence-based advocacy, and strategic national and global partnerships.",
   },
-  values: [
+  // The history timeline, oldest first.
+  events: [
     {
-      label: draft("Professionalism"),
-      text: draft(
-        "We hold ourselves to the standards of the profession we are joining.",
-      ),
+      date: "Sep 2023",
+      title: "KENDSA launched",
+      detail: "Official inauguration of KENDSA under the KNDI umbrella",
     },
     {
-      label: draft("Integrity"),
-      text: draft(
-        "We are honest in our studies, our research and our dealings with others.",
-      ),
+      date: "Jan 2024",
+      title: "The Great Millet Quest",
+      detail: "A nutrition advocacy event at the University of Nairobi",
     },
     {
-      label: draft("Collaboration"),
-      text: draft("We work together across institutions and levels of study."),
+      date: "8 Mar 2024",
+      title: "1st (Inaugural) Annual KENDSA Scientific Conference",
+      detail:
+        "University of Nairobi, Upper Kabete Campus. Over 1,086 participants (886 in-person, 200 virtual)",
     },
     {
-      label: draft("Service"),
-      text: draft(
-        "We use what we learn to improve nutrition in our communities.",
-      ),
+      date: "Mar 2024",
+      title: "54th Session of the Codex Committee on Food Hygiene",
+      detail: "KENDSA represented the student voice. Ole Sereni Hotel",
+    },
+    {
+      date: "2024",
+      title: "Kenya Healthcare Students Summit",
+      detail: "Strathmore University",
+    },
+    {
+      date: "2–10 Jul 2024",
+      title: "Inspiring the Next Generation",
+      detail: "A week-long interactive session of webinars",
+    },
+    {
+      date: "7 Dec 2024",
+      title: "1st Annual KENDSA Gala Dinner",
+      detail: "Maxland Hotel, Juja",
+    },
+    {
+      date: "7 Feb 2025",
+      title: "Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala",
+      detail:
+        "Sponsored by KENDSA. [[TODO: the venue, once the client confirms that its album of 7 February 2025 shows this gala]]",
+    },
+    {
+      date: "7–8 Mar 2025",
+      title: "2nd Annual KENDSA Scientific Conference & General Meeting",
+      detail: "Egerton University",
+    },
+    {
+      date: "21 Nov 2025",
+      title: "Food & Nutrition Symposium",
+      detail: "Panafric Hotel, Nairobi",
+    },
+    {
+      date: "6–7 Mar 2026",
+      title:
+        "3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting",
+      detail: "Kenyatta University",
+    },
+    {
+      date: "3–4 Mar 2027",
+      title:
+        "4th Annual KENDSA Scientific Food and Nutrition Conference & Awards",
+      detail: "Kisii University. Upcoming",
     },
   ],
-  // The names are stand-ins. No person is named until the client supplies the
-  // names, titles and photos, and each person agrees to be shown.
-  leadership: [
+  // The leadership structure: each role and what it does. No office holder is
+  // named until the client says whether to name them and show their photos.
+  roles: [
     {
-      name: draft("Name to be confirmed"),
-      title: draft("President"),
-      image: { id: "/placeholders/person.svg", alt: "" },
+      title: "President",
+      text: "Provides strategic leadership, represents KENDSA, oversees implementation of plans, and ensures all committees align with the association’s mission.",
     },
     {
-      name: draft("Name to be confirmed"),
-      title: draft("Organising Secretary"),
-      image: { id: "/placeholders/person.svg", alt: "" },
+      title: "Vice President",
+      text: "Supports the President by coordinating committees, overseeing program progress, and strengthening internal leadership.",
+    },
+    {
+      title: "Secretary General",
+      text: "Oversees official documentation, records, and compliance to ensure smooth and accountable operations.",
+    },
+    {
+      title: "Treasurer",
+      text: "Manages financial planning, records, and reporting to ensure transparency and accountability.",
+    },
+    {
+      title: "Organizing Secretary",
+      text: "Coordinates event planning and logistics to ensure smooth and effective program implementation.",
+    },
+    {
+      title: "Secretary – Public Relations & Media Affairs",
+      text: "Leads public relations and communications to enhance visibility, engagement, and KENDSA’s public image.",
+    },
+  ],
+  committees: [
+    {
+      name: "Lifestyle Diseases & HIV",
+      points: [
+        "Promote nutrition-focused prevention and advocacy for NCDs and HIV during health commemorations.",
+        "Increase awareness of how lifestyle and diet influence disease risk.",
+        "Empower students and communities with knowledge on preventive nutrition.",
+        "Enhance student participation in health advocacy activities.",
+      ],
+    },
+    {
+      name: "Nutrition Education",
+      points: [
+        "Strengthen nutrition literacy and address emerging nutrition challenges for professional and community advocacy.",
+        "Hosted nutrition webinars reaching over 100 participants locally and internationally.",
+        "Promoted informed dialogue on national nutrition issues.",
+      ],
+    },
+    {
+      name: "Maternal, Infant & Child Nutrition",
+      points: [
+        "Promote optimal nutrition across the lifecycle, especially during pregnancy and early childhood.",
+        "Strengthened awareness of the importance of the first 1,000 days of life.",
+        "Promoted interdisciplinary dialogue and visibility of student-led maternal and child health advocacy.",
+      ],
+    },
+  ],
+  partners: [
+    {
+      name: "Makerere University (MUHUNSA)",
+      text: "Research partnerships & public health campaigns",
+    },
+    {
+      name: "Chalimbana University (CHAUFOSNA)",
+      text: "Student exchange programs & joint publications",
+    },
+    {
+      name: "University of Ibadan (ANSS)",
+      text: "Policy dialogue & cultural exchange initiatives",
+    },
+    {
+      name: "Levy Mwanawasa Medical University, Zambia",
+      text: "Technical webinars & leadership exchange programs",
+    },
+    {
+      name: "University of Karachi, Department of Human Nutrition, Pakistan",
+      text: "Academic collaboration & cross-continental knowledge sharing",
+    },
+    {
+      name: "Hawassa University (HU-NAFSSA)",
+      text: "Nutrition research engagement & student scientific exchange",
+    },
+    {
+      name: "European Network of Dietetic Students (ENDietS)",
+      text: "Global mentorship, professional networking & international exposure",
+    },
+    {
+      name: "Institute of Food Technologists Student Association (IFTSA)",
+      text: "Africa Community Session",
     },
   ],
 };

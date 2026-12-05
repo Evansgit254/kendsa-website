@@ -1,0 +1,342 @@
+# KENDSA content brief
+
+Compiled on 3 December 2026 from everything the client has sent so far. It maps the client's own
+material onto the site's content files, so the placeholders in `src/content/` can be replaced with
+real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
+
+## How to use this file
+
+- Text in quotation marks is the client's wording. Keep it as written unless a note says it was shortened.
+- Lines marked **Draft** were put together from the client's facts but are not the client's words. They need the client's approval.
+- Lines marked **Confirm** are open questions. Use a `[[TODO: ...]]` placeholder until Evans has the answer. Section 11 lists them all.
+- Section 9 lists material that must not go on the site.
+- Both presentations were written to be spoken at a conference, so some phrases are livelier than a public web page usually is. The client reads all of it at the design review.
+
+## Sources
+
+| Code | Source | Received |
+| - | - | - |
+| LOGO | The logo, as a PDF | 1 Dec 2026 |
+| POST | Two conference posters and the announcement texts that went with them | 1 Dec 2026 |
+| ALB | Five photo albums, each with a one-line description | 3 Dec 2026 |
+| HIST | A message listing the themes and sub-themes of the first three conferences | 3 Dec 2026 |
+| D26 | Presentation "KENDSA 2026 Conference Presentation", 23 slides | 3 Dec 2026 |
+| P25 | Presentation "KENDSA Strategic Plans 2025", 31 slides. Its title slide is dated 7 March 2025 | 3 Dec 2026 |
+
+A reference such as "D26 s3" means slide 3 of that presentation.
+
+## 1. Identity: `site.ts`
+
+| Field | Value | Source |
+| - | - | - |
+| `name` | Kenya Nutrition and Dietetics Students Association | POST, D26 s1, P25 s1 |
+| `shortName` | KENDSA | All |
+| `tagline` | "Advancing Nutrition and Dietetics in Kenya and Beyond" | D26 s1, P25 s1 |
+| `description` | "A professional, student-led national association, established in 2023 to represent nutrition and dietetics students in Kenya." | P25 s3, two lines joined into one sentence |
+| `email` | kendsaofficial@gmail.com | POST, P25 s31 |
+| `phones` | +254 733 973 038 | POST |
+| `physicalAddress`, `postalAddress`, `mapUrl`, `mapImage` | **Confirm.** P25 s20 says the association has no permanent office, so there may be no address to show | |
+| `socials` | **Confirm.** See below | |
+
+### Social media
+
+The sources give different handles, so no link is safe to publish yet.
+
+| Platform | D26 s1 (2026) | P25 s31 (2025) | POST (Nov 2026) |
+| - | - | - | - |
+| Instagram | @kendsa_official | kendsaofficial | @KENDSA |
+| TikTok | @kendsa_official | kendsa1 | |
+| X | @_KENDSA | @_KENDSA | |
+| LinkedIn | A page named "Kenya Nutrition and Dietetics Students Association (KENDSA)" | kendsa | |
+
+Leave `site.socials` empty until Evans has the link to each profile from the client. This replaces
+the Instagram link recorded earlier in spec section 7.1.
+
+### KENDSA and KNDI
+
+The client's material says the two are linked:
+
+- "under the mentorship of KNDI" (D26 s3)
+- "Official inauguration of KENDSA under the KNDI umbrella" (D26 s9)
+- "KNDI support and recognition" (P25 s21)
+
+The site may state this relationship in the client's words, as in the hero and About Us text below.
+Everything else in spec section 2 still holds. The site carries KENDSA's own name and branding on
+every page, uses none of KNDI's wording, and offers none of KNDI's services.
+
+## 2. Home page: `home.ts`
+
+| Field | Content | Source |
+| - | - | - |
+| `hero.headline` | "The Pulse of Kenya’s Future Nutritionists" | D26 s2 |
+| `hero.intro` | "Launched in September 2023, we connect aspiring nutritionists and dieticians across 80+ campuses in Kenya under the mentorship of KNDI." | D26 s3, shortened |
+| `hero.primary` | "About KENDSA", to `/about` | **Draft** label |
+| `hero.secondary` | "Call for abstracts", to `/news/call-for-abstracts-2027` | **Draft** label |
+| `band.lineOne`, `band.lineTwo` | "Advancing Nutrition and Dietetics" and "in Kenya and Beyond" | The tagline, split in two |
+| `callout` | The call for abstracts, as in spec section 7.2 | POST |
+| `servicesHeading` | "What does KENDSA do?" | **Draft** |
+| `trust.heading` | "Why KENDSA exists" | D26 s4 title, adapted |
+| `trust.cards` | The three cards below. Each links to `/about#why` | D26 s4 |
+| `noticesHeading` | "Latest notices" | Generic label |
+| `featured.heading` | "More from KENDSA" | **Draft** |
+| `featured.items` | The three items below | |
+| `values.heading` | "Our North Star" | D26 s5 |
+| `values.caption` | "To be the epicentre of excellence, setting the global standard for nutrition and dietetics innovation." | D26 s5, the vision |
+| `values.cards` | The four mission points below | D26 s5 |
+| `values.link` | "About KENDSA", to `/about` | **Draft** label |
+| `cta.heading` | "Join Us!" | P25 s31 |
+| `cta.text` | "Be part of KENDSA and shape the future of Nutrition & Dietetics." | P25 s31 |
+| `cta.buttonLabel` | "Email us" | Generic label |
+
+Trust cards:
+
+1. "Unify the Tribe": "Breaking silos between Universities, KMTCs, and TVETs."
+2. "Ignite Ambition": "Turning "just students" into industry-ready innovators."
+3. "Amplify the Voice": "Making sure the next generation of health leaders is heard now, not later."
+
+Featured items:
+
+1. Label "Conference". Title "4th Annual KENDSA Scientific Food and Nutrition Conference & Awards". Subtitle "Kisii University, 3 and 4 March 2027". Link to `/news/call-for-abstracts-2027`
+2. Label "Webinars". Title "Webinars and Professional Development". Text: 22 webinars conducted in 2024, on maternal and child health, lifestyle diseases, public health, research and nutrition education. Link to `/services#webinars`. **Draft**, from P25 s9
+3. Label "Partnerships". Title "Partnerships Across Borders". Text: collaborations with eight student and professional bodies outside Kenya. Link to `/services#partnerships`. **Draft**, from D26 s14 and s15
+
+Values cards, from the mission, "To empower, equip, and elevate nutrition students through":
+
+1. "Cutting-edge research engagement"
+2. "Professional and leadership development"
+3. "Evidence-based advocacy"
+4. "Strategic national and global partnerships"
+
+## 3. What KENDSA does: `services.ts`
+
+KENDSA is an association, not a service provider, so "Services" is the wrong word for the menu.
+**Confirm** the label "What We Do" with the client. The route stays `/services`.
+
+Eight entries, in this order. Each summary is a **Draft**. The facts under it are the client's.
+
+| # | Slug | Title | Summary |
+| - | - | - | - |
+| 1 | `annual-conference` | Annual Scientific Conference | A national scientific conference for nutrition and dietetics students, held every March since 2024 |
+| 2 | `webinars` | Webinars and Professional Development | Online sessions with experts in nutrition and dietetics. 22 were held in 2024 |
+| 3 | `research` | Research Engagement | Helping students take part in research, from writing abstracts to presenting at the conference |
+| 4 | `leadership` | Leadership Development | Recognising and developing student leaders at national and chapter level |
+| 5 | `advocacy` | Evidence-Based Advocacy | Taking the student voice to national and international forums |
+| 6 | `community-outreach` | Community Outreach | Nutrition education and advocacy beyond the campus |
+| 7 | `committees` | Standing Committees | Student committees that lead KENDSA's work in three areas of nutrition |
+| 8 | `partnerships` | Partnerships Across Borders | Links with student and professional bodies in other countries |
+
+Facts for each entry:
+
+1. **Annual Scientific Conference.** The four conferences in section 6. Link to the call for abstracts notice.
+2. **Webinars and Professional Development.**
+   - "Total webinars conducted: 22" in 2024 (P25 s9)
+   - Themes: "Maternal & Child Health, Lifestyle Diseases, Public Health, Research, and Nutrition Education" (P25 s9)
+   - Topics in 2024: "Ketogenic Diets in Neurological Disorders", "Nutrition in Mental Health", "Addressing Micronutrient Deficiencies", "Nutrition in Bariatric Surgery", "Use of Case Studies in Management, Training and Practice", "Drug – Nutrient Interaction" (P25 s8)
+   - "Inspiring the Next Generation", a week-long interactive session, 2 to 10 July 2024 (P25 s9, s11)
+   - A LinkedIn Live session, "Closing the Gap: Breastfeeding Support for All", which "Attracted 120+ Live Viewers" (D26 s12)
+3. **Research Engagement.** An abstract-writing session in December 2024 (P25 s6). Students present at the annual conference.
+4. **Leadership Development.** "Officially issued Certificates of Leadership to all 57 KENDSA National & Chapter Leaders" (D26 s11). P25 s29 planned a mentorship programme for early 2025. **Confirm** whether it has started before mentioning it.
+5. **Evidence-Based Advocacy.**
+   - "Represented the student voice at the 54th Session of the Codex Committee on Food Hygiene (March 2024) at Ole Sereni Hotel" (D26 s10)
+   - "Showcased leadership at the Kenya Healthcare Students Summit (KHSS) at Strathmore University (2024), uniting with future doctors, nurses, and pharmacists" (D26 s10)
+6. **Community Outreach.**
+   - "The Great Millet Quest (January 2024)": "A high-energy nutrition advocacy event at the University of Nairobi, championing indigenous grains for future food security" (D26 s10)
+   - Community engagement at Kawangware Market (P25 s5)
+7. **Standing Committees.** The three committees in section 4.
+8. **Partnerships Across Borders.** The eight partners in section 4.
+
+## 4. About Us: `about.ts`
+
+**Introduction** (D26 s3):
+
+> "The Kenya Nutrition and Dietetics Students Association isn’t just an organisation; it’s a movement. Launched in September 2023, we are the official national heartbeat of the next generation of nutrition and dietetics experts in Kenya. Born from the need to unite, inspire, and elevate, we connect aspiring nutritionists and dieticians across 80+ campuses in Kenya under the mentorship of KNDI."
+
+**Why It Exists**, with the id `why` (D26 s4): "We didn't just want a club; we wanted a catalyst to:" followed by the three trust cards from section 2.
+
+**Vision** (D26 s5): "To be the epicentre of excellence, setting the global standard for nutrition and dietetics innovation."
+
+**Mission** (D26 s5): "To empower, equip, and elevate nutrition students through:" followed by the four points in section 2.
+
+**History**, with the id `history`: the timeline in section 5.
+
+**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos.
+
+| Role | What it does |
+| - | - |
+| President | "Provides strategic leadership, represents KENDSA, oversees implementation of plans, and ensures all committees align with the association’s mission." |
+| Vice President | "Supports the President by coordinating committees, overseeing program progress, and strengthening internal leadership." |
+| Secretary General | "Oversees official documentation, records, and compliance to ensure smooth and accountable operations." |
+| Treasurer | "Manages financial planning, records, and reporting to ensure transparency and accountability." |
+| Organizing Secretary | "Coordinates event planning and logistics to ensure smooth and effective program implementation." |
+| Secretary – Public Relations & Media Affairs | "Leads public relations and communications to enhance visibility, engagement, and KENDSA’s public image." |
+
+**Standing committees** (D26 s7). P25 s9 and s10 also mention Research and Public Health as committee themes. **Confirm** the current list.
+
+- **Lifestyle Diseases & HIV**
+  - "Promote nutrition-focused prevention and advocacy for NCDs and HIV during health commemorations."
+  - "Increase awareness of how lifestyle and diet influence disease risk."
+  - "Empower students and communities with knowledge on preventive nutrition."
+  - "Enhance student participation in health advocacy activities."
+- **Nutrition Education**
+  - "Strengthen nutrition literacy and address emerging nutrition challenges for professional and community advocacy."
+  - "Hosted nutrition webinars reaching over 100 participants locally and internationally."
+  - "Promoted informed dialogue on national nutrition issues."
+- **Maternal, Infant & Child Nutrition**
+  - "Promote optimal nutrition across the lifecycle, especially during pregnancy and early childhood."
+  - "Strengthened awareness of the importance of the first 1,000 days of life."
+  - "Promoted interdisciplinary dialogue and visibility of student-led maternal and child health advocacy."
+
+**Partners**, with the id `partners` (D26 s14 and s15, P25 s14 to s16). **Confirm** that each is still current.
+
+| Partner | What the partnership covers |
+| - | - |
+| Makerere University (MUHUNSA) | "Research partnerships & public health campaigns" |
+| Chalimbana University (CHAUFOSNA) | "Student exchange programs & joint publications" |
+| University of Ibadan (ANSS) | "Policy dialogue & cultural exchange initiatives" |
+| Levy Mwanawasa Medical University, Zambia | "Technical webinars & leadership exchange programs" |
+| University of Karachi, Department of Human Nutrition, Pakistan | "Academic collaboration & cross-continental knowledge sharing" |
+| Hawassa University (HU-NAFSSA) | "Nutrition research engagement & student scientific exchange" |
+| European Network of Dietetic Students (ENDietS) | "Global mentorship, professional networking & international exposure" |
+| Institute of Food Technologists Student Association (IFTSA) | Africa Community Session |
+
+**Where KENDSA is going** (D26 s22, "Vision 2026 & Beyond"). **Confirm** that the client wants these published, since they include targets.
+
+- "Radical Outreach: KENDSA aims to double its community nutrition outreach by expanding engagement beyond campuses into major markets and health centers across Kenya."
+- "Professional Power-Ups: Increase professional capacity by expanding workshops and webinars by 50% while equipping students with specialized certifications before graduation."
+- "Global Connectivity: strengthen global partnerships by connecting Kenyan nutrition students with international bodies to amplify their voices."
+- "The Leadership Factory: Strengthen leadership development by upgrading mentorship programs and providing elite governance training to shape future health sector executives."
+
+## 5. History timeline: `about.ts`, `events`
+
+| Date | Event | Detail | Source |
+| - | - | - | - |
+| September 2023 | KENDSA launched | "Official inauguration of KENDSA under the KNDI umbrella" | D26 s3, s9 |
+| January 2024 | The Great Millet Quest | A nutrition advocacy event at the University of Nairobi | D26 s10 |
+| 8 March 2024 | 1st (Inaugural) Annual KENDSA Scientific Conference | University of Nairobi, Upper Kabete Campus. "Over 1,086 participants (886 in-person, 200 virtual)". Photo album | ALB, HIST, D26 s9 |
+| March 2024 | 54th Session of the Codex Committee on Food Hygiene | KENDSA "represented the student voice". Ole Sereni Hotel | D26 s10 |
+| 2024 | Kenya Healthcare Students Summit | Strathmore University | D26 s10 |
+| 2 to 10 July 2024 | "Inspiring the Next Generation" | A week-long interactive session of webinars | P25 s9, s11 |
+| 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja | D26 s11, P25 s6 |
+| 7 February 2025 | Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala | Sponsored by KENDSA. The album message calls it "Food and Nutrition Awards" and gives the venue as CHAK hotel, Nairobi. Photo album | ALB, D26 s11, P25 s6 |
+| 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album | ALB, HIST |
+| 21 November 2025 | Food & Nutrition Symposium | Panafric Hotel, Nairobi. Photo album | ALB |
+| 6 and 7 March 2026 | 3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting | Kenyatta University. Photo album | ALB, HIST |
+| 3 and 4 March 2027 | 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards | Kisii University. Upcoming | POST |
+
+Left out until confirmed:
+
+- P25 s4 lists a "2nd Annual Scientific Conference at Kenyatta University Medical Research Club (KUMREC) (June 2024)" and KNDI's "4th International Nutrition & Dietetics Scientific Conference (August 2024)" among achievements. It is not clear what part KENDSA played in either
+- The LinkedIn Live session in D26 s12 has no date in the text
+- **Confirm** that the album dated 7 February 2025 shows the NDA Awards Gala that KENDSA sponsored
+
+## 6. Conferences: themes and sub-themes
+
+From HIST unless noted. The numbering in that message is broken in places, so the lists below show
+every line it gave, in order.
+
+**1st, 2024.** Theme: "Transforming Nutrition Education and Practice for Sustainable Health and Well-Being"
+
+- Biotechnology and food safety
+- Integrating nutrition into primary care practices
+- Opportunities for nutrition professionals in diverse settings
+- Nutrition interventions for equitable health outcomes
+- Sustainable agriculture practices
+
+**2nd, 2025.** Theme: "Nutrition and Technology: A Digital Revolution in Dietary Health"
+
+- Enhancing agricultural productivity through precision farming and data analytics
+- Agri-nutrition and food security
+- The use of technology in nutrition education
+- Digital health tools for nutrition intervention
+
+**3rd, 2026.** Theme: "The Triple Burden of Malnutrition: Addressing Undernutrition, Overnutrition/Obesity and Micronutrient Deficiencies for Holistic Health"
+
+- Epidemiology of the triple burden in LMICs and Kenya
+- Integrated approaches to wasting, stunting and obesity
+- Intergenerational effects and long-term health outcomes
+- Policy, governance and accountability for unified action
+
+**4th, 2027.** Theme and sub-themes are in spec section 7.2.
+
+**Confirm:**
+
+- The message ends with a stray line, "Artificial intelligence and personalized nutrition", after the 2026 list. It reads like a sub-theme of the 2025 conference
+- D26 s9 says the first conference discussed "Nutrition & Food Systems", which differs from the theme above
+- D26 s9 gives the 2025 theme in a shorter form, "Nutrition and Technology: A Digital Revolution."
+
+## 7. Figures
+
+All are as stated in early 2026 or earlier. **Confirm** current figures before launch.
+
+| Figure | Source |
+| - | - |
+| "80+ campuses" | D26 s3 |
+| "83 chapters" | D26 s18, s23 |
+| 57 national and chapter leaders given Certificates of Leadership | D26 s11, P25 s6 |
+| 22 webinars in 2024 | P25 s9 |
+| "Over 1,086 participants (886 in-person, 200 virtual)" at the first conference | D26 s9 |
+| "120+ Live Viewers" for the LinkedIn Live session | D26 s12 |
+
+D26 s13 shows two awards under "National Recognition": "1st Place", "Nutrition & Media Excellence"
+and "2nd Place", "Nutrition Advocacy Excellence". It does not say who gave them or when. **Confirm**
+both before they go on the site.
+
+## 8. Photos
+
+- The client shared an album for each of five events (section 5). Evans has the links
+- Evans chooses photos for the hero, image band, values section, About Us page and timeline, uploads them to Cloudinary and supplies the public IDs
+- Prefer the newest photos for the home page
+- Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
+- Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
+
+## 9. Not for the site
+
+Leave these out unless the client asks for them in writing:
+
+- The SWOT analyses (D26 s16, P25 s19 to s22), which set out weaknesses, challenges and threats
+- Plans for funding and a membership fee (D26 s20, P25 s27)
+- Internal targets and the 2025 timeline (P25 s23 to s26, s29)
+- The certificate on P25 s7, which names a student
+- The call to action on D26 s23, which was written for an audience of regulators and professionals
+- The names of webinar speakers and other individuals (P25 s10 to s13), until the client confirms they may be named
+- Bank and M-Pesa details, as `CLAUDE.md` already says
+
+## 10. Scope: the member portal
+
+Both presentations list "Develop a user-friendly website and member portal." D26 s18 goes further:
+"Moving from 83 chapters to a fully digitised National Member Portal."
+
+This project is the website. A member portal needs sign-in and member records, which spec
+section 3.2 excludes. Do not build any part of it. Evans is to tell the client that the portal is a
+separate piece of work with its own quotation.
+
+## 11. Questions for the client
+
+1. The link to each social media profile (section 1)
+2. Whether there is an office address to show. If there is none, the Contact Us page shows email, phone and social media only
+3. Whether KNDI knows that the students' site follows the layout of its own site
+4. The label "What We Do" in place of "Services"
+5. Whether to name the current office holders and show their photos
+6. The current list of standing committees
+7. Whether each partner is still current
+8. Whether the mentorship programme has started
+9. Whether the "Vision 2026 & Beyond" aims should be published
+10. The theme of the first conference, and where "Artificial intelligence and personalized nutrition" belongs (section 6)
+11. Who gave the two awards, and when (section 7)
+12. Whether the 7 February 2025 album is the NDA Awards Gala
+13. Current figures for chapters, leaders and webinars
+14. Permission to publish the photos, and any photographer credit
+15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
+
+## 12. Changes to the spec
+
+This material needs these changes to `docs/PROJECT_SPEC.md`:
+
+| Spec section | Change |
+| - | - |
+| 5.3 | The menu label for `/services` is "What We Do", pending the client's answer |
+| 6.1 | The values section, number 8 on the home page, takes up to four cards |
+| 6.2 | About Us gains four blocks: the history timeline, the leadership structure as roles, the standing committees and the partners. Each is hidden when empty |
+| 6.6 | "Visit us" and the map are hidden when there is no address. The page then shows email, phone and social media |
+| 7 | `about.ts` gains `events`, `roles`, `committees` and `partners`. `leadership` becomes optional detail on a role: a holder's name and photo |
+| 7.1 | `site.socials` is empty until the profile links are confirmed. The tagline and description come from this brief. Point to this brief for everything else |

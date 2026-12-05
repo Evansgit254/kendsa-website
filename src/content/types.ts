@@ -93,6 +93,7 @@ export type Home = {
     heading: string;
     image: Img;
     caption: string;
+    /** Up to 4. The text may be empty. */
     cards: { title: string; text: string }[];
     link: Link;
   };
@@ -110,14 +111,42 @@ export type Service = {
   link?: Link;
 };
 
+/** One entry in the history timeline on About Us. */
+export type AboutEvent = {
+  /** As it reads on the page: "8 Mar 2024", "Mar 2024" or "2024". */
+  date: string;
+  title: string;
+  /** The place, and a line about the event. */
+  detail?: string;
+  image?: Img;
+};
+
+/** A role in the leadership structure, and what it does. */
+export type AboutRole = {
+  title: string;
+  text: string;
+  /** Left out until the person agrees to be named. */
+  holder?: { name: string; image?: Img };
+};
+
 export type About = {
   /** Markdown. */
   intro: string;
-  /** History and mandate. Each body is Markdown. */
+  /** Parts written as text, such as "why" or a mandate. Each body is Markdown. */
   sections: { id: string; heading: string; body: string }[];
   functions?: string[];
   statements: { vision?: string; mission?: string; goal?: string };
   values?: { label: string; text: string }[];
+  /** The history timeline, oldest first. */
+  events?: AboutEvent[];
+  roles?: AboutRole[];
+  committees?: { name: string; points: string[] }[];
+  partners?: { name: string; text: string }[];
+  /**
+   * Retired on 5 December 2026: a holder is now named on a role. The About Us
+   * page still reads this field, and it goes when that page gains the four
+   * blocks above. The dashboard no longer offers it.
+   */
   leadership?: { name: string; title: string; image: Img }[];
 };
 

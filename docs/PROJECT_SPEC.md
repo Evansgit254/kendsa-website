@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.3, 1 December 2026. Adds the client's name, logo, colours, contacts and first two notices |
+| Spec version | 1.4, 5 December 2026. Adds the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12). Version 1.3 added the client's name, logo, colours, contacts and first two notices |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -52,8 +52,9 @@ features listed in section 3.1.
 - Its HTML, CSS or JavaScript. All code is written fresh
 
 Everything the site says about the client comes from content Evans supplies, held in `src/content/`
-and the database. Section 7.1 lists what has arrived so far. Where content has not arrived,
-use a `[[TODO: ...]]` placeholder that says what is needed. Do not fill gaps with invented facts.
+and the database. Section 7.1 lists what has arrived so far, and `docs/CONTENT_BRIEF.md` maps the
+client's material onto the content files. Where content has not arrived, use a `[[TODO: ...]]`
+placeholder that says what is needed. Do not fill gaps with invented facts.
 
 Sections 5 and 6 describe the reference layout from a review on 30 November and 1 December 2026.
 That review read the pages as text, so structure and order are reliable but spacing, colours, fonts
@@ -155,8 +156,9 @@ navigation items, four of which open a submenu when clicked. Navigation labels a
 
 - The logo from `public/brand/` (section 9.2), 48px high from 1024px and 40px below that, with "KENDSA" set as text beside it. From 1024px the full name sits under "KENDSA" in smaller text, as on the client's own posters. Logo and text link to the home page
 - Search form: a `GET` form to `/search` with one field named `q`. It works without JavaScript
-- Navigation from `buildNavigation()` in `src/content/navigation.ts`. Default items: Home, About Us (menu), Services (menu), News & Notices, Downloads
-- Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). Services holds one link per service (`/services#slug`) and All Services
+- Navigation from `buildNavigation()` in `src/content/navigation.ts`. Default items: Home, About Us (menu), What We Do (menu), News & Notices, Downloads
+- The menu label for `/services` is "What We Do", pending the client's answer (content brief, section 3). KENDSA is an association and not a service provider, so "Services" is the wrong word. The label is the page's title, `pages.services.title`, so the page header, the quick links and the footer change with it. The route stays `/services`
+- Default submenus: About Us holds Who We Are (`/about`), History (`/about#history`) and Contact Us (`/contact`). What We Do holds one link per entry in `services` (`/services#slug`) and a link to the whole page
 - A submenu opens from a button with `aria-expanded` and `aria-controls`. It closes on Escape, on a click outside, and when focus leaves it. Only one is open at a time
 - The current page's link carries `aria-current="page"`
 - From 1024px the header has two rows: the logo and the search field, then the navigation. One row cannot hold all three at 1024px
@@ -167,7 +169,7 @@ navigation items, four of which open a submenu when clicked. Navigation labels a
 *Reference:* a slim row of four shortcut links under the header. *Check screenshots* for whether
 it shows at every width.
 
-- Up to four links from `quickLinks`. Defaults: Services, News & Notices, Downloads, Contact Us
+- Up to four links from `quickLinks`. Defaults: What We Do (`/services`), News & Notices, Downloads, Contact Us
 - Scrolls sideways on narrow screens instead of wrapping
 
 ### 5.5 Breadcrumbs and page header
@@ -217,7 +219,7 @@ Nine sections in this order. Each takes its wording from `src/content/home.ts` u
 | 5 | Trust cards | Three numbered cards, each with a title, short text and a button | Three cards from `home.trust`. Three columns from 768px |
 | 6 | Latest notices | Three cards showing date, linked title and a "read" link. The first is labelled as the newest. A link leads to the full list | The three newest published notices from the database. "View all notices" goes to `/news`. Hidden when there are none |
 | 7 | Featured links | Three columns, each with a small label, title, subtitle, description and one or two links, mostly to the organisation's other websites | Up to three items from `home.featured`. Hidden when it is `null` |
-| 8 | Values | Full-width photo with a caption band, then three numbered cards with a heading and one line each, and one button | From `home.values`. The button goes to `/about` |
+| 8 | Values | Full-width photo with a caption band, then three numbered cards with a heading and one line each, and one button | From `home.values`. Up to four cards, because the client's mission has four points. A card's line of text is optional. The button goes to `/about` |
 | 9 | Contact call to action | Heading, short text and one button that starts an email | The button is a `mailto:` link to `site.email`. Show the main phone number as a link beside it |
 
 "Read notice" links include the notice title for screen readers, so no two links on the page have the same accessible name.
@@ -228,12 +230,21 @@ Nine sections in this order. Each takes its wording from `src/content/home.ts` u
 then vision, mission and goal as three short blocks, a list of core values, and two profile cards
 with a photo, name and title. Several blocks are repeated on the reference page. Do not repeat them.
 
-- Page header, then sections from `src/content/about.ts` in this order: introduction, history (`#history`), mandate (`#mandate`), functions as a numbered list, vision, mission and goal, core values, leadership
-- A section with no content is not rendered
+- Page header, then the parts of `src/content/about.ts` in this order: introduction; the sections written as text, such as why the association exists (`#why`) or a mandate (`#mandate`); functions as a numbered list; vision, mission and goal; core values; the history timeline (`#history`); the leadership structure; the standing committees (`#committees`); the partners (`#partners`)
+- A part with no content is not rendered
 - Body text is Markdown, set at a comfortable reading width of about 70 characters
 - Vision, mission and goal sit side by side from 768px
-- Leadership is a grid of cards with a photo, name and title
+- History timeline, from `about.events`: a list in date order, oldest first. Each entry has its date, a title, an optional line of detail and an optional photo
+- Leadership structure, from `about.roles`: one card for each role, with its title and what the role does. A role's holder, a name and an optional photo, shows only when `holder` is set. No one is named without their agreement
+- Standing committees, from `about.committees`: each with its name and a list of points
+- Partners, from `about.partners`: each with its name and one line on what the partnership covers
 - Ends with a link to Contact Us
+
+The timeline, the leadership structure, the committees and the partners were added on 5 December
+2026 from the content brief (section 4). They replace the grid of leadership cards with a photo,
+name and title. The content is in `about.ts`. The four blocks are not built yet: the build plan
+lists them under "Waiting on Evans or the client". Until they are, About Us shows no history and the
+menu has no History link.
 
 ### 6.3 Services
 
@@ -290,10 +301,14 @@ and no opening hours. A sidebar of recent posts on the reference page is a lefto
 platform and is not copied.
 
 - Page header
-- "Visit us": the physical address
+- "Visit us": the physical address. Hidden when `site.physicalAddress` is empty
 - "Contact details": postal address, phone numbers as `tel:` links, email as a `mailto:` link, and opening hours when `site.hours` is set
-- Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map
+- Map: a static image that links to `site.mapUrl` in a new tab. No embedded interactive map. Hidden when `site.mapUrl` is empty
+- With no address and no map, the page shows email, phone and the social media links in `site.socials`. The client may have no office (content brief, section 1)
 - No form
+
+The address and the map already hide when they are empty. The social media links are not on this
+page yet: the build plan lists them under "Waiting on Evans or the client".
 
 ### 6.7 Search
 
@@ -383,7 +398,7 @@ type Home = {
     heading: string;
     items: { label: string; title: string; subtitle?: string; text: string; links: Link[] }[];
   } | null;
-  values: { heading: string; image: Img; caption: string; cards: { title: string; text: string }[]; link: Link };
+  values: { heading: string; image: Img; caption: string; cards: { title: string; text: string }[]; link: Link };  // up to 4 cards
   cta: { heading: string; text: string; buttonLabel: string };
 };
 
@@ -400,11 +415,25 @@ type Service = {
 // about.ts exports `about`, of type About
 type About = {
   intro: string;                                                // Markdown
-  sections: { id: string; heading: string; body: string }[];    // history, mandate
+  sections: { id: string; heading: string; body: string }[];    // parts written as text: why, mandate
   functions?: string[];
   statements: { vision?: string; mission?: string; goal?: string };
   values?: { label: string; text: string }[];
-  leadership?: { name: string; title: string; image: Img }[];
+  events?: {                                                    // the history timeline, oldest first
+    date: string;                                               // as it reads: "8 Mar 2024", "Mar 2024", "2024"
+    title: string;
+    detail?: string;                                            // the place, and a line about the event
+    image?: Img;
+  }[];
+  roles?: {                                                     // the leadership structure
+    title: string;
+    text: string;                                               // what the role does
+    holder?: { name: string; image?: Img };                     // only with the person's agreement
+  }[];
+  committees?: { name: string; points: string[] }[];
+  partners?: { name: string; text: string }[];
+  // `leadership?: { name: string; title: string; image: Img }[]` was retired on 5 December 2026:
+  // a holder is now named on a role. The type keeps it until the About Us page is rebuilt.
 };
 
 // ui.ts exports generic interface labels such as "Search", "Read notice", "Back to top" and "Menu"
@@ -421,12 +450,26 @@ From the client's two conference posters and the announcement texts that went ou
 
 - `site.email` is `kendsaofficial@gmail.com`. The announcement gives it for enquiries and for abstract submissions
 - `site.phones` holds one number, `+254 733 973 038`, which the announcement writes as 0733 973 038
-- `site.socials` holds one entry: Instagram, handle `@KENDSA`, link `https://www.instagram.com/kendsa/`. Evans checks that the link opens the association's profile
 
 One poster gives the name on the association's payment accounts as "Association of Nutrition and
 Dietetics Students of Kenya". The site uses the name above, which is the one on the logo and the
-posters. Evans confirmed this on 1 December 2026 (section 14, D9). Everything not listed here or in
-section 7.2 is a placeholder or a draft (section 7.3).
+posters. Evans confirmed this on 1 December 2026 (section 14, D9).
+
+From the client's two presentations, received on 3 December 2026 (content brief, section 1):
+
+- `site.tagline` is "Advancing Nutrition and Dietetics in Kenya and Beyond"
+- `site.description` is "A professional, student-led national association, established in 2023 to represent nutrition and dietetics students in Kenya."
+- `site.socials` is empty until Evans has the link to each profile from the client. The client's documents give different handles for the same platforms, so no link is safe to publish. This replaces the Instagram link recorded here earlier
+- The addresses and the map link are placeholders. The client has not said whether it has an office
+
+The client's material says that KENDSA works "under the mentorship of KNDI". The site may say so in
+the client's words. Everything else in section 2 still holds: the site carries KENDSA's own name
+and branding on every page, uses none of KNDI's wording and offers none of KNDI's services.
+
+For everything else, `docs/CONTENT_BRIEF.md` maps the client's material onto the content files:
+the home page, what KENDSA does, About Us, the history timeline and the conferences. It also lists
+what must not go on the site and the questions still open with the client. Anything in
+`src/content/` that is not in the brief or in section 7.2 is a placeholder or a draft (section 7.3).
 
 ### 7.2 The 2027 conference
 
@@ -600,6 +643,7 @@ Taking submissions or payments on the site is outside the scope (section 3.2).
 - Where Evans asks for it, Claude writes draft wording in place of a placeholder, so that the pages can be reviewed as a whole. Each piece is wrapped in `draft()` from `src/content/draft.ts`, which returns the text unchanged. Evans asked for this on 1 December 2026, for every text placeholder
 - A draft says only what the client's own material or public sources support, in Claude's own words. It never gives a person's name, a number, a founding date, an address, a legal status or a quotation. Where the layout needs one of these, the draft is a stand-in such as "Name to be confirmed"
 - When the client approves a draft, take the wrapper off. When the client sends its own wording, replace the whole call
+- The content brief marks its lines in three ways. The client's own wording, in quotation marks, goes in as written with no wrapper. A line marked **Draft** was put together from the client's facts, and is wrapped in `draft()`. A line marked **Confirm** is an open question: where a field needs a value, it is a `[[TODO: ...]]` placeholder, and where the content is optional it is left out until the client answers
 - `npm run content:check` lists every placeholder and draft left in `src/content/` and exits with an error if there are any. It counts `[[TODO: ...]]` text, image IDs that still point at `/placeholders`, and calls to `draft()`
 - Before launch, each of the six content documents must either have been saved in the admin dashboard by the client (section 15.4), which replaces its file, or pass `content:check`. The dashboard's overview lists the documents that are still the built-in draft
 - A section the client may not want, such as the featured links, starts with placeholders so that it shows at the design review. If the client does not want it, set it to `null` or delete it
@@ -929,7 +973,7 @@ These are Evans's to settle, mostly with the client. None of them blocks the sta
 
 | # | Decision | Default until decided | Needed by |
 | - | - | - | - |
-| D1 | KENDSA's contact details and page content, and its approval of the colours in section 10.2. The name and logo arrived on 1 December 2026 | `[[TODO: ...]]` placeholders, and the colours taken from the logo | Design review for the colours; launch for the content |
+| D1 | KENDSA's contact details and page content, and its approval of the colours in section 10.2. The name and logo arrived on 1 December 2026, and most of the page content on 3 December 2026 (`docs/CONTENT_BRIEF.md`). The brief's section 11 lists what is still open | `[[TODO: ...]]` placeholders, and the colours taken from the logo | Design review for the colours; launch for the content |
 | D2 | Typeface | Inter | Design review |
 | D3 | Whether the header stays fixed while scrolling | It scrolls away | Design review |
 | D4 | Whether Google Analytics needs a consent notice. Kenya's Data Protection Act, 2019 applies to visitor data, so check before switching analytics on | Analytics off until decided | Launch |
