@@ -220,7 +220,7 @@ Checks:
 
 Spec sections: 9, 13. Target: Thu 24 Dec 2026.
 
-- [x] **Evans:** create the Cloudinary account and add `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to Vercel and to `.env.local`. Done 5 Dec 2026, with Evans's existing account
+- [x] **Evans:** create the Cloudinary account and add `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to Vercel and to `.env.local`. Done 5 Dec 2026, with an account of Evans's own, `da6qvj8c`
 - [ ] **Evans:** upload the client's photos to Cloudinary and give Claude their public IDs
 - [ ] **Evans:** upload the two posters in `docs/client-material/` to Cloudinary and set each as the attachment of its notice, in the Neon console
 - [ ] **Evans:** if documents will be served from Cloudinary, switch on "Allow delivery of PDF and ZIP files" in its Security settings (spec section 9.3)
@@ -455,7 +455,7 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-05: `.env.local` holds `DATABASE_URL_UNPOOLED` and not `DATABASE_URL`. The scripts (`db:migrate`, `db:seed`, `admin:create`) then work on the Neon database, while `npm run dev` keeps using the local database, so local work and the end-to-end tests cannot change the live content.
 - 2026-12-05: Neon makes a copy of the database for each preview deployment (the integration's Preview branching is on, Production branching off), so a preview's dashboard cannot change live content. Until launch every commit goes to `main`, so no preview exists yet.
 - 2026-12-05: On Evans's word, `npm run db:migrate` applied the four migrations to the Neon database. `db:seed` was not run, so it holds the two conference notices and no sample rows, no documents and no officer's account.
-- 2026-12-05: Evans chose his existing Cloudinary account for the photos (spec section 14, D5): the cloud name is `dizwm3mic`, an environment that also holds his other files. At handover the client's photos and posters have to be moved to an account the client owns, with the same public IDs, and the cloud name changed in Vercel.
+- 2026-12-05: Evans chose a Cloudinary account of his own for the photos (spec section 14, D5): the cloud name is `da6qvj8c`. He first named another of his accounts, `dizwm3mic`, which holds his other files, and changed to this one the same day. If the account is not handed to the client, the photos and posters have to be moved at handover to one the client owns, with the same public IDs, and the cloud name changed in Vercel.
 
 ## Waiting on Evans or the client
 
