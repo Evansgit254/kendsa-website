@@ -78,7 +78,7 @@ Spec sections: 4, 11.4, 13. Also the Stack, Commands and Layout parts of `CLAUDE
 - [x] Add `.github/workflows/ci.yml`: on every push and pull request, install, then run `npm run check`
 - [x] Run `git init` and make the first commit
 - [x] **Evans:** create a private GitHub repository named for the client, for example `kendsa-website`, and push `main`. Either create it on github.com and give Claude the address, or approve `gh repo create <name> --private --source=. --remote=origin --push`. Done 1 Dec 2026. The repository is public, which Evans approved (see "Decisions made")
-- [x] **Evans:** in Vercel, create a project by importing the GitHub repository. Use a Pro team for the client's live site, because Vercel's Hobby plan is for personal, non-commercial use. Done 5 Dec 2026, in Evans's own team. Whether that team is Hobby or Pro is still to be settled before launch (spec section 14, D5)
+- [x] **Evans:** in Vercel, create a project by importing the GitHub repository. Use a Pro team for the client's live site, because Vercel's Hobby plan is for personal, non-commercial use. Done 5 Dec 2026, in Evans's own team, which is on the Hobby plan. The project has to be on a Pro team before the client's site goes live (spec section 14, D5)
 
 Checks:
 
