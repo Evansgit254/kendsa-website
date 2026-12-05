@@ -1,9 +1,11 @@
+import { Megaphone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-shell";
 import { DoneNotice } from "@/components/admin/fields";
 import { StatusLabel } from "@/components/admin/status-label";
 import { ButtonLink } from "@/components/ui/button";
+import { StateCard } from "@/components/ui/state-card";
 import { requireAdmin } from "@/lib/admin/session";
 import { adminStore } from "@/lib/admin/store";
 import type { NoticeStatus } from "@/lib/data/admin";
@@ -35,7 +37,11 @@ export default async function AdminNoticesPage({
       />
       {done === "deleted" && <DoneNotice>The notice is deleted.</DoneNotice>}
       {notices.length === 0 ? (
-        <p className="text-text-muted">There are no notices yet.</p>
+        <StateCard
+          icon={Megaphone}
+          title="There are no notices yet."
+          text="Add the first one with the button above. It shows on the website as soon as it is published."
+        />
       ) : (
         <ul
           aria-label="Notices"

@@ -57,3 +57,31 @@ export function pairedSpans(wide: boolean[]): (1 | 2)[] {
   }
   return spans;
 }
+
+/**
+ * The notices list (spec section 6.4) is a grid of two columns from 768px and
+ * of three from 1024px. On its first page the newest notice leads, in a card
+ * two columns wide. This gives the columns the lead card and the last card
+ * take, so that the grid ends in a full row at both widths. A lead card that
+ * is the only notice takes the whole row.
+ */
+export function noticeGridSpans(
+  count: number,
+  hasLead: boolean,
+): { lead: { lg: 2 | 3 }; last: { md: 1 | 2; lg: 1 | 2 | 3 } } {
+  if (count <= 0) return { lead: { lg: 2 }, last: { md: 1, lg: 1 } };
+  if (hasLead && count === 1) {
+    return { lead: { lg: 3 }, last: { md: 1, lg: 1 } };
+  }
+
+  const others = hasLead ? count - 1 : count;
+  // The lead card takes two of the three cells in its row.
+  const leftOver = (count + (hasLead ? 1 : 0)) % 3;
+  return {
+    lead: { lg: 2 },
+    last: {
+      md: others % 2 === 1 ? 2 : 1,
+      lg: leftOver === 0 ? 1 : leftOver === 1 ? 3 : 2,
+    },
+  };
+}

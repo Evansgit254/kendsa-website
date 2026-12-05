@@ -29,7 +29,9 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <div className="header-underlay bg-brand">
         <QuickLinks links={quickLinks} />
       </div>
-      <main id="main" tabIndex={-1} className="flex-1">
+      {/* A column, so that a short page, such as the not-found page, can
+          stretch its background down to the footer. */}
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
         {children}
       </main>
       <Footer site={site} footer={footer} />

@@ -160,7 +160,12 @@ test.describe("search", () => {
   }) => {
     await page.goto("/search?q=zebra");
     const main = page.getByRole("main");
-    await expect(main).toContainText("Nothing matched your search.");
+    await expect(
+      main.getByRole("heading", {
+        level: 2,
+        name: "Nothing matched your search.",
+      }),
+    ).toBeVisible();
     for (const [name, href] of [
       ["News & Notices", "/news"],
       ["Downloads", "/downloads"],

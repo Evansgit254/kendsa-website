@@ -1,7 +1,10 @@
 import { ArrowRight, Download, FileText } from "lucide-react";
 import { AppLink } from "@/components/ui/app-link";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { IconTile } from "@/components/ui/icon-tile";
 import { PageHeader } from "@/components/ui/page-header";
+import { StateActions, StateCard } from "@/components/ui/state-card";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { getContent, getDownloadsByCategory } from "@/lib/data";
@@ -33,9 +36,28 @@ export default async function DownloadsPage() {
       />
 
       {groups.length === 0 && (
-        <Container className="py-10 lg:py-16">
-          <p className="text-lg text-text-muted">{ui.noDownloads}</p>
-        </Container>
+        <div className="flex-1 bg-surface">
+          <Container className="py-12 lg:py-20">
+            <StateCard
+              icon={FileText}
+              title={ui.noDownloads}
+              text={ui.noDownloadsHelp}
+            >
+              <StateActions>
+                <li>
+                  <ButtonLink href="/news" variant="secondary">
+                    {pages.news.title}
+                  </ButtonLink>
+                </li>
+                <li>
+                  <ButtonLink href="/contact" variant="secondary">
+                    {pages.contact.title}
+                  </ButtonLink>
+                </li>
+              </StateActions>
+            </StateCard>
+          </Container>
+        </div>
       )}
 
       {/* With more than four categories, a jump list of their names. */}
@@ -93,15 +115,11 @@ export default async function DownloadsPage() {
                           tinted ? "bg-bg" : "bg-surface",
                         )}
                       >
-                        <span
-                          aria-hidden="true"
-                          className={cx(
-                            "flex size-10 shrink-0 items-center justify-center rounded-xl text-primary",
-                            tinted ? "bg-surface" : "bg-bg",
-                          )}
-                        >
-                          <FileText className="size-5" />
-                        </span>
+                        <IconTile
+                          icon={FileText}
+                          size="sm"
+                          tone={tinted ? "tint" : "plain"}
+                        />
                         <span className="min-w-0 flex-1">
                           <span className="font-display leading-snug font-bold underline-offset-4 group-hover:underline">
                             {file.title}

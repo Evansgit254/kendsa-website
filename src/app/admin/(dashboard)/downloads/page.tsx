@@ -1,3 +1,4 @@
+import { FileText, FolderPlus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-shell";
@@ -6,6 +7,7 @@ import { DoneNotice } from "@/components/admin/fields";
 import { StatusLabel } from "@/components/admin/status-label";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { StateCard } from "@/components/ui/state-card";
 import { deleteCategoryAction, saveCategoryAction } from "@/lib/admin/actions";
 import { requireAdmin } from "@/lib/admin/session";
 import { adminStore } from "@/lib/admin/store";
@@ -42,11 +44,21 @@ export default async function AdminDownloadsPage({
           Documents
         </h2>
         {categories.length === 0 ? (
-          <p className="mt-3 text-text-muted">
-            Add a category below first. Every document belongs to one.
-          </p>
+          <StateCard
+            icon={FolderPlus}
+            title="Add a category first"
+            titleAs="h3"
+            text="Every document belongs to a category. Add one below, then add documents to it."
+            className="mt-3"
+          />
         ) : downloads.length === 0 ? (
-          <p className="mt-3 text-text-muted">There are no documents yet.</p>
+          <StateCard
+            icon={FileText}
+            title="There are no documents yet."
+            titleAs="h3"
+            text="Add the first one with the button above. It shows on the Downloads page as soon as it is published."
+            className="mt-3"
+          />
         ) : (
           <ul
             aria-label="Documents"

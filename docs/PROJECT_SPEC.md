@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.5, 5 December 2026. Gives the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.6, 5 December 2026. Adds the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -276,12 +276,12 @@ page. Each row has the date, a short label naming the kind of post, the title as
 truncated excerpt. No thumbnails, authors or tags. Numbered pagination with a next link.
 
 - Each notice is a white card on a tinted background: category label, date, title as an H2 link, and the excerpt cut at three lines
-- The cards are a grid of two columns from 768px and three from 1024px. On the first page the newest notice leads: its card is two columns wide, its label is filled, its title is larger and it ends with a "Read notice" link. The last card widens to finish its row
+- The cards are a grid of two columns from 768px and three from 1024px. On the first page the newest notice leads: its card is two columns wide, its label is filled, its title is larger and it ends with a "Read notice" link. The last card widens to finish its row, and a notice that is the only one takes the whole row
 - With more than one page, a small pill above the grid says which page this is. The pagination is centred under the grid
 - The excerpt is `summary` when set. Otherwise it is the first 160 characters of the body as plain text, cut at a word boundary, with an ellipsis
 - Ten rows per page. Page 1 is `/news` and later pages are `/news/page/2` and so on. A page number past the end shows the not-found page
 - Pagination with previous, numbered pages with long runs collapsed, and next, in a `nav` labelled "Pagination"
-- With no notices, show one line saying there are none yet
+- With no notices, show a state card (section 10.4) that says there are none yet, with links to Home and Contact Us
 
 **Single notice** at `/news/[slug]`
 
@@ -305,7 +305,7 @@ There is no filter or pagination.
 - Each document is a card that is one link: a file icon, its title, and the file type and size when known, for example "(PDF, 240 KB)". White cards on a tinted section and tinted cards on a white one, in three columns from 1024px and two from 640px
 - Links open in a new tab
 - With more than four categories, add a jump list of category names at the top, as a row of tinted links with arrows
-- With no documents, show one line saying there are none yet
+- With no documents, show a state card (section 10.4) that says there are none yet, with links to News & Notices and Contact Us
 
 ### 6.6 Contact Us
 
@@ -337,18 +337,24 @@ platform and is not copied.
   - Documents: match on title, published rows only, up to 20
 - The page's own search field is large, with the word "Search" on its button, in a white card with the count of results under it
 - Each result is a white card on a tinted background, with a linked title and a line of context. Pages sit three to a row from 1024px, each with a small "Page" label. Notices sit two to a row and show their date. Documents are one to a row, with a file icon and their category
-- No results: say so in a centred card, and offer links to News & Notices, Downloads and Contact Us
+- No results: say so in a state card (section 10.4), and offer links to News & Notices, Downloads and Contact Us
 - The page is never indexed by search engines
 
 ### 6.8 Not found and errors
 
+Both are one state card (section 10.4), centred on a tinted background that reaches down to the
+footer, as Stitch drew the not-found page.
+
 - Not-found page: a short message, the search form, and links to Home, News & Notices and Contact Us
-- Error page: a short apology and a retry button. Never show a stack trace or database message to visitors
+- Error page: a short apology, a retry button and a link to the home page. Never show a stack trace or database message to visitors
+- The dashboard has the same error card, inside its own bar and menu, with a link back to its overview. If the dashboard cannot be drawn at all, the card stands alone
+- If the document itself cannot be drawn, a last-resort page shows the same card without the header and footer
 
 ### 6.9 Style guide
 
-`/styleguide` shows the colour tokens, type scale, buttons, links, cards, numbered cards, the page
-header, pagination and the search field, in both themes. It exists for the client's design review
+`/styleguide` shows the colour tokens, type scale, buttons, links, cards, numbered cards, labels,
+icon tiles, the state card, the loading outline, the page header, pagination and the search field,
+in both themes. It exists for the client's design review
 and for checking changes. It is never indexed and is not linked from the site.
 
 ## 7. Content files
@@ -901,7 +907,10 @@ tests must report no contrast failures in either theme.
 | Button | Primary (filled), secondary (outline) and text link with arrow, all fully rounded. Three more for coloured surfaces: filled and quiet on the brand green, and dark on the accent strip. Hover, active, focus and disabled states |
 | Card | Surface background and a thin border, or white with a soft shadow on a tinted section. Lifts slightly on hover when the whole card is a link |
 | Numbered card | Card with a two-digit number in a small tinted tile, set in tabular figures in the heading typeface |
-| Chip | Small label such as "Latest": accent background with `--color-on-accent` text |
+| Chip | Small rounded label in three tones: accent for a flag such as "Latest", tint for a category on a white card, and filled for the category on the card that leads a list |
+| Icon tile | An icon in a small rounded tinted square, in three sizes. Decoration, hidden from screen readers |
+| State card | For a page or list with nothing to show: no notices, no documents, no search results, a missing page or a failure. A centred white card on a tinted section with an icon tile, a title, one or two sentences and the ways on. Its title is a heading at the level the page needs |
+| Skeleton | Soft grey blocks in the outline of content that is on its way, beside a message for screen readers. Used by the dashboard while a page is fetched |
 | Page header | Breadcrumbs, H1 and an optional introduction, on the brand green |
 | Prose | Styles for rendered Markdown: headings, lists, links, tables, quotes |
 | Pagination | See section 6.4 |
@@ -986,6 +995,7 @@ The target is WCAG 2.2 level AA.
 
 - If the database cannot be reached, cached pages keep being served
 - If a search query fails, the search page shows a plain message and the rest of the site still works
+- If a page fails, the visitor or the officer sees the error card of section 6.8, with a way to try again and a way out
 - Errors are logged on the server with enough detail to trace, and never shown to visitors
 
 ## 13. Environment variables
@@ -1052,6 +1062,9 @@ text is Markdown), and a history of changes beyond who saved last and when.
 | `/admin/account` | Change password |
 
 Every admin page is marked noindex and is left out of the sitemap. The dashboard needs JavaScript.
+While one of its pages is fetched it shows the outline of a heading and a list at once, under its
+bar and menu. A form's button shows a turning mark while the form is being sent, and cannot be
+pressed twice. A list with nothing in it shows a state card that says what to do first.
 It uses the site's design tokens and works at 360px, in both themes, and by keyboard.
 
 ### 15.3 Sign-in

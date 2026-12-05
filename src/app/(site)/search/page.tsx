@@ -1,11 +1,15 @@
-import { CalendarDays, Download, FileText } from "lucide-react";
+import { CalendarDays, Download, FileText, SearchX } from "lucide-react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { SearchForm } from "@/components/layout/search-form";
 import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Chip } from "@/components/ui/chip";
 import { Container } from "@/components/ui/container";
+import { IconTile } from "@/components/ui/icon-tile";
 import { PageHeader } from "@/components/ui/page-header";
+import { StateActions, StateCard } from "@/components/ui/state-card";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import {
@@ -28,8 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const resultLink =
   "text-primary font-display text-xl leading-snug font-bold underline-offset-4 hover:underline";
-const resultCard =
-  "h-full rounded-2xl border border-border bg-bg p-6 shadow-card";
 const searchCard =
   "rounded-3xl border border-border bg-bg p-5 shadow-card lg:p-8";
 
@@ -118,10 +120,13 @@ async function Results({
       )}
 
       {total === 0 && !failed && (
-        <div className="mt-6 rounded-2xl border border-border bg-bg p-8 text-center lg:mt-8">
-          <p className="font-display text-lg font-bold">{ui.noResults}</p>
-          <p className="mt-1 text-text-muted">{ui.noResultsHelp}</p>
-          <ul className="mt-5 flex flex-wrap justify-center gap-3">
+        <StateCard
+          icon={SearchX}
+          title={ui.noResults}
+          text={ui.noResultsHelp}
+          className="mt-6 lg:mt-8"
+        >
+          <StateActions>
             {[pages.news, pages.downloads, pages.contact].map(
               (target, index) => (
                 <li key={target.title}>
@@ -134,8 +139,8 @@ async function Results({
                 </li>
               ),
             )}
-          </ul>
-        </div>
+          </StateActions>
+        </StateCard>
       )}
 
       <Group
@@ -146,11 +151,9 @@ async function Results({
       >
         {pageResults.map((result) => (
           <li key={result.href}>
-            <div className={resultCard}>
+            <Card tone="plain" className="h-full">
               <p>
-                <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold tracking-wide text-primary">
-                  {ui.pageResult}
-                </span>
+                <Chip tone="tint">{ui.pageResult}</Chip>
               </p>
               <p className="mt-4">
                 <AppLink href={result.href} className={resultLink}>
@@ -158,7 +161,7 @@ async function Results({
                 </AppLink>
               </p>
               <p className="mt-2 text-text-muted">{result.description}</p>
-            </div>
+            </Card>
           </li>
         ))}
       </Group>
@@ -171,7 +174,7 @@ async function Results({
       >
         {notices.map((notice) => (
           <li key={notice.slug}>
-            <div className={resultCard}>
+            <Card tone="plain" className="h-full">
               <p className="flex items-center gap-2 text-sm font-medium text-text-muted">
                 <CalendarDays
                   aria-hidden="true"
@@ -187,7 +190,7 @@ async function Results({
                 </AppLink>
               </p>
               <p className="mt-2 text-text-muted">{notice.excerpt}</p>
-            </div>
+            </Card>
           </li>
         ))}
       </Group>
@@ -201,13 +204,8 @@ async function Results({
           const details = fileDetails(file.fileType, file.fileSizeKb);
           return (
             <li key={file.id}>
-              <div className={cx(resultCard, "flex items-center gap-4")}>
-                <span
-                  aria-hidden="true"
-                  className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface text-primary"
-                >
-                  <FileText className="size-5" />
-                </span>
+              <Card tone="plain" className="flex h-full items-center gap-4">
+                <IconTile icon={FileText} size="sm" />
                 <div className="min-w-0 flex-1">
                   <AppLink href={file.url} newTab className={resultLink}>
                     {file.title}
@@ -226,7 +224,7 @@ async function Results({
                   aria-hidden="true"
                   className="size-5 shrink-0 text-text-muted max-sm:hidden"
                 />
-              </div>
+              </Card>
             </li>
           );
         })}
@@ -252,7 +250,8 @@ export default async function SearchPage({
         title={page.title}
         crumbs={[{ label: page.title, href: "/search" }]}
       />
-      <div className="bg-surface">
+      {/* The tint reaches down to the footer, however short the page. */}
+      <div className="flex-1 bg-surface">
         <Container className="py-8 lg:py-12">
           <Results searchParams={searchParams} />
         </Container>

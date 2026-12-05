@@ -10,6 +10,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AppLink } from "@/components/ui/app-link";
 import { buttonClasses } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
@@ -20,7 +21,6 @@ import { formatDate, isImageUrl } from "@/lib/format";
 import { cloudinaryDisplayUrl, isRemoteUrl } from "@/lib/images";
 import { getSiteUrl, pageMetadata } from "@/lib/seo";
 import { newsArticleLd } from "@/lib/structured-data";
-import { CategoryLabel } from "../notices-listing";
 
 // Each notice is a complete, cached page. A notice added after the last build
 // is built on its first visit, and an unknown, unpublished or future-dated
@@ -74,7 +74,7 @@ export default async function NoticePage({ params }: Props) {
   const attachmentIsImage = attachment !== null && isImageUrl(attachment);
 
   return (
-    <article>
+    <article className="flex flex-1 flex-col">
       <JsonLd data={newsArticleLd(notice, site, getSiteUrl())} />
       <PageHeader
         narrow
@@ -86,7 +86,7 @@ export default async function NoticePage({ params }: Props) {
       />
       {/* One narrow, centred column on a tinted page, as Stitch drew it: the
           text in a card, the poster in a card of its own, then the way on. */}
-      <div className="bg-surface">
+      <div className="flex-1 bg-surface">
         <Container className="py-8 lg:py-12">
           <div className="mx-auto max-w-4xl space-y-6 lg:space-y-8">
             <div className="rounded-3xl border border-border bg-bg p-6 shadow-card md:p-10">
@@ -100,7 +100,7 @@ export default async function NoticePage({ params }: Props) {
                     {formatDate(notice.publishedAt)}
                   </time>
                 </span>
-                <CategoryLabel>{notice.category}</CategoryLabel>
+                <Chip tone="tint">{notice.category}</Chip>
               </p>
 
               <Prose markdown={notice.body} className="prose-notice mt-6" />

@@ -1,10 +1,14 @@
 "use client";
 
+import { LoaderCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Button, type ButtonVariant } from "@/components/ui/button";
 
-/** A form's button. It cannot be pressed twice while the form is being sent. */
+/**
+ * A form's button. While the form is being sent it shows a turning mark and
+ * cannot be pressed again.
+ */
 export function SubmitButton({
   children,
   variant,
@@ -21,8 +25,15 @@ export function SubmitButton({
       variant={variant}
       disabled={pending}
       aria-disabled={pending}
+      aria-busy={pending}
       className={className}
     >
+      {pending && (
+        <LoaderCircle
+          aria-hidden="true"
+          className="size-5 shrink-0 animate-spin"
+        />
+      )}
       {children}
     </Button>
   );

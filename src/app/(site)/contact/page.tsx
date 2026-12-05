@@ -15,6 +15,7 @@ import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { IconTile } from "@/components/ui/icon-tile";
 import { PageHeader } from "@/components/ui/page-header";
 import { SiteImage } from "@/components/ui/site-image";
 import { ui } from "@/content/ui";
@@ -25,12 +26,9 @@ import { innerPageMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = () => innerPageMetadata("contact", "/contact");
 
-const iconTile =
-  "flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface text-primary";
-
 /** One way to reach the association: an icon, its name, the detail and a button. */
 function ContactCard({
-  icon: Icon,
+  icon,
   title,
   children,
   action,
@@ -42,9 +40,7 @@ function ContactCard({
 }) {
   return (
     <Card tone="plain" className="flex h-full flex-col lg:p-8">
-      <span aria-hidden="true" className={iconTile}>
-        <Icon className="size-6" />
-      </span>
+      <IconTile icon={icon} />
       <h3 className="mt-6 text-h3">{title}</h3>
       <div className="mt-1 text-lg break-words text-text-muted">{children}</div>
       {action && <div className="mt-auto pt-6">{action}</div>}
@@ -74,7 +70,8 @@ export default async function ContactPage() {
         title={page.title}
         crumbs={[{ label: page.title, href: "/contact" }]}
       />
-      <div className="bg-surface">
+      {/* The tint reaches down to the footer, however short the page. */}
+      <div className="flex-1 bg-surface">
         <Container className="py-10 lg:py-16">
           <h2 className="max-w-3xl text-h2">
             {page.intro?.trim() || ui.contactDetails}
@@ -155,9 +152,7 @@ export default async function ContactPage() {
               className="mt-4 flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:mt-6 lg:p-8"
             >
               <div className="flex items-center gap-5">
-                <span aria-hidden="true" className={iconTile}>
-                  <Share2 className="size-6" />
-                </span>
+                <IconTile icon={Share2} />
                 <h3 className="text-h3">{ui.followUs}</h3>
               </div>
               <ul className="flex flex-wrap gap-3">

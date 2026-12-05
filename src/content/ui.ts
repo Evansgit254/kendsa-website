@@ -78,6 +78,13 @@ export const ui = {
   errorText:
     "Sorry, this page could not be shown. Please try again in a moment.",
   tryAgain: "Try again",
+  backToHome: "Back to the home page",
+  // Lists with nothing in them yet
   noNotices: "There are no notices yet.",
+  noNoticesHelp:
+    "News and notices will be listed here once they are published.",
   noDownloads: "There are no documents yet.",
+  noDownloadsHelp: "Documents will be listed here once they are published.",
+  // While something is on its way
+  loading: "Loading",
 } as const;

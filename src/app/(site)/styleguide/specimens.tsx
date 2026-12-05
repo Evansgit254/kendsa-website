@@ -1,9 +1,13 @@
+import { FileText, Mail, Megaphone } from "lucide-react";
 import { SearchForm } from "@/components/layout/search-form";
 import { Button, ButtonLink, TextLink } from "@/components/ui/button";
 import { Card, CardNumber, LinkCard } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
+import { IconTile } from "@/components/ui/icon-tile";
 import { Pagination } from "@/components/ui/pagination";
 import { Prose } from "@/components/ui/prose";
+import { Skeleton } from "@/components/ui/skeleton";
+import { StateActions, StateCard } from "@/components/ui/state-card";
 
 const swatches = [
   { token: "--color-bg", role: "Page background", fill: "bg-bg" },
@@ -197,6 +201,46 @@ export function Specimens({ id }: { id: string }) {
             </LinkCard>
           </li>
         </ul>
+      </Block>
+
+      <Block title="Labels and icon tiles">
+        <div className="flex flex-wrap items-center gap-3">
+          <Chip>Latest</Chip>
+          <Chip tone="tint">Category</Chip>
+          <Chip tone="filled">Category on the lead card</Chip>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <IconTile icon={FileText} size="sm" />
+          <IconTile icon={Mail} />
+          <IconTile icon={Megaphone} size="lg" />
+        </div>
+      </Block>
+
+      <Block title="Nothing to show">
+        <div className="rounded-2xl bg-surface p-4 sm:p-8">
+          <StateCard
+            icon={Megaphone}
+            title="A list with nothing in it yet"
+            titleAs="h3"
+            text="One or two plain sentences say why, and what to do next."
+          >
+            <StateActions>
+              <li>
+                <ButtonLink href="/styleguide" variant="secondary">
+                  A way on
+                </ButtonLink>
+              </li>
+            </StateActions>
+          </StateCard>
+        </div>
+      </Block>
+
+      <Block title="On its way">
+        <div className="max-w-sm">
+          <Skeleton className="h-6 w-40" />
+          <Skeleton className="mt-3 h-4 w-full" />
+          <Skeleton className="mt-2 h-4 w-2/3" />
+        </div>
       </Block>
 
       <Block title="Page header">
