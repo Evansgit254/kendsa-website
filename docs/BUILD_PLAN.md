@@ -329,7 +329,7 @@ Home page:
 
 - [x] Hero headline and introduction. Received 3 Dec 2026. The labels of the two buttons are drafts
 - [x] The image band's two-line tagline. Received 3 Dec 2026: the tagline, split in two
-- [ ] Hero photo, image band photo and the values photo. Five photo albums arrived on 3 Dec 2026. Evans chose and uploaded three on 5 Dec 2026 and they are on the staging site. Still open: the client's word that they may be published, and any credit for the photographer (brief, section 8 and question 14)
+- [x] Hero photo, image band photo and the values photo. Five photo albums arrived on 3 Dec 2026. Evans chose and uploaded three on 5 Dec 2026, and said the same day that the client permits them to be published (brief, question 14). Still open: whether a photographer is to be credited
 - [x] The highlight callout: heading, one line of text and where its button goes. From the call for abstracts, received 1 Dec 2026 (spec section 7.2)
 - [x] Three trust cards. Received 3 Dec 2026
 - [ ] Up to three featured links. The brief drafts three from the client's facts. They need the client's approval
@@ -458,7 +458,7 @@ Claude adds a dated line here whenever it settles something the spec left open.
 - 2026-12-05: Evans chose a Cloudinary account of his own for the photos (spec section 14, D5): the cloud name is `da6qvj8c`. He first named another of his accounts, `dizwm3mic`, which holds his other files, and changed to this one the same day. If the account is not handed to the client, the photos and posters have to be moved at handover to one the client owns, with the same public IDs, and the cloud name changed in Vercel.
 - 2026-12-05: Site search now also looks through the text of Home, About Us, each entry on the services page and Contact Us, not only titles and one-line summaries. Evans found that search "was not working" on the staging site: words from the client's own text, such as "mission" or "Makerere", found nothing. Spec section 6.7 is updated. The parts of About Us that the page does not show yet are left out of the index until their blocks are built.
 - 2026-12-05: The home page photos are `DSC01918` for the hero (four young people outdoors), `DSC02069` for the image band (six people in a row in a hall) and `DSC03464` for the values section (two women at a table). Evans uploaded them and Claude matched each to the shape of its place. `DSC03461` is uploaded and not used. The `alt` text says only what each photo shows and is marked as a draft, because nobody has said who is in them or where they were taken. The band's photo sits behind the tagline and has an empty `alt`. In this Cloudinary account a photo's public ID is its file name, without the folder.
-- 2026-12-05: The photos went onto the staging site on Evans's instruction, for the design review. The staging site keeps search engines out. The client's permission to publish them is still question 14 of the brief and has to be settled before launch.
+- 2026-12-05: The photos went onto the staging site on Evans's instruction, for the design review. The staging site keeps search engines out. The client's permission to publish them was question 14 of the brief. Evans said later the same day that the client has given it.
 - 2026-12-05: Evans asked for a catchier, more modern look with the same sections and purpose, and for the designs to come from Google Stitch. Four designs of the home page are in his Stitch project "KENDSA website redesign", with a mobile and a dark version of the one chosen. He said to go with the one that fits without asking, and Claude chose "Editorial Bento & Deep Green": the largest change in feel that stays inside KENDSA's two greens. "Vibrant Campus Magazine" brought amber and a serif typeface, which are the client's to agree. Spec version 1.5 describes the result.
 - 2026-12-05: Only the look came from Stitch. Its text, phone number, email address, news items and photos were filler and none of it was used. The client's wording and photos are unchanged, and no section was added or removed.
 - 2026-12-05: Where the Stitch design and the rules of this project disagreed, the rules won. The highlight strip has dark text, because white on the accent green is 3.3 to 1. The cards keep their numbers, in a small tile, where Stitch drew an icon for each service: an icon would need a new content field and a choice for every entry an officer adds. Its amber "Flagship" badge was left out, as a claim and a colour nobody supplied.
@@ -519,7 +519,7 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
   11. Who gave the two awards, and when. They are left out
   12. Whether the album of 7 February 2025 is the NDA Awards Gala. The gala is in the timeline with a placeholder for its venue
   13. Current figures for chapters, leaders and webinars. The site uses the figures from the presentations, each tied to its year. Check them before launch
-  14. Permission to publish the photos, and any photographer credit. Three photos are on the staging site since 5 Dec 2026. Blocks the launch
+  14. Any photographer credit for the photos. The client permitted publishing them on 5 Dec 2026, by Evans's word
   15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
 
 ## Progress log

@@ -325,7 +325,7 @@ separate piece of work with its own quotation.
 11. Who gave the two awards, and when (section 7)
 12. Whether the 7 February 2025 album is the NDA Awards Gala
 13. Current figures for chapters, leaders and webinars
-14. Permission to publish the photos, and any photographer credit
+14. Permission to publish the photos, and any photographer credit. **Answered on 5 Dec 2026, by Evans: the client permits the photos to be published.** Still open: whether a photographer is to be credited
 15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
 
 ## 12. Changes to the spec
