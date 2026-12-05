@@ -220,7 +220,7 @@ Checks:
 
 Spec sections: 9, 13. Target: Thu 24 Dec 2026.
 
-- [ ] **Evans:** create the Cloudinary account and add `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to Vercel and to `.env.local`. The account is chosen and the name is in `.env.local` (5 Dec 2026). Still to do: add it in Vercel
+- [x] **Evans:** create the Cloudinary account and add `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to Vercel and to `.env.local`. Done 5 Dec 2026, with Evans's existing account
 - [ ] **Evans:** upload the client's photos to Cloudinary and give Claude their public IDs
 - [ ] **Evans:** upload the two posters in `docs/client-material/` to Cloudinary and set each as the attachment of its notice, in the Neon console
 - [ ] **Evans:** if documents will be served from Cloudinary, switch on "Allow delivery of PDF and ZIP files" in its Security settings (spec section 9.3)
