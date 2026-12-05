@@ -27,7 +27,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { emailProblem, usernameProblem } from "./lib/accounts.mjs";
-import { startLocalDatabase } from "./lib/local-db.mjs";
+import { LOCAL_DATABASE_IN_USE, startLocalDatabase } from "./lib/local-db.mjs";
 import { hashPassword } from "./lib/password.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -76,18 +76,26 @@ if (!env.DATABASE_URL?.trim()) {
     ? join(throwaway, "pglite")
     : (env.LOCAL_DATABASE_DIR ?? join(root, ".data", "pglite"));
 
-  database = await startLocalDatabase({
-    dataDir,
-    migrationsDir: join(root, "db", "migrations"),
-    seedFiles: [
-      join(root, "db", "seed.sql"),
-      join(root, "db", "local-fixtures.sql"),
-    ],
-    // A throwaway database is for one run of the tests, so scripts are not
-    // pointed at it.
-    infoFile: fresh ? undefined : join(root, ".data", "local-db.json"),
-    log: (line) => console.log(`[local database] ${line}`),
-  });
+  try {
+    database = await startLocalDatabase({
+      dataDir,
+      migrationsDir: join(root, "db", "migrations"),
+      seedFiles: [
+        join(root, "db", "seed.sql"),
+        join(root, "db", "local-fixtures.sql"),
+      ],
+      // A throwaway database is for one run of the tests, so scripts are not
+      // pointed at it.
+      infoFile: fresh ? undefined : join(root, ".data", "local-db.json"),
+      log: (line) => console.log(`[local database] ${line}`),
+    });
+  } catch (error) {
+    if (error.code !== LOCAL_DATABASE_IN_USE) throw error;
+    // Another `npm run dev` has the database open. Nothing was started, so
+    // there is nothing to tidy up, and its files are left alone.
+    console.error(`[local database] ${error.message}`);
+    process.exit(1);
+  }
   console.log(`[local database] Ready, with its data in ${dataDir}`);
 
   const email = env.LOCAL_ADMIN_EMAIL?.trim().toLowerCase();

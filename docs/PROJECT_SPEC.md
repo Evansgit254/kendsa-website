@@ -1048,6 +1048,11 @@ points the site at it. It listens on this machine only and needs a token made at
 end-to-end tests run against a fresh copy. `npm run build` on its own, as in CI, still uses the
 sample data in memory and has no dashboard to sign in to.
 
+Only one process may open the local database at a time, because two can damage it. A lock file
+beside the data folder, `.data/pglite.lock`, names the process that has it open. A second
+`npm run dev` stops with a message instead of opening the folder again. A lock left by a process
+that has ended is ignored.
+
 For convenience on a developer's machine, `npm run dev` makes one account in the local database
 when `LOCAL_ADMIN_EMAIL` and `LOCAL_ADMIN_PASSWORD` are set in `.env.local`. This is the only way to
 make an account whose password is shorter than 12 characters, and it cannot reach the real database:

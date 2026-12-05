@@ -51,9 +51,38 @@ function readBody(request) {
   });
 }
 
+/** The code of the error thrown when another process has the database open. */
+export const LOCAL_DATABASE_IN_USE = "LOCAL_DATABASE_IN_USE";
+
+/**
+ * The process that holds the lock on a data folder, or null when none does.
+ * A lock left behind by a process that has ended does not count.
+ */
+function lockOwner(lockFile) {
+  let pid;
+  try {
+    pid = Number(readFileSync(lockFile, "utf8"));
+  } catch {
+    return null;
+  }
+  if (!Number.isInteger(pid) || pid <= 0 || pid === process.pid) return null;
+  try {
+    // Signal 0 only asks whether the process is there.
+    process.kill(pid, 0);
+    return pid;
+  } catch (error) {
+    // EPERM: it is there, and belongs to another user.
+    return error.code === "EPERM" ? pid : null;
+  }
+}
+
 /**
  * Opens the database in `dataDir`, applies the migrations, loads the seed
  * files the first time, and starts the endpoint.
+ *
+ * PGlite keeps the database in memory and in the folder, so two processes
+ * that open one folder at once can damage it. A lock file beside the folder
+ * names the process that has it open, and a second one is refused.
  *
  * @param {{
  *   dataDir: string;
@@ -72,8 +101,20 @@ export async function startLocalDatabase({
   port = 0,
   log = console.log,
 }) {
+  const lockFile = `${dataDir}.lock`;
+  const owner = lockOwner(lockFile);
+  if (owner !== null) {
+    throw Object.assign(
+      new Error(
+        `The local database in ${dataDir} is already open in another process (${owner}), most likely another \`npm run dev\`. Use that one, or stop it first. If nothing is running, delete ${lockFile}.`,
+      ),
+      { code: LOCAL_DATABASE_IN_USE },
+    );
+  }
+
   const isNew = !existsSync(join(dataDir, "PG_VERSION"));
   mkdirSync(dataDir, { recursive: true });
+  writeFileSync(lockFile, String(process.pid));
 
   const pg = new PGlite(dataDir);
   await pg.waitReady;
@@ -152,6 +193,7 @@ export async function startLocalDatabase({
       if (infoFile) rmSync(infoFile, { force: true });
       await new Promise((resolve) => server.close(resolve));
       await pg.close();
+      rmSync(lockFile, { force: true });
     },
   };
 }
