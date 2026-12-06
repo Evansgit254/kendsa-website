@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { about } from "../../src/content/about";
 
 test.describe("About Us", () => {
   test("shows its parts in the order of the spec", async ({ page }) => {
@@ -26,10 +27,24 @@ test.describe("About Us", () => {
     await page.goto("/about");
     const main = page.getByRole("main");
     const history = main.locator("#history");
-    await expect(history.getByRole("listitem")).toHaveCount(12);
-    await expect(history.getByRole("listitem").first()).toContainText(
-      "KENDSA launched",
-    );
+    // The timeline's own entries. An entry's photos are a list inside it.
+    const entries = history.locator("ol > li");
+    await expect(entries).toHaveCount(12);
+    await expect(entries.first()).toContainText("KENDSA launched");
+
+    // Each event's photos sit in its own entry, and each has a description.
+    const events = about.events ?? [];
+    for (const event of events.filter((e) => e.photos?.length)) {
+      const entry = entries.filter({ hasText: event.title });
+      await expect(entry.getByRole("img")).toHaveCount(
+        event.photos?.length ?? 0,
+      );
+      for (const photo of event.photos ?? []) {
+        await expect(
+          entry.getByRole("img", { name: photo.alt, exact: true }),
+        ).toHaveCount(1);
+      }
+    }
     await expect(
       main.getByRole("heading", { level: 3, name: "President", exact: true }),
     ).toBeVisible();

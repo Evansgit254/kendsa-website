@@ -1,3 +1,4 @@
+import { draft } from "./draft";
 import type { About } from "./types";
 
 // From docs/CONTENT_BRIEF.md, sections 4 and 5. Nearly all of it is the
@@ -81,6 +82,34 @@ export const about: About = {
       date: "7–8 Mar 2025",
       title: "2nd Annual KENDSA Scientific Conference & General Meeting",
       detail: "Egerton University",
+      // Chosen and uploaded by Evans on 6 Dec 2026, as the photos of the 3rd
+      // conference below were.
+      photos: [
+        {
+          id: "IMG_2903.jpg.jpg",
+          alt: draft(
+            "Seven people, most in blue T-shirts, seated and standing in front of KENDSA banners",
+          ),
+        },
+        {
+          id: "IMG_3297.jpg.jpg",
+          alt: draft(
+            "A row of people standing on a stage under coloured lights",
+          ),
+        },
+        {
+          id: "IMG_3299.jpg.jpg",
+          alt: draft(
+            "Six people with name badges standing in a row on a stage",
+          ),
+        },
+        {
+          id: "IMG_3305.jpg.jpg",
+          alt: draft(
+            "Five people standing together outdoors in front of a KENDSA banner",
+          ),
+        },
+      ],
     },
     {
       date: "21 Nov 2025",
@@ -92,6 +121,33 @@ export const about: About = {
       title:
         "3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting",
       detail: "Kenyatta University",
+      // Chosen and uploaded by Evans on 6 Dec 2026. In Cloudinary each public
+      // ID ends in ".jpg", so its address needs the file type a second time.
+      // The descriptions say only what the photos show.
+      photos: [
+        {
+          id: "IMG_2745.jpg.jpg",
+          alt: draft(
+            "A full hall of people seated at long tables during the conference",
+          ),
+        },
+        {
+          id: "IMG_2915.jpg.jpg",
+          alt: draft(
+            "A group of people standing and kneeling together in front of KENDSA banners",
+          ),
+        },
+        {
+          id: "IMG_2802.jpg.jpg",
+          alt: draft("People in the audience listening during a session"),
+        },
+        {
+          id: "IMG_2793.jpg.jpg",
+          alt: draft(
+            "The conference hall seen from the side, with rows of people seated at long tables",
+          ),
+        },
+      ],
     },
     {
       date: "3–4 Mar 2027",

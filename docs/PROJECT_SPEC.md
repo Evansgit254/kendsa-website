@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.6, 5 December 2026. Adds the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.7, 6 December 2026. An event in the history timeline takes up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -244,7 +244,7 @@ with a photo, name and title. Several blocks are repeated on the reference page.
 - The layout follows the design made in Google Stitch (section 10.1). The parts sit on white and on the tinted surface in turn, with white cards on the tint and tinted cards on white. Body text is Markdown, at a comfortable reading width
 - A section written as an opening line and a list whose entries each start with a title in bold, as "Why It Exists" is, shows as that line and a row of numbered cards, one for each entry (`leadList()` in `src/lib/lead-list.ts`). Any other section shows as running text
 - Vision, mission and goal are tinted cards side by side from 768px, each with its name as a heading
-- History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a white card with its date, a title, an optional line of detail and an optional photo
+- History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a white card with its date, a title, an optional line of detail and up to four photos in a photo grid (section 10.4)
 - Leadership structure, from `about.roles`: one tinted card for each role, with its title and what the role does. A role's holder, a name and an optional photo, shows only when `holder` is set. No one is named without their agreement
 - Standing committees, from `about.committees`: a white card each, with its name and its points, each with a tick
 - Partners, from `about.partners`: a tinted card each, with its name and one line on what the partnership covers
@@ -353,7 +353,8 @@ footer, as Stitch drew the not-found page.
 ### 6.9 Style guide
 
 `/styleguide` shows the colour tokens, type scale, buttons, links, cards, numbered cards, labels,
-icon tiles, the state card, the loading outline, the page header, pagination and the search field,
+icon tiles, the state card, the photo grid, the loading outline, the page header, pagination and the
+search field,
 in both themes. It exists for the client's design review
 and for checking changes. It is never indexed and is not linked from the site.
 
@@ -447,7 +448,7 @@ type About = {
     date: string;                                               // as it reads: "8 Mar 2024", "Mar 2024", "2024"
     title: string;
     detail?: string;                                            // the place, and a line about the event
-    image?: Img;
+    photos?: Img[];                                             // up to four, the first shown largest
   }[];
   roles?: {                                                     // the leadership structure
     title: string;
@@ -910,6 +911,7 @@ tests must report no contrast failures in either theme.
 | Chip | Small rounded label in three tones: accent for a flag such as "Latest", tint for a category on a white card, and filled for the category on the card that leads a list |
 | Icon tile | An icon in a small rounded tinted square, in three sizes. Decoration, hidden from screen readers |
 | State card | For a page or list with nothing to show: no notices, no documents, no search results, a missing page or a failure. A centred white card on a tinted section with an icon tile, a title, one or two sentences and the ways on. Its title is a heading at the level the page needs |
+| Photo grid | One to four photos in one tidy block: the first is the largest and the rest sit beside or under it. Cloudinary cuts each photo to the shape of its tile |
 | Skeleton | Soft grey blocks in the outline of content that is on its way, beside a message for screen readers. Used by the dashboard while a page is fetched |
 | Page header | Breadcrumbs, H1 and an optional introduction, on the brand green |
 | Prose | Styles for rendered Markdown: headings, lists, links, tables, quotes |

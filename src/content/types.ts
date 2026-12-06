@@ -119,7 +119,8 @@ export type AboutEvent = {
   title: string;
   /** The place, and a line about the event. */
   detail?: string;
-  image?: Img;
+  /** Up to four photos of the event. The first is shown largest. */
+  photos?: Img[];
 };
 
 /** A role in the leadership structure, and what it does. */

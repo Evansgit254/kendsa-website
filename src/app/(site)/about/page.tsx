@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, CardNumber } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
+import { PhotoGrid } from "@/components/ui/photo-grid";
 import { Prose } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
 import { SiteImage } from "@/components/ui/site-image";
@@ -200,15 +201,7 @@ export default async function AboutPage() {
                         {event.detail}
                       </p>
                     )}
-                    {event.image && (
-                      <SiteImage
-                        image={event.image}
-                        width={1200}
-                        height={675}
-                        sizes="(min-width: 768px) 576px, 100vw"
-                        className="mt-4 aspect-video w-full max-w-xl rounded-xl object-cover"
-                      />
-                    )}
+                    <PhotoGrid photos={event.photos ?? []} className="mt-5" />
                   </Card>
                 </li>
               ))}

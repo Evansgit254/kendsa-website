@@ -286,6 +286,7 @@ both before they go on the site.
 - The client shared an album for each of five events (section 5). Evans has the links
 - Evans chooses photos for the hero, image band, values section, About Us page and timeline, uploads them to Cloudinary and supplies the public IDs
 - Prefer the newest photos for the home page
+- On 6 Dec 2026 Evans uploaded four photos of the 3rd conference and four of the 2nd. Each set is on its event's entry in the timeline
 - Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
 - Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
 

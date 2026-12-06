@@ -138,7 +138,28 @@ describe("checkContent", () => {
       "events.0.date": "This is needed.",
       "events.0.title": "This is needed.",
     });
-    expect(result.value.events?.[0]).not.toHaveProperty("image");
+    expect(result.value.events?.[0].photos).toEqual([]);
+  });
+
+  it("takes up to four photos for an event, each with an image", () => {
+    const about = copy(defaultContent.about);
+    const photo = { id: "site/a-photo", alt: "" };
+    about.events = [
+      { date: "2024", title: "An event", photos: [photo, photo, photo, photo] },
+    ];
+    expect(checkContent("about", about).ok).toBe(true);
+
+    about.events[0].photos = [photo, photo, photo, photo, photo];
+    const tooMany = checkContent("about", about);
+    expect(tooMany.ok ? {} : tooMany.errors).toEqual({
+      "events.0.photos": "There are 5 here. The most is 4.",
+    });
+
+    about.events[0].photos = [{ id: "", alt: "" }];
+    const noImage = checkContent("about", about);
+    expect(noImage.ok ? {} : noImage.errors).toEqual({
+      "events.0.photos.0.id": "This is needed.",
+    });
   });
 
   it("allows four values on the home page, and no more", () => {

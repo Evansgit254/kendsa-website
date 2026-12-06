@@ -5,6 +5,7 @@ import { Card, CardNumber, LinkCard } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { IconTile } from "@/components/ui/icon-tile";
 import { Pagination } from "@/components/ui/pagination";
+import { PhotoGrid } from "@/components/ui/photo-grid";
 import { Prose } from "@/components/ui/prose";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StateActions, StateCard } from "@/components/ui/state-card";
@@ -74,6 +75,13 @@ const swatches = [
     fill: "bg-on-brand-muted",
   },
 ];
+
+// Plain shapes stand in for photos here. They are decoration, so they have
+// no description.
+const samplePhotos = ["hero", "band", "values", "map"].map((name) => ({
+  id: `/placeholders/${name}.svg`,
+  alt: "",
+}));
 
 const sampleMarkdown = `A paragraph of body text with a [link](/styleguide), some **bold** and some *italics*.
 
@@ -233,6 +241,10 @@ export function Specimens({ id }: { id: string }) {
             </StateActions>
           </StateCard>
         </div>
+      </Block>
+
+      <Block title="Photo grid">
+        <PhotoGrid photos={samplePhotos} />
       </Block>
 
       <Block title="On its way">

@@ -384,8 +384,8 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
             rows: 2,
             help: "The place, and a line about the event.",
           }),
-          image: image("Photo", {
-            optional: { offValue: "missing", switchLabel: "Show a photo" },
+          photos: list("Photos", "photo", image("Photo"), 4, {
+            help: "Up to four photos of the event. The first is shown largest.",
           }),
         }),
         40,
