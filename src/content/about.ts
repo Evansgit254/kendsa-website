@@ -223,9 +223,10 @@ export const about: About = {
     {
       title: "Treasurer",
       text: "Manages financial planning, records, and reporting to ensure transparency and accountability.",
-      // Evans sent this biography and portrait together on 6 Dec 2026, and
-      // then the name. The text he sent stops in the middle of its last
-      // sentence.
+      // Evans sent this biography in two parts on 6 Dec 2026, the first with
+      // the portrait, and gave the name between them. The first part stops
+      // in the middle of its last sentence. In the second, "kendsa" was in
+      // small letters once, and two points of the list had run together.
       holder: {
         name: "Stephen Arnold Kiplagat",
         note: "Co-Founder, Treasurer, Board Director & Elections Chair",
@@ -242,7 +243,37 @@ Throughout my journey with KENDSA, I have contributed to several key organizatio
 - **Financial Leadership:** Successfully overseeing the financial organization and coordination of three conferences and sponsorships
 - **Financial Planning:** Developing, coordinating and implementing KENDSA’s financial plans and related financial management initiatives.
 - **Governance & Leadership:** Serving as Chairperson of Elections, helping uphold fairness, transparency and democratic processes within the organization.
-- **Board Leadership:** Serving as a Board Director, contributing to strategic decisions, organizational policies and the long-term growth [[TODO: the end of this sentence, which was cut off in the text Evans sent]]`,
+- **Board Leadership:** Serving as a Board Director, contributing to strategic decisions, organizational policies and the long-term growth [[TODO: the end of this sentence, which was cut off in the text Evans sent]]
+
+#### What Do I Value About KENDSA?
+
+What I value most about KENDSA is its ability to unite nutrition students around a common purpose and create an environment where ideas, talent and leadership can flourish. Looking back from where President Omollo and I begun from, we have solely accomplished these.
+
+I value the sense of belonging, teamwork, professional networking, mentorship and opportunities for personal and professional growth that KENDSA creates. I particularly appreciate that it gives students a platform to move beyond the classroom, take responsibility, develop leadership skills and actively contribute to the advancement of nutrition and dietetics.
+
+To me, KENDSA represents more than a student association. It is a community, a family, a platform for transformation and an opportunity to build something meaningful that will benefit present and future generations of nutrition professionals as these were the reasons for its inception by 2 brilliant minds.
+
+#### Why Should Every Nutrition Student Join KENDSA?
+
+Hear me out, every nutrition student should consider joining KENDSA because the journey towards becoming a competent nutrition professional should extend beyond academic qualifications.
+
+KENDSA provides an opportunity to:
+
+- **Build Professional Networks:** Connect with fellow nutrition students, graduates and professionals who share similar interests and career aspirations.
+- **Develop Leadership Skills:** Take up responsibilities, participate in decision-making and discover your leadership potential.
+- **Gain Practical Experience:** Participate in conferences, workshops, community activities and other initiatives that complement classroom learning.
+- **Create Professional Opportunities:** Engage in mentorship, collaborations and networking opportunities that can support future career development.
+- **Amplify Your Voice:** Contribute ideas, raise issues affecting nutrition students and participate in shaping the future of the profession.
+- **Promote Nutrition Advocacy:** Become part of a collective effort to create awareness about nutrition, food security, healthy lifestyles and public health.
+- **Build Lifelong Connections:** Develop friendships, professional relationships and a support system that can extend throughout your career.
+
+I believe that every nutrition student deserves a platform where their voice matters, their potential is nurtured and their contribution makes a difference. KENDSA offers an opportunity to be part of that journey.
+
+#### My Vision for KENDSA
+
+Having laid a solid financial foundation for KENDSA, my vision is to see KENDSA grow into a financially sustainable, transparent, inclusive and influential organization that continues to empower nutrition students, strengthen professional networks and contribute meaningfully to the advancement of nutrition and dietetics.
+
+I believe in building institutions, empowering people and creating a legacy that outlives individual leadership. For me, KENDSA is not just an organization to belong to; it is an organization worth building, serving and growing.`,
       },
     },
     {
@@ -253,9 +284,14 @@ Throughout my journey with KENDSA, I have contributed to several key organizatio
       title: "Secretary – Public Relations & Media Affairs",
       text: "Leads public relations and communications to enhance visibility, engagement, and KENDSA’s public image.",
       // From the document "Elaine_Kagai_KENDSA_Leadership_Bio_Final", which
-      // Evans supplied. No portrait has come with it.
+      // Evans supplied. He uploaded the portrait afterwards, as "secretary".
+      // It is a cut-out with no background of its own.
       holder: {
         name: "Elaine Kagai",
+        image: {
+          id: "file_000000002e40820b8b6e04601eaac09e",
+          alt: draft("Portrait of Elaine Kagai"),
+        },
         bio: `#### Biography
 
 Elaine Kagai is a Foods, Nutrition and Dietetics student at Egerton University and the Secretary for Public Relations and Media Affairs of the Kenya Nutrition and Dietetics Students Association (KENDSA), a position she has held since 2025. Currently serving her second year in the association’s leadership, she is passionate about strategic communication, digital media, creative storytelling and strengthening the visibility of nutrition and dietetics among students and the wider professional community.

@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import type { AboutHolder } from "@/content/types";
+import type { AboutHolder, Img } from "@/content/types";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { Prose } from "./prose";
@@ -17,10 +17,42 @@ type Props = {
 };
 
 /**
- * The person who holds an office, as Stitch drew it: a portrait if there is
- * one, the name, a line under it, and the biography behind "Read biography".
- * The biography opens in place, with no script: there is no profile page and
- * no pop-up. It sits under a rule at the foot of its card.
+ * An office holder's portrait, for the top of their role's card, as Stitch
+ * drew it. Every portrait is the same square, cut around the face. The tint
+ * behind it shows through a portrait with no background of its own. It never
+ * grows past 320px, so it stays a portrait when its card takes the whole row.
+ */
+export function HolderPortrait({
+  image,
+  className,
+}: {
+  image: Img;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cx(
+        "aspect-square w-full max-w-80 overflow-hidden rounded-xl bg-primary/10",
+        className,
+      )}
+    >
+      <SiteImage
+        image={image}
+        width={640}
+        height={640}
+        sizes="(min-width: 768px) 320px, 90vw"
+        className="size-full object-cover"
+      />
+    </div>
+  );
+}
+
+/**
+ * The person who holds an office, as Stitch drew it: the name, a line under
+ * it, and the biography behind "Read biography". The biography opens in
+ * place, with no script: there is no profile page and no pop-up. It sits
+ * under a rule at the foot of its card. The portrait is separate, at the top
+ * of the card: see HolderPortrait.
  */
 export function OfficeHolder({ holder, className }: Props) {
   const note = holder.note?.trim();
@@ -28,23 +60,10 @@ export function OfficeHolder({ holder, className }: Props) {
 
   return (
     <div className={cx("border-t border-border pt-5", className)}>
-      <div className="flex items-center gap-4">
-        {holder.image && (
-          <SiteImage
-            image={holder.image}
-            width={160}
-            height={160}
-            sizes="64px"
-            className="size-16 shrink-0 rounded-xl object-cover"
-          />
-        )}
-        <div className="min-w-0">
-          <p className="font-display text-lg leading-snug font-bold break-words">
-            {holder.name}
-          </p>
-          {note && <p className="mt-0.5 text-sm text-text-muted">{note}</p>}
-        </div>
-      </div>
+      <p className="font-display text-lg leading-snug font-bold break-words">
+        {holder.name}
+      </p>
+      {note && <p className="mt-1 text-sm text-text-muted">{note}</p>}
 
       {bio && (
         <details className="group mt-4">

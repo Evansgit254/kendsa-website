@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, CardNumber } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import {
+  HolderPortrait,
   OfficeHolder,
   widensWhenBiographyOpen,
 } from "@/components/ui/office-holder";
@@ -219,20 +220,27 @@ export default async function AboutPage() {
             <h2 id="leadership-title" className="text-h2">
               {ui.leadershipStructure}
             </h2>
-            <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {/* Each card is as tall as its own content: one with a portrait
+                is much taller than one without. */}
+            <ul className="mt-10 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {roles.map((role) => (
                 <li
                   key={role.title}
                   className={cx(role.holder && widensWhenBiographyOpen)}
                 >
-                  <Card className="flex h-full flex-col shadow-card">
+                  <Card className="shadow-card">
+                    {/* A holder shows only once they have agreed to be named.
+                        The portrait comes first, above the role. */}
+                    {role.holder?.image && (
+                      <HolderPortrait
+                        image={role.holder.image}
+                        className="mb-5"
+                      />
+                    )}
                     <h3 className="text-h3">{role.title}</h3>
                     <p className="mt-2 text-text-muted">{role.text}</p>
-                    {/* A holder shows only once they have agreed to be named. */}
                     {role.holder && (
-                      <div className="mt-auto pt-6">
-                        <OfficeHolder holder={role.holder} />
-                      </div>
+                      <OfficeHolder holder={role.holder} className="mt-6" />
                     )}
                   </Card>
                 </li>

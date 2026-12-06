@@ -34,9 +34,17 @@ test.describe("About Us", () => {
       const card = roles.filter({ hasText: role.text });
       await expect(card).toContainText(role.holder?.name ?? "");
       if (role.holder?.image) {
-        await expect(
-          card.getByRole("img", { name: role.holder.image.alt, exact: true }),
-        ).toBeVisible();
+        // The portrait is at the top of the card, above the role's title.
+        const portrait = card.getByRole("img", {
+          name: role.holder.image.alt,
+          exact: true,
+        });
+        await expect(portrait).toBeVisible();
+        const top = (await portrait.boundingBox())?.y ?? 0;
+        const title = await card
+          .getByRole("heading", { level: 3 })
+          .boundingBox();
+        expect(top).toBeLessThan(title?.y ?? 0);
       }
 
       // Closed at first. Opening it shows the words and widens the card.

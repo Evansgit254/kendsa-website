@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  HolderPortrait,
   OfficeHolder,
   widensWhenBiographyOpen,
 } from "@/components/ui/office-holder";
@@ -26,14 +27,14 @@ describe("OfficeHolder", () => {
     expect(html).not.toContain("<details");
   });
 
-  it("shows the portrait and the line under the name", () => {
+  it("shows the line under the name, and leaves the portrait to the card", () => {
     const html = render({
       name: "An Example Person",
       note: "Chair of an example committee",
       image: { id: "people/example", alt: "Portrait of An Example Person" },
     });
-    expect(html).toContain('aria-label="Portrait of An Example Person"');
     expect(html).toContain("Chair of an example committee");
+    expect(html).not.toContain('role="img"');
   });
 
   it("keeps the biography closed until it is asked for", () => {
@@ -62,5 +63,21 @@ describe("OfficeHolder", () => {
 
   it("names the class that widens a card while its biography is open", () => {
     expect(widensWhenBiographyOpen).toBe("has-[details[open]]:col-span-full");
+  });
+});
+
+describe("HolderPortrait", () => {
+  it("is a square that carries the portrait's description", () => {
+    vi.stubEnv("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME", "");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const html = renderToStaticMarkup(
+      <HolderPortrait
+        image={{ id: "people/example", alt: "Portrait of An Example Person" }}
+      />,
+    );
+    expect(html).toContain('aria-label="Portrait of An Example Person"');
+    expect(html).toContain("aspect-square");
+    // It stays a portrait when its card takes the whole row.
+    expect(html).toContain("max-w-80");
   });
 });
