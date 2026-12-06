@@ -150,6 +150,42 @@ export const about: About = {
       ],
     },
     {
+      // Evans named this event on 6 Dec 2026 and uploaded its photos. It is
+      // KNDI's conference, not KENDSA's. He gave no date, so the date is still
+      // to come. The entry sits here because the photos' file names are dated
+      // 11 and 14 November 2026.
+      date: "[[TODO: the dates of this conference]]",
+      title:
+        "6th International Nutrition and Dietetics Scientific Conference (KNDI)",
+      detail: "Kisii University",
+      photos: [
+        {
+          id: "IMG-20261114-WA0311_2.jpg.jpg",
+          alt: draft(
+            "Six people wearing name badges, standing in a row in front of a conference banner",
+          ),
+        },
+        {
+          id: "IMG-20261111-WA0121.jpg.jpg",
+          alt: draft(
+            "Three people smiling through a large photo frame of the Journal of Nutrition and Dietetics",
+          ),
+        },
+        {
+          id: "IMG-20261111-WA0112_1.jpg.jpg",
+          alt: draft(
+            "Three people wearing yellow lanyards, close together for a selfie outside a building",
+          ),
+        },
+        {
+          id: "IMG-20261111-WA0153.jpg.jpg",
+          alt: draft(
+            "Three people standing in a corridor, holding a large photo frame around themselves",
+          ),
+        },
+      ],
+    },
+    {
       date: "3–4 Mar 2027",
       title:
         "4th Annual KENDSA Scientific Food and Nutrition Conference & Awards",

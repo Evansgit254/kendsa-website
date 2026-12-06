@@ -29,7 +29,7 @@ test.describe("About Us", () => {
     const history = main.locator("#history");
     // The timeline's own entries. An entry's photos are a list inside it.
     const entries = history.locator("ol > li");
-    await expect(entries).toHaveCount(12);
+    await expect(entries).toHaveCount(13);
     await expect(entries.first()).toContainText("KENDSA launched");
 
     // Each event's photos sit in its own entry, and each has a description.

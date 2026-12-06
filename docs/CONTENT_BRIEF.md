@@ -22,6 +22,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | HIST | A message listing the themes and sub-themes of the first three conferences | 3 Dec 2026 |
 | D26 | Presentation "KENDSA 2026 Conference Presentation", 23 slides | 3 Dec 2026 |
 | P25 | Presentation "KENDSA Strategic Plans 2025", 31 slides. Its title slide is dated 7 March 2025 | 3 Dec 2026 |
+| EV | Evans's own word, with photos he uploaded to Cloudinary | 6 Dec 2026 |
 
 A reference such as "D26 s3" means slide 3 of that presentation.
 
@@ -221,6 +222,7 @@ Facts for each entry:
 | 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album | ALB, HIST |
 | 21 November 2025 | Food & Nutrition Symposium | Panafric Hotel, Nairobi. Photo album | ALB |
 | 6 and 7 March 2026 | 3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting | Kenyatta University. Photo album | ALB, HIST |
+| Not given yet | 6th International Nutrition and Dietetics Scientific Conference (KNDI) | Kisii University. KNDI's conference, not KENDSA's. Four photos. The date is a placeholder on the page | EV |
 | 3 and 4 March 2027 | 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards | Kisii University. Upcoming | POST |
 
 Left out until confirmed:
@@ -287,6 +289,7 @@ both before they go on the site.
 - Evans chooses photos for the hero, image band, values section, About Us page and timeline, uploads them to Cloudinary and supplies the public IDs
 - Prefer the newest photos for the home page
 - On 6 Dec 2026 Evans uploaded four photos of the 3rd conference and four of the 2nd. Each set is on its event's entry in the timeline
+- On the same day he uploaded four photos of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University. They are on a new entry in the timeline. KNDI's banners and the photo frame of its journal are in the pictures, as part of the scene
 - Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
 - Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
 
@@ -328,6 +331,7 @@ separate piece of work with its own quotation.
 13. Current figures for chapters, leaders and webinars
 14. Permission to publish the photos, and any photographer credit. **Answered on 5 Dec 2026, by Evans: the client permits the photos to be published.** Still open: whether a photographer is to be credited
 15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
+16. The dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it (section 5). The photos' file names are dated 11 and 14 November 2026
 
 ## 12. Changes to the spec
 
