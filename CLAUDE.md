@@ -20,6 +20,7 @@ The scope was fixed by a signed proposal (version 1.1, 30 November 2026) and is 
 | `docs/kendsa-logo.png` | The client's logo: 1024px, transparent background. Phase 2 copies it into `public/brand/`. |
 | `docs/CONTENT_BRIEF.md` | The client's own material, mapped onto the content files: its wording, what is still a draft, what to confirm, and what must not go on the site. Read it before changing `src/content/`. |
 | `docs/client-material/` | Posters the client supplied. They are the attachments for the notices in spec section 7.2. |
+| `docs/client-private/` | Documents from the client that are sources for the content but are not public: profiles, the certificate of registration, KNDI's letter. Gitignored, because the GitHub repository is public. |
 | `docs/reference/` | Screenshots of the reference site, for layout study only. Gitignored. |
 | `node_modules/next/dist/docs/` | Next.js docs matching the installed version. Read before writing Next.js code. |
 
@@ -110,7 +111,7 @@ docs/                    spec, build plan, client guide
 - Type bank, M-Pesa or other payment details into code, content files or docs. They come only from the client's own text, entered by Evans.
 - Build anything on the "Not included" list in spec section 3.2: forms for visitors, payments, registration, licence renewal, practitioner look-up, newsletter, extra pages. If a task seems to need one, stop and ask. The admin dashboard and its sign-in were added on 1 December 2026 (spec section 15). Do not add public sign-up, roles or file upload to it without asking.
 - Put a real key, password or connection string anywhere except `.env.local`. That includes commits, log lines and chat messages. `.env.example` holds names only.
-- Commit `.env*` files other than `.env.example`, or anything in `docs/reference/`.
+- Commit `.env*` files other than `.env.example`, or anything in `docs/reference/` or `docs/client-private/`. The GitHub repository is public.
 - Add a UI kit, CMS, ORM or auth library. Add any other dependency only when the spec needs it, and say why in the commit message.
 - Run `db:seed`, delete rows, or change the production database or Vercel settings unless Evans says so in that session.
 - Force-push or rewrite history on `main`.

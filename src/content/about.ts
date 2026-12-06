@@ -78,6 +78,24 @@ export const about: About = {
       title: "Inspiring the Next Generation",
       detail: "A week-long interactive session of webinars",
     },
+    // The next two entries are from official documents Evans supplied on
+    // 6 Dec 2026: KNDI's letter to the Registrar of Societies, and the
+    // certificate of registration. Their dates and the registration number
+    // are the documents'. The wording is a draft.
+    {
+      date: "10 Jul 2024",
+      title: draft("KNDI’s letter of no objection"),
+      detail: draft(
+        "KNDI wrote to the Registrar of Societies that it had no objection to the registration of KENDSA",
+      ),
+    },
+    {
+      date: "7 Nov 2024",
+      title: draft("Registered under the Societies Act"),
+      detail: draft(
+        "Certificate of registration from the Registrar of Societies. Registration number SOCA-AKTYOWB",
+      ),
+    },
     {
       date: "7 Dec 2024",
       title: "1st Annual KENDSA Gala Dinner",

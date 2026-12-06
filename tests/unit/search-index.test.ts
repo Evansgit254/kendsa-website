@@ -118,6 +118,8 @@ describe("searchPages", () => {
     expect(hrefs("Elaine Kagai")).toContain("/about");
     expect(hrefs("Kiplagat")).toContain("/about");
     expect(hrefs("George Omollo")).toContain("/about");
+    // The registration, from the certificate.
+    expect(hrefs("SOCA-AKTYOWB")).toContain("/about");
     expect(hrefs("EUNADSA")).toContain("/about");
     expect(hrefs("1,000 days")).toContain("/about");
     expect(hrefs("Hawassa")).toContain("/about");
