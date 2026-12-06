@@ -163,7 +163,7 @@ Facts for each entry:
 **Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. On 6 Dec 2026 Evans supplied the biographies of two of them, which is taken as their agreement to be named:
 
 - Secretary, Public Relations and Media Affairs: Elaine Kagai. Her biography is the document `Elaine_Kagai_KENDSA_Leadership_Bio_Final`, used word for word, with its headings in sentence case. No portrait came with it
-- Treasurer: a biography in the first person, pasted by Evans with a portrait (`WhatsApp_Image_2026-12-06_at_13.56.35` in Cloudinary) and **no name**. Its heading line, "Co-Founder, Treasurer, Board Director & Elections Chair – KENDSA", is the line under the name, without "– KENDSA". The text stops in the middle of its last sentence. The name and the end of that sentence are placeholders on the page
+- Treasurer: Stephen Arnold Kiplagat. A biography in the first person, pasted by Evans with a portrait (`WhatsApp_Image_2026-12-06_at_13.56.35` in Cloudinary). Evans gave the name afterwards, the same day. Its heading line, "Co-Founder, Treasurer, Board Director & Elections Chair – KENDSA", is the line under the name, without "– KENDSA". The text stops in the middle of its last sentence. The end of that sentence is a placeholder on the page
 
 | Role | What it does |
 | - | - |
@@ -325,7 +325,7 @@ separate piece of work with its own quotation.
 2. Whether there is an office address to show. **Answered on 5 Dec 2026, by Evans: there is no physical office.** The Contact Us page shows email, phone and social media only. Still open: whether there is a postal address
 3. Whether KNDI knows that the students' site follows the layout of its own site
 4. The label "What We Do" in place of "Services"
-5. Whether to name the current office holders and show their photos. **Answered in part on 6 Dec 2026, by Evans supplying two biographies** (section 4). Still open: the Treasurer's name, the end of the Treasurer's biography, a portrait of the Secretary for Public Relations and Media Affairs, and the other four office holders
+5. Whether to name the current office holders and show their photos. **Answered in part on 6 Dec 2026, by Evans supplying two biographies** (section 4). Still open: the end of the Treasurer's biography, a portrait of the Secretary for Public Relations and Media Affairs, and the other four office holders
 6. The current list of standing committees
 7. Whether each partner is still current
 8. Whether the mentorship programme has started

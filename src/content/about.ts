@@ -223,14 +223,15 @@ export const about: About = {
     {
       title: "Treasurer",
       text: "Manages financial planning, records, and reporting to ensure transparency and accountability.",
-      // Evans sent this biography and portrait together, with no name. The
-      // text he sent stops in the middle of its last sentence.
+      // Evans sent this biography and portrait together on 6 Dec 2026, and
+      // then the name. The text he sent stops in the middle of its last
+      // sentence.
       holder: {
-        name: "[[TODO: the Treasurer’s name]]",
+        name: "Stephen Arnold Kiplagat",
         note: "Co-Founder, Treasurer, Board Director & Elections Chair",
         image: {
           id: "WhatsApp_Image_2026-12-06_at_13.56.35",
-          alt: draft("Portrait of the Treasurer"),
+          alt: draft("Portrait of Stephen Arnold Kiplagat"),
         },
         bio: `I am a Co-Founder and Treasurer of KENDSA, committed to building a strong, transparent, accountable and impactful organization. Through my leadership and dedication, I have played an active role in shaping KENDSA’s financial management, governance and institutional development.
 
