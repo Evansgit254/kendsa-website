@@ -51,6 +51,16 @@ export const about: About = {
       title: "1st (Inaugural) Annual KENDSA Scientific Conference",
       detail:
         "University of Nairobi, Upper Kabete Campus. Over 1,086 participants (886 in-person, 200 virtual)",
+      // Uploaded by Evans on 6 Dec 2026, who said it is of this conference.
+      // The file is small, 848px wide.
+      photos: [
+        {
+          id: "IMG_3304.jpg.jpg",
+          alt: draft(
+            "Three people wearing name badges, standing side by side in front of a lectern",
+          ),
+        },
+      ],
     },
     {
       date: "Mar 2024",

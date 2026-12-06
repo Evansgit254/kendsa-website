@@ -289,6 +289,7 @@ both before they go on the site.
 - Evans chooses photos for the hero, image band, values section, About Us page and timeline, uploads them to Cloudinary and supplies the public IDs
 - Prefer the newest photos for the home page
 - On 6 Dec 2026 Evans uploaded four photos of the 3rd conference and four of the 2nd. Each set is on its event's entry in the timeline
+- On the same day he uploaded one photo of the 1st conference, `IMG_3304`. It is 848px wide, so a larger copy would look sharper. Its file number and its stage match the photos he gave for the 2nd conference: Evans to confirm which conference it shows
 - On the same day he uploaded four photos of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University. They are on a new entry in the timeline. KNDI's banners and the photo frame of its journal are in the pictures, as part of the scene
 - Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
 - Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
