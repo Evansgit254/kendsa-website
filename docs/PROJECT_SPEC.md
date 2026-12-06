@@ -663,7 +663,7 @@ database, or says that Claude may.
 - Title: Registration details: 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027
 - Slug: `conference-registration-2027`
 - Summary: Registration fees for the conference at Kisii University on 3 and 4 March 2027. The early bird deadline is 28 December 2026.
-- Attachment: `docs/client-material/registration-details-poster.jpg`, labelled "Registration details poster". Evans uploads it to Cloudinary
+- Attachment: `docs/client-material/registration-details-poster.jpg`, labelled "Registration details poster". Evans uploaded it to Cloudinary on 6 December 2026 as `prices`
 - Body:
 
 ```markdown
