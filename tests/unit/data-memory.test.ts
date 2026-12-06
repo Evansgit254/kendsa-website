@@ -18,7 +18,11 @@ const source = createMemorySource(
 
 describe("sample data", () => {
   it("marks every row that is not from the client as a sample", () => {
-    const real = ["conference-theme-2027", "call-for-abstracts-2027"];
+    const real = [
+      "conference-theme-2027",
+      "call-for-abstracts-2027",
+      "conference-registration-2027",
+    ];
     for (const row of sampleNotices) {
       if (!real.includes(row.slug))
         expect(row.title).toMatch(/^Sample notice:/);
@@ -37,19 +41,19 @@ describe("sample data", () => {
 });
 
 describe("notices from the sample data", () => {
-  it("lists the call for abstracts first, then the theme", async () => {
+  it("lists the registration details first, then the call for abstracts, then the theme", async () => {
     const latest = await source.latestNotices(3);
     expect(latest.map((notice) => notice.slug)).toEqual([
+      "conference-registration-2027",
       "call-for-abstracts-2027",
       "conference-theme-2027",
-      "sample-office-closure-dates",
     ]);
   });
 
   it("never shows an unpublished or future-dated notice", async () => {
     const { items, total } = await source.noticesPage(1, 100);
     const slugs = items.map((notice) => notice.slug);
-    expect(total).toBe(13);
+    expect(total).toBe(14);
     expect(slugs).not.toContain("sample-unpublished-notice");
     expect(slugs).not.toContain("sample-future-notice");
     expect(await source.noticeBySlug("sample-unpublished-notice")).toBeNull();
@@ -73,9 +77,9 @@ describe("notices from the sample data", () => {
     const second = await source.noticesPage(2, 10);
     const third = await source.noticesPage(3, 10);
     expect(first.items).toHaveLength(10);
-    expect(second.items).toHaveLength(3);
+    expect(second.items).toHaveLength(4);
     expect(third.items).toHaveLength(0);
-    expect(second.total).toBe(13);
+    expect(second.total).toBe(14);
   });
 
   it("uses the summary as the excerpt, or the start of the body", async () => {
@@ -93,9 +97,13 @@ describe("notices from the sample data", () => {
   });
 
   it("gives a notice its neighbours in time", async () => {
-    const newest = await source.noticeBySlug("call-for-abstracts-2027");
+    const newest = await source.noticeBySlug("conference-registration-2027");
     expect(newest?.next).toBeNull();
-    expect(newest?.previous?.slug).toBe("conference-theme-2027");
+    expect(newest?.previous?.slug).toBe("call-for-abstracts-2027");
+
+    const call = await source.noticeBySlug("call-for-abstracts-2027");
+    expect(call?.next?.slug).toBe("conference-registration-2027");
+    expect(call?.previous?.slug).toBe("conference-theme-2027");
 
     const theme = await source.noticeBySlug("conference-theme-2027");
     expect(theme?.next?.slug).toBe("call-for-abstracts-2027");
@@ -111,7 +119,7 @@ describe("notices from the sample data", () => {
 
   it("lists every visible slug for the sitemap", async () => {
     const slugs = await source.allNoticeSlugs();
-    expect(slugs).toHaveLength(13);
+    expect(slugs).toHaveLength(14);
     expect(slugs[0].updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 });

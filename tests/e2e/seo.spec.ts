@@ -158,7 +158,7 @@ test.describe("sitemap", () => {
       expect(urls).toContain(`${baseURL}${path}`);
     }
     expect(urls).toContain(`${baseURL}/news/call-for-abstracts-2027`);
-    expect(urls).toHaveLength(6 + 13);
+    expect(urls).toHaveLength(6 + 14);
 
     const all = urls.join("\n");
     expect(all).not.toContain("/search");

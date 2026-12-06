@@ -384,8 +384,8 @@ describe("downloads in the dashboard", () => {
 
   it("counts what is on the website and what is hidden", async () => {
     expect(await store().counts()).toEqual({
-      // The two conference notices from migration 002.
-      noticesPublished: 2,
+      // The three conference notices from migrations 002 and 005.
+      noticesPublished: 3,
       noticesHidden: 0,
       downloadsPublished: 0,
       downloadsHidden: 0,

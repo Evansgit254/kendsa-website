@@ -3,7 +3,8 @@
 //
 //   node scripts/make-seed.mjs
 //
-// The two real conference notices are left out: they go in with migration 002.
+// The three real conference notices are left out: they go in with migrations
+// 002 and 005.
 
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,11 @@ import {
   sampleNotices,
 } from "../db/sample-data.ts";
 
-const realSlugs = ["conference-theme-2027", "call-for-abstracts-2027"];
+const realSlugs = [
+  "conference-theme-2027",
+  "call-for-abstracts-2027",
+  "conference-registration-2027",
+];
 
 const text = (value) =>
   value === null || value === undefined

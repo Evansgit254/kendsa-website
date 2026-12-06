@@ -13,12 +13,12 @@ test.describe("notices list", () => {
     await expect(rows).toHaveCount(10);
 
     const first = rows.first();
-    await expect(first.locator("time")).toHaveText("1 Dec 2026");
+    await expect(first.locator("time")).toHaveText("5 Dec 2026");
     await expect(first).toContainText("Conference");
     await expect(
       first.getByRole("heading", { level: 2 }).getByRole("link"),
-    ).toHaveAttribute("href", "/news/call-for-abstracts-2027");
-    await expect(first).toContainText("Abstracts are invited");
+    ).toHaveAttribute("href", "/news/conference-registration-2027");
+    await expect(first).toContainText("Registration fees for the conference");
   });
 
   test("never lists an unpublished or future-dated notice", async ({
@@ -45,7 +45,7 @@ test.describe("notices list", () => {
 
     await pagination.getByRole("link", { name: /Next/ }).click();
     await expect(page).toHaveURL(/\/news\/page\/2$/);
-    await expect(noticeRows(page)).toHaveCount(3);
+    await expect(noticeRows(page)).toHaveCount(4);
     await expect(page.getByText("Page 2 of 2")).toBeVisible();
     await expect(pagination.getByRole("link", { name: /Next/ })).toHaveCount(0);
 
@@ -112,6 +112,41 @@ test.describe("a notice", () => {
     );
   });
 
+  test("lists the registration fees for each period, and no payment details", async ({
+    page,
+  }) => {
+    await page.goto("/news/conference-registration-2027");
+    await expect(
+      page.getByRole("heading", { level: 1, name: /^Registration details/ }),
+    ).toBeVisible();
+
+    const body = page.locator(".prose");
+    // One list for each period, under a heading that gives its deadline.
+    await expect(body.getByRole("heading", { level: 3 })).toHaveText([
+      "Early bird, deadline 28 December 2026",
+      "Late bird, deadline 2 March 2027",
+      "Onsite",
+    ]);
+    await expect(body).toContainText(
+      "Student: KES 1,200 without accommodation, KES 1,800 with accommodation",
+    );
+    await expect(body).toContainText(
+      "Professional: KES 3,500 without accommodation, KES 6,000 with accommodation",
+    );
+    // Three periods, and three kinds of registration in each.
+    await expect(
+      body.getByRole("listitem").filter({ hasText: "with accommodation" }),
+    ).toHaveCount(9);
+
+    // The payment details stay on the poster: no account number is typed.
+    await expect(body).toContainText(
+      "The payment details are on the registration poster.",
+    );
+    expect(
+      (await body.innerText()).replace(/\+254 733 973 038/g, ""),
+    ).not.toMatch(/\d{5,}/);
+  });
+
   test("links to its neighbours in time", async ({ page }) => {
     await page.goto("/news/conference-theme-2027");
     const more = page.getByRole("navigation", { name: "More notices" });
@@ -123,7 +158,7 @@ test.describe("a notice", () => {
     ).toHaveAttribute("href", "/news/sample-office-closure-dates");
 
     // The newest notice has nothing newer.
-    await page.goto("/news/call-for-abstracts-2027");
+    await page.goto("/news/conference-registration-2027");
     await expect(more.getByRole("link", { name: /Newer notice/ })).toHaveCount(
       0,
     );

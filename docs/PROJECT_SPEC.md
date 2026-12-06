@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.7, 6 December 2026. An event in the history timeline takes up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.8, 6 December 2026. Adds the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -498,8 +498,9 @@ what must not go on the site and the questions still open with the client. Anyth
 
 ### 7.2 The 2027 conference
 
-The client has announced its 2027 conference twice: first the theme, then a call for abstracts.
-Each announcement is a poster with a short text. They are the first real content for the site. The
+The client has announced its 2027 conference three times: first the theme, then a call for
+abstracts, then the registration details. The first two are a poster with a short text each, and
+the third, of 6 December 2026, is a poster alone. They are the first real content for the site. The
 poster files are in `docs/client-material/`. The facts:
 
 | | |
@@ -514,6 +515,9 @@ poster files are in `docs/client-material/`. The facts:
 | Abstract submission fee | Students KES 200, professionals KES 1,000 |
 | Condition | Every abstract must come with proof of payment: an M-Pesa or Equity Bank confirmation message |
 | Enquiries and submissions | `kendsaofficial@gmail.com`, 0733 973 038, and Instagram `@KENDSA` |
+| Registration deadlines | Early bird 28 December 2026, late bird 2 March 2027, then onsite |
+| Registration fees | Set by deadline, by accommodation and by who registers: student, recent graduate or professional. The fees are in notice 3 |
+| Registration payment | By M-Pesa. The details are on the registration poster |
 
 Sub-themes, in the poster's wording:
 
@@ -646,6 +650,63 @@ Research. Innovate. Transform.
 The sentence "Payment details are on the conference poster" was added for the website and is not
 in the client's text.
 
+**Notice 3: the registration details.** Added on 6 December 2026 from the client's poster, which
+Evans supplied without a text. Every date and fee is the poster's. The opening sentence, the
+headings and the sentences under "Payment" were written for the website. The poster's table is
+three short lists here, one for each period, so that every fee shows on a phone: a table with a
+column for each fee is wider than a 360px screen. The poster calls its three
+periods "Early Bird", "Late Bird" and "Onsite Bird", and the notice says "Onsite" for the third.
+`db/migrations/005_registration_notice.sql` adds it, published and in the category "Conference",
+dated the moment the migration runs, so it lists first. Evans runs the migration on the live
+database, or says that Claude may.
+
+- Title: Registration details: 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027
+- Slug: `conference-registration-2027`
+- Summary: Registration fees for the conference at Kisii University on 3 and 4 March 2027. The early bird deadline is 28 December 2026.
+- Attachment: `docs/client-material/registration-details-poster.jpg`, labelled "Registration details poster". Evans uploads it to Cloudinary
+- Body:
+
+```markdown
+These are the registration details for the 4th Annual KENDSA Scientific Food and Nutrition
+Conference & Awards 2027. The theme of the conference is:
+
+> Nutrition in Transition: Advancing Climate-Resilient Food Systems, Precision Therapeutics,
+> Sustainable Financing, and Future-Ready Practice
+
+- **Venue:** Kisii University
+- **Conference:** 3 and 4 March 2027
+
+## Registration fees
+
+### Early bird, deadline 28 December 2026
+
+- **Student:** KES 1,200 without accommodation, KES 1,800 with accommodation
+- **Recent graduate:** KES 1,500 without accommodation, KES 2,500 with accommodation
+- **Professional:** KES 2,500 without accommodation, KES 5,000 with accommodation
+
+### Late bird, deadline 2 March 2027
+
+- **Student:** KES 1,500 without accommodation, KES 2,100 with accommodation
+- **Recent graduate:** KES 1,800 without accommodation, KES 2,800 with accommodation
+- **Professional:** KES 3,000 without accommodation, KES 5,500 with accommodation
+
+### Onsite
+
+- **Student:** KES 1,800 without accommodation, KES 2,400 with accommodation
+- **Recent graduate:** KES 2,100 without accommodation, KES 3,000 with accommodation
+- **Professional:** KES 3,500 without accommodation, KES 6,000 with accommodation
+
+## Payment
+
+Payment is by M-Pesa. The payment details are on the registration poster.
+
+## Enquiries
+
+- Email: kendsaofficial@gmail.com
+- Phone: +254 733 973 038
+- Instagram: @KENDSA
+```
+
 **The home page.** Until the client says otherwise, `home.callout` is:
 
 - Heading: Call for abstracts is now open
@@ -655,8 +716,9 @@ in the client's text.
 After 30 January 2027 that callout is out of date. Evans decides with the client whether it then
 points to information about the conference or is hidden.
 
-**Payment details.** The call for abstracts poster carries the M-Pesa and bank details for the fee.
-The announcement text does not, so the notice sends readers to the poster. Do not type those details into code,
+**Payment details.** The call for abstracts poster carries the M-Pesa and bank details for the fee,
+and the registration poster carries the M-Pesa details for registration. The notices do not, so
+each sends readers to its poster. Do not type those details into code,
 content files or these docs, because a mistyped account number sends people's money to the wrong
 place.
 

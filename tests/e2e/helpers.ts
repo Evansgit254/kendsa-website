@@ -17,6 +17,7 @@ export const staticRoutes = [
 export const noticeRoutes = [
   "/news/page/2",
   "/news/call-for-abstracts-2027",
+  "/news/conference-registration-2027",
   "/news/sample-notice-with-a-table",
   "/news/sample-notice-with-a-long-title",
   "/news/sample-event-notice",

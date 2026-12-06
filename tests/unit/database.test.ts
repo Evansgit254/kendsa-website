@@ -61,6 +61,7 @@ describe("migrations", () => {
       "002_conference_notices.sql",
       "003_admin.sql",
       "004_admin_usernames.sql",
+      "005_registration_notice.sql",
     ]);
   });
 
@@ -77,9 +78,10 @@ describe("migrations", () => {
       "002_conference_notices.sql",
       "003_admin.sql",
       "004_admin_usernames.sql",
+      "005_registration_notice.sql",
     ]);
     expect(second).toEqual([]);
-    expect(log).toHaveLength(4);
+    expect(log).toHaveLength(5);
     const recorded = await db.query(
       "select name from schema_migrations order by name",
       [],
@@ -109,8 +111,8 @@ describe("migrations", () => {
   });
 });
 
-describe("the conference notices in migration 002", () => {
-  it("match spec section 7.2, are published, and list the call first", async () => {
+describe("the conference notices in migrations 002 and 005", () => {
+  it("match spec section 7.2, are published, and list the newest first", async () => {
     const { db, sql } = open();
     await applyMigrations(db, migrationsDir, () => {});
 
@@ -118,6 +120,7 @@ describe("the conference notices in migration 002", () => {
       select slug, title, category, summary, body, is_published
       from notices order by published_at desc`;
     expect(rows.map((row) => row.slug)).toEqual([
+      "conference-registration-2027",
       "call-for-abstracts-2027",
       "conference-theme-2027",
     ]);
@@ -132,13 +135,15 @@ describe("the conference notices in migration 002", () => {
   });
 
   it("do not contain payment details", () => {
-    const text = readFileSync(
-      join(migrationsDir, "002_conference_notices.sql"),
-      "utf8",
-    );
-    // An account, paybill or till number would be a run of five or more digits.
-    expect(text.replace(/0733 973 038/g, "")).not.toMatch(/\d{5,}/);
-    expect(text.toLowerCase()).not.toContain("paybill");
+    for (const file of [
+      "002_conference_notices.sql",
+      "005_registration_notice.sql",
+    ]) {
+      const text = readFileSync(join(migrationsDir, file), "utf8");
+      // An account, paybill or till number would be a run of five or more digits.
+      expect(text.replace(/0733 973 038/g, "")).not.toMatch(/\d{5,}/);
+      expect(text.toLowerCase()).not.toContain("paybill");
+    }
   });
 });
 
@@ -233,9 +238,13 @@ describe("the database queries give the same answers as the sample data", () => 
     await db.exec(seed);
     // Running the seed twice must add nothing.
     await db.exec(seed);
-    // The migration dates the two real notices "now". Give them the sample
+    // The migrations date the three real notices "now". Give them the sample
     // data's dates, so that the two sources can be compared exactly.
-    for (const slug of ["conference-theme-2027", "call-for-abstracts-2027"]) {
+    for (const slug of [
+      "conference-theme-2027",
+      "call-for-abstracts-2027",
+      "conference-registration-2027",
+    ]) {
       const sample = sampleNotices.find((row) => row.slug === slug);
       await sql`update notices set published_at = ${sample?.published_at} where slug = ${slug}`;
     }

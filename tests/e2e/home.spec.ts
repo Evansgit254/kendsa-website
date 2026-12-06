@@ -106,7 +106,7 @@ test.describe("home page", () => {
     const cards = notices.getByRole("listitem");
     await expect(cards).toHaveCount(3);
     await expect(cards.first()).toContainText("Latest");
-    await expect(cards.first()).toContainText("Call for abstracts");
+    await expect(cards.first()).toContainText("Registration details");
     await expect(cards.nth(1)).not.toContainText("Latest");
 
     // Each "Read notice" link carries its notice's title for screen readers.

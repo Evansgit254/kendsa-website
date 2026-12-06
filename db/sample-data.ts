@@ -100,6 +100,45 @@ Don't just attend the conversation. Contribute to it!
 
 Research. Innovate. Transform.`;
 
+const conferenceRegistrationBody = `These are the registration details for the 4th Annual KENDSA Scientific Food and Nutrition
+Conference & Awards 2027. The theme of the conference is:
+
+> Nutrition in Transition: Advancing Climate-Resilient Food Systems, Precision Therapeutics,
+> Sustainable Financing, and Future-Ready Practice
+
+- **Venue:** Kisii University
+- **Conference:** 3 and 4 March 2027
+
+## Registration fees
+
+### Early bird, deadline 28 December 2026
+
+- **Student:** KES 1,200 without accommodation, KES 1,800 with accommodation
+- **Recent graduate:** KES 1,500 without accommodation, KES 2,500 with accommodation
+- **Professional:** KES 2,500 without accommodation, KES 5,000 with accommodation
+
+### Late bird, deadline 2 March 2027
+
+- **Student:** KES 1,500 without accommodation, KES 2,100 with accommodation
+- **Recent graduate:** KES 1,800 without accommodation, KES 2,800 with accommodation
+- **Professional:** KES 3,000 without accommodation, KES 5,500 with accommodation
+
+### Onsite
+
+- **Student:** KES 1,800 without accommodation, KES 2,400 with accommodation
+- **Recent graduate:** KES 2,100 without accommodation, KES 3,000 with accommodation
+- **Professional:** KES 3,500 without accommodation, KES 6,000 with accommodation
+
+## Payment
+
+Payment is by M-Pesa. The payment details are on the registration poster.
+
+## Enquiries
+
+- Email: kendsaofficial@gmail.com
+- Phone: +254 733 973 038
+- Instagram: @KENDSA`;
+
 const sampleBody = `This is sample text. It shows how a notice looks on the site and is not a statement by the association.
 
 ## A heading inside a notice
@@ -137,8 +176,9 @@ function notice(id: number, row: SampleNotice): NoticeRow {
 }
 
 export const sampleNotices: NoticeRow[] = [
-  // The two real notices. They are dated a minute apart so that the call for
-  // abstracts lists first. The posters are attached in Phase 7.
+  // The three real notices. The first two are dated a minute apart so that
+  // the call for abstracts lists before the theme. The registration details
+  // came later and list first. The posters are attached in the database.
   notice(1, {
     slug: "conference-theme-2027",
     title:
@@ -158,6 +198,16 @@ export const sampleNotices: NoticeRow[] = [
       "Abstracts are invited for the conference at Kisii University on 3 and 4 March 2027. The submission deadline is 30 January 2027.",
     body: callForAbstractsBody,
     published_at: "2026-12-01T09:00:00+03:00",
+  }),
+  notice(16, {
+    slug: "conference-registration-2027",
+    title:
+      "Registration details: 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards 2027",
+    category: "Conference",
+    summary:
+      "Registration fees for the conference at Kisii University on 3 and 4 March 2027. The early bird deadline is 28 December 2026.",
+    body: conferenceRegistrationBody,
+    published_at: "2026-12-05T09:00:00+03:00",
   }),
 
   // Samples. Enough of them to fill more than one page of the list.
