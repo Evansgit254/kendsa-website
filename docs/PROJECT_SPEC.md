@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.8, 6 December 2026. Adds the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.9, 6 December 2026. A service can carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -224,7 +224,7 @@ Nine sections in this order. Each takes its wording from `src/content/home.ts` u
 | 1 | Hero | Large headline, short introduction and two buttons to internal pages. It appears to be a split layout with a photo. *Check screenshots* | H1 in the display size, introduction of up to 40 words, a filled and a quiet button, all on the brand green. Photo beside the text from 1024px, under it below that, with rounded corners and a soft shape behind it. Load this photo with priority |
 | 2 | Image band | Full-width photo carrying a two-line tagline, the first line in italics and the second in bold | Photo with a dark overlay so the text passes contrast. About 21:9 on desktop and 4:3 on phones. Both lines of the tagline are in the heading typeface at the H1 size |
 | 3 | Highlight callout | One heading, a line of text and one button, which opens one of the organisation's online services | A strip in the accent green with `--color-on-accent` text and a dark button. The link may be internal or external. Hidden when `home.callout` is `null` |
-| 4 | Services grid | A heading phrased as a question, then eight cards in four columns and two rows. Each card has a number from 01 to 08, a title and one line of text, and the whole card is a link. No icons or photos | Cards from the first eight entries in `services`. Each links to `/services#slug` and carries its number in a small tile. Four columns from 1024px, two from 640px, one below. With five or more services the first is a large card on the brand green, two columns wide and, from 1024px, two rows deep, and the last card widens to finish its row. With fewer, a plain grid |
+| 4 | Services grid | A heading phrased as a question, then eight cards in four columns and two rows. Each card has a number from 01 to 08, a title and one line of text, and the whole card is a link. No icons or photos | Cards from the first eight entries in `services`. Each links to `/services#slug` and carries its number in a small tile. Four columns from 1024px, two from 640px, one below. With five or more services the first is a large card on the brand green, two columns wide and, from 1024px, two rows deep, and the last card widens to finish its row. With fewer, a plain grid. The large card shows its service's `image`, if it has one, as Stitch drew it: the whole poster, with nothing cut off, beside the words from 640px and under them below. No other card has a picture |
 | 5 | Trust cards | Three numbered cards, each with a title, short text and a button | Three cards from `home.trust`, each with a title, short text and a text link. No numbers: the three are reasons, not steps. Three columns from 768px |
 | 6 | Latest notices | Three cards showing date, linked title and a "read" link. The first is labelled as the newest. A link leads to the full list | The three newest published notices from the database. "View all notices" goes to `/news`. Hidden when there are none |
 | 7 | Featured links | Three columns, each with a small label, title, subtitle, description and one or two links, mostly to the organisation's other websites | Up to three cards from `home.featured`. The subtitle and the description are left out when empty. Hidden when it is `null` |
@@ -435,6 +435,7 @@ type Service = {
   description: string;          // Markdown
   points?: string[];
   link?: Link;
+  image?: Img;                  // a poster or photo, shown whole on the home page's large first card
 };
 
 // about.ts exports `about`, of type About
@@ -860,6 +861,7 @@ repairs.
 - One image component in `src/components/ui/` renders them through `next-cloudinary`, so Cloudinary resizes and compresses them for each screen. Do not also send them through the default Next.js image optimiser
 - The same component renders files under `/placeholders` with the standard Next.js image component, so pages work before Cloudinary is set up
 - Every image has a width and height or a fixed aspect ratio, so the page does not jump as it loads
+- A photo is cropped to the shape of its place, around what matters in it. A poster is not: the image component's `fit="whole"` asks Cloudinary to fit all of it inside the size, and the page shows it with nothing cut off
 - Only the hero photo loads with priority. All others load lazily
 - Suggested Cloudinary folders: `site/` for page photos, `people/` for leadership, `downloads/` for documents
 

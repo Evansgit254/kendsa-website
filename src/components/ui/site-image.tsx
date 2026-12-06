@@ -19,6 +19,11 @@ type Props = {
   /** The size the image is requested at. Its ratio is the shape it is cropped to. */
   width: number;
   height: number;
+  /**
+   * "whole" keeps all of the picture, as a poster needs: it is made to fit
+   * inside the width and height, and nothing is cut off.
+   */
+  fit?: "cover" | "whole";
   /** How wide the image is on screen at each breakpoint, for picking a file size. */
   sizes: string;
   /** Only the hero photo sets this (spec section 9.1). */
@@ -37,6 +42,7 @@ export function SiteImage({
   width,
   height,
   sizes,
+  fit = "cover",
   preload = false,
   className,
 }: Props) {
@@ -78,8 +84,8 @@ export function SiteImage({
       height={height}
       sizes={sizes}
       preload={preload}
-      crop="fill"
-      gravity="auto"
+      crop={fit === "whole" ? "fit" : "fill"}
+      gravity={fit === "whole" ? undefined : "auto"}
       className={className}
     />
   );

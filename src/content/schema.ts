@@ -460,6 +460,13 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         link: link("Button", {
           optional: { offValue: "missing", switchLabel: "Show a button" },
         }),
+        image: image("Poster or photo", {
+          help: "Shown whole on the large first card of the home page, so it is seen only while this service is the first. A tall poster fits best.",
+          optional: {
+            offValue: "missing",
+            switchLabel: "Show a poster or photo",
+          },
+        }),
       }),
       12,
       { min: 1, uniqueBy: "slug" },

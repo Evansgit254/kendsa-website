@@ -3,6 +3,7 @@ import { AppLink } from "@/components/ui/app-link";
 import { CardNumber, LinkCard } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { SiteImage } from "@/components/ui/site-image";
 import type { Service } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { hasLeadCard, lastCardSpan, serviceGridColumns } from "@/lib/grid";
@@ -29,7 +30,8 @@ type Props = {
 /**
  * Section 4: up to eight numbered cards, each a link to its block on the
  * Services page. With five or more, the first is a large card in the brand
- * green and the last widens to finish the row. No icons or photos.
+ * green and the last widens to finish the row. No icons, and no pictures
+ * but one: the large card shows its service's poster or photo, if it has one.
  */
 export function ServicesGrid({ heading, services }: Props) {
   const shown = services.slice(0, 8);
@@ -54,22 +56,53 @@ export function ServicesGrid({ heading, services }: Props) {
             const href = `/services#${service.slug}`;
 
             if (lead && index === 0) {
+              const poster = service.image;
+
               return (
                 <li key={service.slug} className="sm:col-span-2 lg:row-span-2">
                   <AppLink
                     href={href}
-                    className="on-brand flex h-full min-h-64 flex-col justify-between gap-10 rounded-3xl bg-brand p-7 text-on-brand shadow-card transition hover:-translate-y-0.5 hover:shadow-float motion-reduce:transform-none lg:p-8"
+                    className={cx(
+                      "on-brand flex h-full min-h-64 flex-col rounded-3xl bg-brand p-7 text-on-brand shadow-card transition hover:-translate-y-0.5 hover:shadow-float motion-reduce:transform-none lg:p-8",
+                      poster ? "gap-6" : "justify-between gap-10",
+                    )}
                   >
                     <div className="flex items-center justify-between gap-4">
                       <CardNumber value={1} tone="onBrand" />
                       <ArrowUpRight aria-hidden="true" className="size-7" />
                     </div>
-                    <div>
-                      <h3 className="text-h2">{service.title}</h3>
-                      <p className="mt-3 max-w-md text-lg text-on-brand-muted">
-                        {service.summary}
-                      </p>
-                    </div>
+                    {poster ? (
+                      // As Stitch drew it: the words on the left and the
+                      // poster, whole, on the right. On a phone the poster
+                      // sits under the words.
+                      <div className="grid flex-1 items-center gap-6 sm:grid-cols-12">
+                        <div className="sm:col-span-7 lg:col-span-6">
+                          <h3 className="text-h2 lg:text-h3">
+                            {service.title}
+                          </h3>
+                          <p className="mt-3 text-lg text-on-brand-muted">
+                            {service.summary}
+                          </p>
+                        </div>
+                        <div className="aspect-[5/7] w-full overflow-hidden rounded-xl bg-on-brand shadow-float sm:col-span-5 lg:col-span-6">
+                          <SiteImage
+                            image={poster}
+                            width={600}
+                            height={840}
+                            fit="whole"
+                            sizes="(min-width: 1024px) 240px, (min-width: 640px) 38vw, 85vw"
+                            className="size-full object-contain"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <h3 className="text-h2">{service.title}</h3>
+                        <p className="mt-3 max-w-md text-lg text-on-brand-muted">
+                          {service.summary}
+                        </p>
+                      </div>
+                    )}
                   </AppLink>
                 </li>
               );

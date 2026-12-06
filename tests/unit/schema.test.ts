@@ -113,6 +113,29 @@ describe("checkContent", () => {
     expect(result.value[0]).not.toHaveProperty("link");
   });
 
+  it("takes a service with or without a poster", () => {
+    const services = copy(defaultContent.services);
+    delete services[0].image;
+    const without = checkContent("services", services);
+    expect(without.ok).toBe(true);
+    expect(without.value[0]).not.toHaveProperty("image");
+
+    services[0].image = { id: "site/poster", alt: "The poster" };
+    const withPoster = checkContent("services", services);
+    expect(withPoster.ok).toBe(true);
+    expect(withPoster.value[0].image).toEqual({
+      id: "site/poster",
+      alt: "The poster",
+    });
+
+    services[0].image = { id: "", alt: "The poster" };
+    const empty = checkContent("services", services);
+    expect(empty.ok).toBe(false);
+    expect(empty.ok ? {} : empty.errors).toMatchObject({
+      "0.image.id": "This is needed.",
+    });
+  });
+
   it("names an office holder only when a name is given", () => {
     const about = copy(defaultContent.about);
     const roles = about.roles ?? [];

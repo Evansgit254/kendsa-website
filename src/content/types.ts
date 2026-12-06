@@ -110,6 +110,11 @@ export type Service = {
   description: string;
   points?: string[];
   link?: Link;
+  /**
+   * A poster or photo for this entry. The home page shows it whole on its
+   * large first card, so it is seen only while this entry is the first.
+   */
+  image?: Img;
 };
 
 /** One entry in the history timeline on About Us. */

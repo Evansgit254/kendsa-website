@@ -53,6 +53,23 @@ test.describe("home page", () => {
     ).toHaveAttribute("href", "/news/call-for-abstracts-2027");
   });
 
+  test("the first service card shows the conference poster, whole", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const lead = page.locator('[data-section="services"] a').first();
+    const poster = lead.getByRole("img", {
+      name: services[0].image?.alt,
+      exact: true,
+    });
+    await expect(poster).toBeVisible();
+    await expect(lead).toHaveAttribute("href", `/services#${services[0].slug}`);
+    // No other card carries a picture.
+    await expect(
+      page.locator('[data-section="services"]').getByRole("img"),
+    ).toHaveCount(1);
+  });
+
   test("each service card lands on its block on the Services page", async ({
     page,
   }) => {

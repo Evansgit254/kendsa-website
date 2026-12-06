@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Callout } from "@/components/home/callout";
 import { FeaturedLinks } from "@/components/home/featured-links";
 import { LatestNoticesList } from "@/components/home/latest-notices";
@@ -35,5 +36,57 @@ describe("home page sections with content", () => {
       link: { label: "Read", href: "/news" },
     };
     expect(Callout({ callout })).not.toBeNull();
+  });
+});
+
+describe("the large first card of the services grid", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  const services = (image?: { id: string; alt: string }) =>
+    Array.from({ length: 5 }, (_, index) => ({
+      slug: `service-${index + 1}`,
+      title: `Service ${index + 1}`,
+      summary: "One line.",
+      description: "",
+      ...(index === 0 && image ? { image } : {}),
+    }));
+
+  // With no Cloudinary account named, a picture is a plain block that
+  // carries its description.
+  const render = (image?: { id: string; alt: string }) => {
+    vi.stubEnv("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME", "");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    return renderToStaticMarkup(
+      <ServicesGrid heading="What we do" services={services(image)} />,
+    );
+  };
+
+  it("shows the first service's poster, and only there", () => {
+    const html = render({ id: "site/poster", alt: "The poster" });
+    expect(html.match(/aria-label="The poster"/g)).toHaveLength(1);
+    expect(html.indexOf("The poster")).toBeLessThan(html.indexOf("Service 2"));
+  });
+
+  it("has no picture when the first service has none", () => {
+    const html = render();
+    expect(html).not.toContain('role="img"');
+    expect(html).toContain("Service 1");
+  });
+
+  it("ignores a poster on any other service", () => {
+    const list = services();
+    const withPoster = list.map((service, index) =>
+      index === 2
+        ? { ...service, image: { id: "site/poster", alt: "The poster" } }
+        : service,
+    );
+    vi.stubEnv("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME", "");
+    const html = renderToStaticMarkup(
+      <ServicesGrid heading="What we do" services={withPoster} />,
+    );
+    expect(html).not.toContain("The poster");
   });
 });

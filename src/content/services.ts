@@ -43,6 +43,15 @@ export const services: Service[] = [
       label: draft("Read the call for abstracts"),
       href: "/news/call-for-abstracts-2027",
     },
+    // The client's poster for the 2027 conference, which is also attached to
+    // its notice. Evans asked for it on the home page's first card on
+    // 6 Dec 2026. The description gives only what the poster says.
+    image: {
+      id: "conference-theme-poster",
+      alt: draft(
+        "Poster of the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards, 3 and 4 March 2027 at Kisii University",
+      ),
+    },
   },
   {
     slug: "webinars",
