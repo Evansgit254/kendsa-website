@@ -147,10 +147,34 @@ describe("checkContent", () => {
     const result = checkContent("about", about);
     expect(result.ok).toBe(true);
     expect(result.value.roles?.[0]).not.toHaveProperty("holder");
-    expect(result.value.roles?.[1].holder).toEqual({
+    expect(result.value.roles?.[1].holder).toMatchObject({
       name: "An Example Person",
       image: { id: "site/example-person", alt: "" },
     });
+  });
+
+  it("takes a line and a biography for an office holder, and limits their length", () => {
+    const about = copy(defaultContent.about);
+    const roles = about.roles ?? [];
+    roles[0].holder = {
+      name: "An Example Person",
+      note: "  Chair of an example committee ",
+      bio: "#### Early years\n\nA line of the biography.",
+    };
+    const result = checkContent("about", about);
+    expect(result.ok).toBe(true);
+    expect(result.value.roles?.[0].holder).toMatchObject({
+      name: "An Example Person",
+      note: "Chair of an example committee",
+      bio: "#### Early years\n\nA line of the biography.",
+    });
+    expect(result.value.roles?.[0].holder).not.toHaveProperty("image");
+
+    roles[0].holder.bio = "x".repeat(6001);
+    const tooLong = checkContent("about", about);
+    expect(tooLong.ok ? {} : tooLong.errors).toHaveProperty(
+      "roles.0.holder.bio",
+    );
   });
 
   it("needs a date and a title for each event in the timeline", () => {

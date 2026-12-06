@@ -128,12 +128,23 @@ export type AboutEvent = {
   photos?: Img[];
 };
 
+/** The person who holds an office. Named only with their agreement. */
+export type AboutHolder = {
+  name: string;
+  /** A short line under the name, such as the person's other positions. */
+  note?: string;
+  /** A portrait. It is cut to a square. */
+  image?: Img;
+  /** Markdown. The page opens it in place, under "Read biography". */
+  bio?: string;
+};
+
 /** A role in the leadership structure, and what it does. */
 export type AboutRole = {
   title: string;
   text: string;
   /** Left out until the person agrees to be named. */
-  holder?: { name: string; image?: Img };
+  holder?: AboutHolder;
 };
 
 export type About = {

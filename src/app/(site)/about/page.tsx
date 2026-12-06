@@ -2,11 +2,14 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardNumber } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import {
+  OfficeHolder,
+  widensWhenBiographyOpen,
+} from "@/components/ui/office-holder";
 import { PageHeader } from "@/components/ui/page-header";
 import { PhotoGrid } from "@/components/ui/photo-grid";
 import { Prose } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
-import { SiteImage } from "@/components/ui/site-image";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { getContent } from "@/lib/data";
@@ -218,25 +221,19 @@ export default async function AboutPage() {
             </h2>
             <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {roles.map((role) => (
-                <li key={role.title}>
-                  <Card className="h-full shadow-card">
-                    {/* A holder shows only once they have agreed to be named. */}
-                    {role.holder?.image && (
-                      <SiteImage
-                        image={role.holder.image}
-                        width={320}
-                        height={320}
-                        sizes="80px"
-                        className="mb-4 size-20 rounded-full object-cover"
-                      />
-                    )}
+                <li
+                  key={role.title}
+                  className={cx(role.holder && widensWhenBiographyOpen)}
+                >
+                  <Card className="flex h-full flex-col shadow-card">
                     <h3 className="text-h3">{role.title}</h3>
-                    {role.holder && (
-                      <p className="mt-1 font-semibold text-primary">
-                        {role.holder.name}
-                      </p>
-                    )}
                     <p className="mt-2 text-text-muted">{role.text}</p>
+                    {/* A holder shows only once they have agreed to be named. */}
+                    {role.holder && (
+                      <div className="mt-auto pt-6">
+                        <OfficeHolder holder={role.holder} />
+                      </div>
+                    )}
                   </Card>
                 </li>
               ))}

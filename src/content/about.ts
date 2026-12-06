@@ -202,8 +202,11 @@ export const about: About = {
       detail: "Kisii University. Upcoming",
     },
   ],
-  // The leadership structure: each role and what it does. No office holder is
-  // named until the client says whether to name them and show their photos.
+  // The leadership structure: each role and what it does. An office holder is
+  // named only once their own biography has come from the client through
+  // Evans, which is taken as their agreement. Two have, on 6 Dec 2026. Each
+  // biography is the person's own wording, with only its headings set in
+  // sentence case.
   roles: [
     {
       title: "President",
@@ -220,6 +223,26 @@ export const about: About = {
     {
       title: "Treasurer",
       text: "Manages financial planning, records, and reporting to ensure transparency and accountability.",
+      // Evans sent this biography and portrait together, with no name. The
+      // text he sent stops in the middle of its last sentence.
+      holder: {
+        name: "[[TODO: the Treasurer’s name]]",
+        note: "Co-Founder, Treasurer, Board Director & Elections Chair",
+        image: {
+          id: "WhatsApp_Image_2026-12-06_at_13.56.35",
+          alt: draft("Portrait of the Treasurer"),
+        },
+        bio: `I am a Co-Founder and Treasurer of KENDSA, committed to building a strong, transparent, accountable and impactful organization. Through my leadership and dedication, I have played an active role in shaping KENDSA’s financial management, governance and institutional development.
+
+#### My Bio & Achievements
+
+Throughout my journey with KENDSA, I have contributed to several key organizational milestones, including
+
+- **Financial Leadership:** Successfully overseeing the financial organization and coordination of three conferences and sponsorships
+- **Financial Planning:** Developing, coordinating and implementing KENDSA’s financial plans and related financial management initiatives.
+- **Governance & Leadership:** Serving as Chairperson of Elections, helping uphold fairness, transparency and democratic processes within the organization.
+- **Board Leadership:** Serving as a Board Director, contributing to strategic decisions, organizational policies and the long-term growth [[TODO: the end of this sentence, which was cut off in the text Evans sent]]`,
+      },
     },
     {
       title: "Organizing Secretary",
@@ -228,6 +251,36 @@ export const about: About = {
     {
       title: "Secretary – Public Relations & Media Affairs",
       text: "Leads public relations and communications to enhance visibility, engagement, and KENDSA’s public image.",
+      // From the document "Elaine_Kagai_KENDSA_Leadership_Bio_Final", which
+      // Evans supplied. No portrait has come with it.
+      holder: {
+        name: "Elaine Kagai",
+        bio: `#### Biography
+
+Elaine Kagai is a Foods, Nutrition and Dietetics student at Egerton University and the Secretary for Public Relations and Media Affairs of the Kenya Nutrition and Dietetics Students Association (KENDSA), a position she has held since 2025. Currently serving her second year in the association’s leadership, she is passionate about strategic communication, digital media, creative storytelling and strengthening the visibility of nutrition and dietetics among students and the wider professional community.
+
+#### Leadership, contributions and achievements
+
+In her role at KENDSA, Elaine supports the association’s communication and public-facing engagement across its digital platforms. She manages the dissemination of information through WhatsApp groups and channels, Instagram, Facebook, LinkedIn and TikTok, helping members and other audiences stay informed about association activities, announcements and opportunities. She also manages KENDSA’s TikTok account, contributing to the association’s short-form video content and its engagement with a wider digital audience.
+
+She has taken an active role in strengthening KENDSA’s digital presence, including establishing the association’s Facebook account and contributing to more consistent and engaging activity across its social media platforms. Through this work, she has helped expand the association’s online visibility and grow its audience.
+
+Elaine contributes to KENDSA’s visual communication and media production. She designs promotional posters for webinars, panel discussions, conferences and other association activities, and creates video content to publicise and document these engagements. Her creative materials are shared through KENDSA’s official social media platforms, supporting a recognisable and engaging public identity for the association.
+
+Beyond day-to-day communication, Elaine has been involved in planning the 2nd, 3rd and 4th KENDSA Scientific Food and Nutrition Conferences. These experiences have given her opportunities to contribute to major association initiatives and engage with the wider student and professional nutrition community. She also collaborates with universities in Kenya, across Africa and beyond, building connections and supporting communication across institutions.
+
+#### Previous leadership experience
+
+Elaine’s student leadership journey began at Egerton University, where she represented EUNADSA as a class representative during her second year of study. She subsequently served as Vice President of the Egerton University Nutrition and Dietetics Students Association (EUNADSA) from 2024 to 2025. These roles provided a foundation in student representation, leadership and collaboration, and strengthened her commitment to contributing to the growth and visibility of nutrition and dietetics.
+
+#### What KENDSA means to her
+
+Having joined KENDSA while in her third year at Egerton University, Elaine values the association as a platform that has contributed significantly to her personal and professional growth. Through her leadership experience, she has developed creativity, leadership and networking skills, while gaining opportunities to connect and collaborate with fellow students and institutions beyond her university.
+
+She appreciates KENDSA’s ability to bring nutrition and dietetics students together, create professional development opportunities and provide a space for meaningful engagement within the field. Looking ahead, she hopes to see KENDSA extend its reach to more universities and become an increasingly recognised platform for advocating accurate, evidence-based nutrition information and promoting the value of the nutrition and dietetics profession.
+
+> “I believe in using communication, creativity and collaboration to amplify student voices, strengthen the nutrition community and make accurate nutrition information more accessible.”`,
+      },
     },
   ],
   committees: [

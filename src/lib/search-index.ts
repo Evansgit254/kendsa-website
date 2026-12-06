@@ -77,8 +77,8 @@ function headed(heading: string, ...parts: (string | undefined)[]): string[] {
 }
 
 // Every part the About Us page shows (spec section 6.2), each under the
-// heading the page gives it. No office holder is in the content until they
-// agree to be named, so none can be found here either.
+// heading the page gives it. An office holder is in the content only once
+// they agree to be named, and is found here with their biography.
 function aboutText({ about }: Pick<Content, "about">): string {
   return join(
     about.intro,
@@ -103,8 +103,10 @@ function aboutText({ about }: Pick<Content, "about">): string {
       ui.leadershipStructure,
       ...(about.roles ?? []).flatMap((role) => [
         role.title,
-        role.holder?.name,
         role.text,
+        role.holder?.name,
+        role.holder?.note,
+        role.holder?.bio,
       ]),
     ),
     ...headed(

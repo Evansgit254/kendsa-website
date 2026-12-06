@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.9, 6 December 2026. A service can carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.10, 6 December 2026. An office holder can have a line under the name and a biography, which About Us opens in place (sections 6.2 and 7). Version 1.9 let a service carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -245,7 +245,7 @@ with a photo, name and title. Several blocks are repeated on the reference page.
 - A section written as an opening line and a list whose entries each start with a title in bold, as "Why It Exists" is, shows as that line and a row of numbered cards, one for each entry (`leadList()` in `src/lib/lead-list.ts`). Any other section shows as running text
 - Vision, mission and goal are tinted cards side by side from 768px, each with its name as a heading
 - History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a white card with its date, a title, an optional line of detail and up to four photos in a photo grid (section 10.4)
-- Leadership structure, from `about.roles`: one tinted card for each role, with its title and what the role does. A role's holder, a name and an optional photo, shows only when `holder` is set. No one is named without their agreement
+- Leadership structure, from `about.roles`: one tinted card for each role, with its title and what the role does. A role's holder shows only when `holder` is set, under a rule at the foot of the card, as Stitch drew it: an optional square portrait, the name, an optional line under it, and "Read biography" when there is a `bio`. The biography opens in place, in a `details` element with no script, and while it is open its card takes the whole row so the text is a comfortable width. There is no profile page and no pop-up. No one is named without their agreement: a person's own biography, supplied by the client through Evans, counts as it
 - Standing committees, from `about.committees`: a white card each, with its name and its points, each with a tick
 - Partners, from `about.partners`: a tinted card each, with its name and one line on what the partnership covers
 - Ends with a tinted strip that asks "Have a question for us?" and links to Contact Us
@@ -454,7 +454,12 @@ type About = {
   roles?: {                                                     // the leadership structure
     title: string;
     text: string;                                               // what the role does
-    holder?: { name: string; image?: Img };                     // only with the person's agreement
+    holder?: {                                                  // only with the person's agreement
+      name: string;
+      note?: string;                                            // a line under the name, such as other positions
+      image?: Img;                                              // a portrait, cut to a square
+      bio?: string;                                             // Markdown, opened in place under "Read biography"
+    };
   }[];
   committees?: { name: string; points: string[] }[];
   partners?: { name: string; text: string }[];

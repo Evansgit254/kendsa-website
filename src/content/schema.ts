@@ -401,16 +401,20 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
             "Office holder",
             {
               name: requiredText("Name", 80),
+              note: text("Line under the name", 120, {
+                help: "Optional. For example, the person's other positions.",
+              }),
               image: image("Photo", {
                 optional: { offValue: "missing", switchLabel: "Show a photo" },
               }),
+              bio: markdown("Biography", 6000),
             },
             {
               optional: {
                 offValue: "missing",
                 switchLabel: "Name the office holder",
               },
-              help: "Name a person, and show their photo, only with their agreement.",
+              help: "Name a person, and show their photo and biography, only with their agreement. The biography opens when a visitor chooses Read biography.",
             },
           ),
         }),

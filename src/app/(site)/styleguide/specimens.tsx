@@ -4,6 +4,7 @@ import { Button, ButtonLink, TextLink } from "@/components/ui/button";
 import { Card, CardNumber, LinkCard } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { IconTile } from "@/components/ui/icon-tile";
+import { OfficeHolder } from "@/components/ui/office-holder";
 import { Pagination } from "@/components/ui/pagination";
 import { PhotoGrid } from "@/components/ui/photo-grid";
 import { Prose } from "@/components/ui/prose";
@@ -245,6 +246,23 @@ export function Specimens({ id }: { id: string }) {
 
       <Block title="Photo grid">
         <PhotoGrid photos={samplePhotos} />
+      </Block>
+
+      <Block title="Office holder">
+        <Card className="max-w-md">
+          <h3 className="text-h3">Name of the office</h3>
+          <p className="mt-2 text-text-muted">What the office does.</p>
+          <div className="pt-6">
+            <OfficeHolder
+              holder={{
+                name: "Name of the person",
+                note: "A line about the person",
+                image: { id: "/placeholders/values.svg", alt: "" },
+                bio: sampleMarkdown,
+              }}
+            />
+          </div>
+        </Card>
       </Block>
 
       <Block title="On its way">

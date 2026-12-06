@@ -21,6 +21,41 @@ test.describe("About Us", () => {
     ]);
   });
 
+  test("opens an office holder's biography in place", async ({ page }) => {
+    await page.goto("/about");
+    const roles = page
+      .getByRole("main")
+      .locator("section[aria-labelledby='leadership-title'] > div > ul > li");
+    await expect(roles).toHaveCount(about.roles?.length ?? 0);
+
+    const named = (about.roles ?? []).filter((role) => role.holder?.bio);
+    expect(named.length).toBeGreaterThan(0);
+    for (const role of named) {
+      const card = roles.filter({ hasText: role.text });
+      await expect(card).toContainText(role.holder?.name ?? "");
+      if (role.holder?.image) {
+        await expect(
+          card.getByRole("img", { name: role.holder.image.alt, exact: true }),
+        ).toBeVisible();
+      }
+
+      // Closed at first. Opening it shows the words and widens the card.
+      const heading = card.getByRole("heading", { level: 4 }).first();
+      await expect(heading).toBeHidden();
+      const closedWidth = (await card.boundingBox())?.width ?? 0;
+      await card.locator("summary").click();
+      await expect(heading).toBeVisible();
+      const openWidth = (await card.boundingBox())?.width ?? 0;
+      expect(openWidth).toBeGreaterThanOrEqual(closedWidth);
+      const viewport = page.viewportSize()?.width ?? 0;
+      if (viewport >= 1024) expect(openWidth).toBeGreaterThan(closedWidth * 2);
+
+      // And it closes again, by keyboard.
+      await card.locator("summary").press("Enter");
+      await expect(heading).toBeHidden();
+    }
+  });
+
   test("shows the history, the roles, the committees and the partners", async ({
     page,
   }) => {

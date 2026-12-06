@@ -48,6 +48,7 @@ export const ui = {
   coreValues: "Core values",
   history: "History",
   leadershipStructure: "Leadership structure",
+  readBiography: "Read biography",
   committees: "Standing committees",
   partners: "Partners",
   contactPrompt: "Have a question for us?",
