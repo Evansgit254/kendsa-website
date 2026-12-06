@@ -160,8 +160,9 @@ Facts for each entry:
 
 **History**, with the id `history`: the timeline in section 5.
 
-**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. On 6 Dec 2026 Evans supplied the biographies of two of them, which is taken as their agreement to be named:
+**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. On 6 Dec 2026 Evans supplied the biographies of three of them, which is taken as their agreement to be named:
 
+- President: George Omollo (Otieno Omollo), "Founder & President". His profile is the document `George_Omollo_KENDSA_Leadership_Profile`, which says it was "prepared for the Leadership Board section of the KENDSA website". It is used word for word, without its letterhead and its closing line. His portrait is `GEORGE_OMOLLO_Passport_24_1` in Cloudinary. The profile names Dr. David Okeyo of KNDI and Prof. Ruth K. Oniang'o, lists three awards, and says KENDSA was registered with the Registrar of Societies: all in the client's own words, and only inside the profile
 - Secretary, Public Relations and Media Affairs: Elaine Kagai. Her biography is the document `Elaine_Kagai_KENDSA_Leadership_Bio_Final`, used word for word, with its headings in sentence case. Evans uploaded a portrait the same day, with the one word "secretary": `file_000000002e40820b8b6e04601eaac09e` in Cloudinary, a cut-out with no background. It is taken to be hers
 - Treasurer: Stephen Arnold Kiplagat. A biography in the first person, pasted by Evans with a portrait (`WhatsApp_Image_2026-12-06_at_13.56.35` in Cloudinary). Evans gave the name afterwards, the same day. Its heading line, "Co-Founder, Treasurer, Board Director & Elections Chair – KENDSA", is the line under the name, without "– KENDSA". That first part stops in the middle of its last sentence, and the end of the sentence is a placeholder on the page. Evans pasted a second part later the same day, under the headings "What Do I Value About KENDSA?", "Why Should Every Nutrition Student Join KENDSA?" and "My Vision for KENDSA". It is used word for word, with two repairs to how it was typed: "kendsa" in small letters once, and two points of a list that had run together. It names "President Omollo", in the Treasurer's own words
 
@@ -225,7 +226,7 @@ Facts for each entry:
 | 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album | ALB, HIST |
 | 21 November 2025 | Food & Nutrition Symposium | Panafric Hotel, Nairobi. Photo album | ALB |
 | 6 and 7 March 2026 | 3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting | Kenyatta University. Photo album | ALB, HIST |
-| Not given yet | 6th International Nutrition and Dietetics Scientific Conference (KNDI) | Kisii University. KNDI's conference, not KENDSA's. Four photos. The date is a placeholder on the page | EV |
+| 2026 | 6th International Nutrition and Dietetics Scientific Conference (KNDI) | Kisii University. KNDI's conference, not KENDSA's. Four photos. The year is from the President's profile, which also says he received an award at it. The exact dates are not given | EV |
 | 3 and 4 March 2027 | 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards | Kisii University. Upcoming | POST |
 
 Left out until confirmed:
@@ -325,7 +326,7 @@ separate piece of work with its own quotation.
 2. Whether there is an office address to show. **Answered on 5 Dec 2026, by Evans: there is no physical office.** The Contact Us page shows email, phone and social media only. Still open: whether there is a postal address
 3. Whether KNDI knows that the students' site follows the layout of its own site
 4. The label "What We Do" in place of "Services"
-5. Whether to name the current office holders and show their photos. **Answered in part on 6 Dec 2026, by Evans supplying two biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, and the other four office holders
+5. Whether to name the current office holders and show their photos. **Answered in part on 6 Dec 2026, by Evans supplying three biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, and the other three office holders
 6. The current list of standing committees
 7. Whether each partner is still current
 8. Whether the mentorship programme has started
@@ -336,7 +337,7 @@ separate piece of work with its own quotation.
 13. Current figures for chapters, leaders and webinars
 14. Permission to publish the photos, and any photographer credit. **Answered on 5 Dec 2026, by Evans: the client permits the photos to be published.** Still open: whether a photographer is to be credited
 15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
-16. The dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it (section 5). The photos' file names are dated 11 and 14 November 2026
+16. The exact dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it (section 5). The timeline gives the year, 2026, from the President's profile. The photos' file names are dated 11 and 14 November 2026
 
 ## 12. Changes to the spec
 

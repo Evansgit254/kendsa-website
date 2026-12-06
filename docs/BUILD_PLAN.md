@@ -524,7 +524,7 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
   2. Whether there is an office address to show. Answered on 5 Dec 2026, by Evans: there is no physical office, so the site shows no address to visit and no map. Still open: whether there is a postal address. Until then it is a placeholder
   3. Whether KNDI knows that the students' site follows the layout of its own site. The hero and About Us now say "under the mentorship of KNDI", in the client's words
   4. The label "What We Do" in place of "Services". It is in use as a draft
-  5. Whether to name the current office holders and show their photos. Two are shown since 6 Dec 2026, from the biographies Evans supplied: Stephen Arnold Kiplagat, Treasurer, and Elaine Kagai, Secretary for Public Relations and Media Affairs, each with a portrait. Still needed: the end of one sentence in the Treasurer's biography, which is a placeholder on the page, Evans's word that the portrait uploaded as "secretary" is Elaine Kagai's, and the other four office holders
+  5. Whether to name the current office holders and show their photos. Three are shown since 6 Dec 2026, from the profiles Evans supplied, each with a portrait: George Omollo, President; Stephen Arnold Kiplagat, Treasurer; and Elaine Kagai, Secretary for Public Relations and Media Affairs. Still needed: the end of one sentence in the Treasurer's biography, which is a placeholder on the page, Evans's word that the portrait uploaded as "secretary" is Elaine Kagai's, and the other three office holders
   6. The current list of standing committees. The three from the 2026 presentation are in; the 2025 one also mentions Research and Public Health
   7. Whether each of the eight partners is still current
   8. Whether the mentorship programme has started. It is not mentioned anywhere on the site
@@ -535,7 +535,7 @@ Claude keeps this list current: what is needed, who from, and which task it bloc
   13. Current figures for chapters, leaders and webinars. The site uses the figures from the presentations, each tied to its year. Check them before launch
   14. Any photographer credit for the photos. The client permitted publishing them on 5 Dec 2026, by Evans's word
   15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
-  16. The dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it. Until then the entry's date in the timeline is a placeholder, and the entry says only the event's name and place
+  16. The exact dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it. The timeline gives the year, 2026, from the President's profile, and says only the event's name and place
 
 ## Progress log
 
@@ -567,3 +567,4 @@ One dated line per session: what was finished and what comes next.
 - 2026-12-06: About Us names two office holders, from the biographies Evans supplied: the Treasurer, with a portrait, and the Secretary for Public Relations and Media Affairs, Elaine Kagai. Each biography opens in place under "Read biography", as Stitch drew it (spec version 1.10). Site search finds a holder's name and biography. The office holder block is in the style guide. Viewed at 360px, 768px and 1280px in both themes. 301 unit tests pass, 219 end-to-end tests pass and 1 is skipped on purpose. Still needed: the Treasurer's name and the end of the Treasurer's biography.
 - 2026-12-06: Evans gave the Treasurer's name, Stephen Arnold Kiplagat. It replaces the placeholder on his card on About Us. Still needed: the end of his biography's last sentence.
 - 2026-12-06: The office holders' portraits are at the top of their cards, as Evans asked and as Stitch redrew the section. Elaine Kagai's card has her portrait. The Treasurer's biography has the three further parts Evans sent. Viewed at 360px, 768px and 1280px in both themes. 302 unit tests pass, 219 end-to-end tests pass and 1 is skipped on purpose.
+- 2026-12-06: Evans uploaded George Omollo's portrait and pointed to his profile in the project folder. The President's card on About Us shows him, with the profile word for word behind "Read biography". The profile says the KNDI conference at Kisii University was in 2026, so the timeline entry gives that year in place of its placeholder.

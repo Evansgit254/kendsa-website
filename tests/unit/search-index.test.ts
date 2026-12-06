@@ -117,6 +117,7 @@ describe("searchPages", () => {
     // An office holder's name, and words from their biography.
     expect(hrefs("Elaine Kagai")).toContain("/about");
     expect(hrefs("Kiplagat")).toContain("/about");
+    expect(hrefs("George Omollo")).toContain("/about");
     expect(hrefs("EUNADSA")).toContain("/about");
     expect(hrefs("1,000 days")).toContain("/about");
     expect(hrefs("Hawassa")).toContain("/about");

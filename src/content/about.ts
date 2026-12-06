@@ -5,10 +5,11 @@ import type { About } from "./types";
 // client's own wording, from its 2026 conference presentation, so it is not
 // marked as a draft. The spellings are the client's.
 //
-// Left out until the client answers (brief, section 11): the names and photos
-// of the office holders, the "Vision 2026 & Beyond" aims, the two awards, and
-// the events whose part in KENDSA's story is not clear. The client is also to
-// confirm the list of committees and that each partner is still current.
+// Left out until the client answers (brief, section 11): the office holders
+// who have sent no profile yet, the "Vision 2026 & Beyond" aims, the two
+// awards, and the events whose part in KENDSA's story is not clear. The
+// client is also to confirm the list of committees and that each partner is
+// still current.
 //
 // The client sent no mandate, functions, goal or core values, so those parts
 // are empty and the page leaves them out.
@@ -161,10 +162,11 @@ export const about: About = {
     },
     {
       // Evans named this event on 6 Dec 2026 and uploaded its photos. It is
-      // KNDI's conference, not KENDSA's. He gave no date, so the date is still
-      // to come. The entry sits here because the photos' file names are dated
-      // 11 and 14 November 2026.
-      date: "[[TODO: the dates of this conference]]",
+      // KNDI's conference, not KENDSA's. He gave no date. The year is from
+      // the President's profile, which says the conference was in 2026. The
+      // entry sits here because the photos' file names are dated 11 and 14
+      // November 2026.
+      date: "2026",
       title:
         "6th International Nutrition and Dietetics Scientific Conference (KNDI)",
       detail: "Kisii University",
@@ -204,13 +206,61 @@ export const about: About = {
   ],
   // The leadership structure: each role and what it does. An office holder is
   // named only once their own biography has come from the client through
-  // Evans, which is taken as their agreement. Two have, on 6 Dec 2026. Each
-  // biography is the person's own wording, with only its headings set in
-  // sentence case.
+  // Evans, which is taken as their agreement. Three have, on 6 Dec 2026.
+  // Each biography is the person's own wording. Headings that were all in
+  // capitals are in sentence case.
   roles: [
     {
       title: "President",
       text: "Provides strategic leadership, represents KENDSA, oversees implementation of plans, and ensures all committees align with the association’s mission.",
+      // From the document "George_Omollo_KENDSA_Leadership_Profile", which
+      // says it was "prepared for the Leadership Board section of the KENDSA
+      // website". Evans uploaded the portrait on 6 Dec 2026.
+      holder: {
+        name: "George Omollo (Otieno Omollo)",
+        note: "Founder & President",
+        image: {
+          id: "GEORGE_OMOLLO_Passport_24_1.jpg.jpg",
+          alt: draft("Portrait of George Omollo"),
+        },
+        bio: `#### Role
+
+George Omollo serves as the Founder and President of the Kenya Nutrition and Dietetics Students Association (KENDSA). He provides strategic leadership, drives the association’s national agenda, oversees major programmes and partnerships, and represents KENDSA in engagements with the regulator (KNDI), academic institutions, professional bodies, and international collaborators.
+
+#### Background & Journey
+
+While studying at Kenyatta University, George observed significant gaps in the nutrition and dietetics student community: limited national representation of student interests, insufficient structured mentorship from practising professionals, and weak cross-institutional networking opportunities. In his second year, he conceived the idea of a unified national student association.
+
+He shared the vision with classmates, reached out to student association leaders in other institutions, and assembled an early leadership team. He personally led the registration process with the Registrar of Societies and secured critical support from Dr. David Okeyo, CEO of the Kenya Nutritionists and Dieticians Institute (KNDI). Dr. Okeyo issued a circular to accredited institutions introducing KENDSA and encouraging the formation of local chapters. Additional early guidance came from Prof. Ruth K. Oniang’o and other senior professionals in the field.
+
+KENDSA was formally established in mid-to-late 2023 (approximately July–September), with its official public launch taking place at the Inaugural Scientific Conference in March 2024. George also writes as a columnist for The Standard Health on nutrition topics and has a background that includes pharmaceutical sciences, nutrition research, media engagement, and conference organisation.
+
+#### Key Successes as KENDSA Official
+
+- Founded and registered KENDSA as a national student body and built institutional chapters across Kenya.
+- Successfully organised the Inaugural Scientific Conference (March 2024, University of Nairobi), the 2nd Annual Scientific Food and Nutrition Conference (March 2025, Egerton University), and subsequent national conferences.
+- Drove strategic partnerships, resource mobilisation, webinars, and collaboration with KNDI and other stakeholders.
+- Contributed scientific work, including the abstract “Integrating Nutrition and Dietetics into Lifestyle Medicine Protocols in Primary Healthcare Facilities: A Systematic Review and Meta-Analysis Protocol.”
+- Elevated the visibility of nutrition and dietetics students through media engagement and professional advocacy.
+
+#### Awards & Recognition
+
+1. **Food and Nutrition Awards 2025 – Nutrition Media Excellence Award**
+
+   Awarded by the Nutrition and Dietetics Academy (in collaboration with the Nutrition Association of Kenya). Recognised for outstanding contribution to raising public awareness about nutrition and dietetics through media engagement, storytelling, and accurate information dissemination.
+
+2. **Annual Nutrition Excellence Awards (2026) – Nutrition Media Excellence / related recognition**
+
+   Recognised at the Annual Nutrition Excellence Awards Dinner (held alongside the dissemination of the Kenya Nutrient Profile Model in 2026) for excellence in nutrition media and as President of KENDSA.
+
+3. **Journal of Nutrition and Dietetics Nairobi Award – Category 4: Emerging Leader (Student Corporate Resources Mobilization – KENDSA)**
+
+   Awarded at the 6th International Nutrition and Dietetics Scientific Conference 2026, held at Kisii University. Recognised for outstanding student leadership and corporate resource mobilisation that supported successful conference delivery and the growth of KENDSA.
+
+#### What he values about KENDSA
+
+The power of collective student leadership and the opportunity to create lasting impact by uniting nutrition and dietetics students across Kenya under one professional platform that bridges classroom learning with real-world practice.`,
+      },
     },
     {
       title: "Vice President",
