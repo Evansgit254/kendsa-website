@@ -23,7 +23,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | D26 | Presentation "KENDSA 2026 Conference Presentation", 23 slides | 3 Dec 2026 |
 | P25 | Presentation "KENDSA Strategic Plans 2025", 31 slides. Its title slide is dated 7 March 2025 | 3 Dec 2026 |
 | EV | Evans's own word, with photos he uploaded to Cloudinary | 6 Dec 2026 |
-| PROF | Three leadership profiles: two documents and one text Evans pasted (section 4) | 6 Dec 2026 |
+| PROF | Four leadership profiles: three documents and one text Evans pasted (section 4) | 6 and 9 Dec 2026 |
 | CERT | Certificate of registration under the Societies Act, registration number SOCA-AKTYOWB, dated 7 November 2024 | 6 Dec 2026 |
 | LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024 | 6 Dec 2026 |
 | HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder | 6 Dec 2026 |
@@ -31,7 +31,8 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 A reference such as "D26 s3" means slide 3 of that presentation.
 
 PROF, CERT, LETTER and HISTDOC are in `docs/client-private/`, which is not in the repository: the
-repository is public, and these are not public documents.
+repository is public, and these are not public documents. The profile of 9 Dec 2026 reached Claude in a chat
+and not through the project folder, so Evans is to put the document there himself.
 
 ## 1. Identity: `site.ts`
 
@@ -168,11 +169,12 @@ Facts for each entry:
 
 **History**, with the id `history`: the timeline in section 5.
 
-**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. On 6 Dec 2026 Evans supplied the biographies of three of them, which is taken as their agreement to be named:
+**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. Evans supplied the biographies of three of them on 6 Dec 2026 and of a fourth on 9 Dec 2026, which is taken as their agreement to be named:
 
 - President: George Omollo (Otieno Omollo), "Founder & President". His profile is the document `George_Omollo_KENDSA_Leadership_Profile`, which says it was "prepared for the Leadership Board section of the KENDSA website". It is used word for word, without its letterhead and its closing line. His portrait is `GEORGE_OMOLLO_Passport_24_1` in Cloudinary. The profile names Dr. David Okeyo of KNDI and Prof. Ruth K. Oniang'o, lists three awards, and says KENDSA was registered with the Registrar of Societies: all in the client's own words, and only inside the profile
 - Secretary, Public Relations and Media Affairs: Elaine Kagai. Her biography is the document `Elaine_Kagai_KENDSA_Leadership_Bio_Final`, used word for word, with its headings in sentence case. Evans uploaded a portrait the same day, with the one word "secretary": `file_000000002e40820b8b6e04601eaac09e` in Cloudinary, a cut-out with no background. It is taken to be hers
 - Treasurer: Stephen Arnold Kiplagat. A biography in the first person, pasted by Evans with a portrait (`WhatsApp_Image_2026-12-06_at_13.56.35` in Cloudinary). Evans gave the name afterwards, the same day. Its heading line, "Co-Founder, Treasurer, Board Director & Elections Chair – KENDSA", is the line under the name, without "– KENDSA". That first part stops in the middle of its last sentence, and the end of the sentence is a placeholder on the page. Evans pasted a second part later the same day, under the headings "What Do I Value About KENDSA?", "Why Should Every Nutrition Student Join KENDSA?" and "My Vision for KENDSA". It is used word for word, with two repairs to how it was typed: "kendsa" in small letters once, and two points of a list that had run together. It names "President Omollo", in the Treasurer's own words
+- Organizing Secretary: Joan Wawira Muchiri. Her profile is the document `Joan_Organizing_sec-3`, in the first person, which Evans supplied on 9 Dec 2026 with a portrait. It is used word for word, with its headings in sentence case and three changes. Its first line, "Organizing Secretary | Kenya Nutritionists and Dietitians Student Association (KENDSA)", is left out: the card gives the role and the page is KENDSA's own. Its second line, "Third-Year Student | Chuka University", is the line under her name, with a comma for the bar. The document spells KENDSA out as "Kenya Nutritionists and Dietitians Student Association", which is not the association's name (section 1), so her opening sentence has the confirmed name in its place: **Confirm** with Evans that this is right. Her six achievements were a paragraph each and are a list, as the Treasurer's are. She names "the 2026 KNDI Conference" and "the upcoming KENDSA National Conference" of 2027, in her own words. The portrait is not in Cloudinary yet, so her card has no photo
 
 | Role | What it does |
 | - | - |
@@ -351,7 +353,7 @@ separate piece of work with its own quotation.
 2. Whether there is an office address to show. **Answered on 5 Dec 2026, by Evans: there is no physical office.** The Contact Us page shows email, phone and social media only. Still open: whether there is a postal address
 3. Whether KNDI knows that the students' site follows the layout of its own site
 4. The label "What We Do" in place of "Services"
-5. Whether to name the current office holders and show their photos. **Answered in part on 6 Dec 2026, by Evans supplying three biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, and the other three office holders
+5. Whether to name the current office holders and show their photos. **Answered in part on 6 and 9 Dec 2026, by Evans supplying four biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, the Organizing Secretary's portrait in Cloudinary and Evans's word on the association's name in her opening sentence, and the other two office holders, the Vice President and the Secretary General
 6. The current list of standing committees
 7. Whether each partner is still current
 8. Whether the mentorship programme has started

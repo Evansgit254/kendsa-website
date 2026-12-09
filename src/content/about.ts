@@ -224,9 +224,9 @@ export const about: About = {
   ],
   // The leadership structure: each role and what it does. An office holder is
   // named only once their own biography has come from the client through
-  // Evans, which is taken as their agreement. Three have, on 6 Dec 2026.
-  // Each biography is the person's own wording. Headings that were all in
-  // capitals are in sentence case.
+  // Evans, which is taken as their agreement. Three did on 6 Dec 2026, and
+  // a fourth on 9 Dec 2026. Each biography is the person's own wording.
+  // Headings that were all in capitals are in sentence case.
   roles: [
     {
       title: "President",
@@ -347,6 +347,42 @@ I believe in building institutions, empowering people and creating a legacy that
     {
       title: "Organizing Secretary",
       text: "Coordinates event planning and logistics to ensure smooth and effective program implementation.",
+      // From the document "Joan_Organizing_sec-3", which Evans supplied on
+      // 9 Dec 2026 with a portrait. The line under her name is the document's
+      // "Third-Year Student | Chuka University", with a comma for the bar.
+      // The document spells KENDSA out as "Kenya Nutritionists and Dietitians
+      // Student Association", which is not the association's name, so her
+      // opening sentence has the confirmed name here. Her six achievements
+      // were a paragraph each and are a list. The portrait is not in
+      // Cloudinary yet, so the card has no photo.
+      holder: {
+        name: "Joan Wawira Muchiri",
+        note: "Third-Year Student, Chuka University",
+        bio: `I am Joan Wawira Muchiri, a third-year Nutrition and Dietetics student at Chuka University and the Organizing Secretary of the Kenya Nutrition and Dietetics Students Association (KENDSA). I support the coordination of association activities, strengthen communication among students and mobilize members across the country. I am passionate about student leadership, professional growth and creating opportunities for collaboration beyond the classroom.
+
+#### My bio & achievements
+
+- **National Student Mobilization:** Mobilizing nutrition and dietetics students across Kenya to increase participation and strengthen unity within KENDSA.
+- **Communication & Representation:** Strengthening communication channels between students and their institutional representatives, helping members stay informed and connected.
+- **Webinar Coordination:** Coordinating educational webinars that support knowledge sharing and professional development in nutrition, dietetics and public health.
+- **Nutrition & Health Awareness:** Coordinating activities for nutrition- and health-related awareness days, encouraging student involvement in advocacy and health promotion.
+- **Conference Mobilization:** Mobilizing students from different institutions to attend the 2026 KNDI Conference, creating opportunities for professional exposure, networking and learning.
+- **2027 National Conference Planning:** Contributing to preparations for the upcoming KENDSA National Conference, with a focus on bringing students together for learning, networking and collaboration.
+
+#### What I love about KENDSA
+
+I value KENDSA’s ability to unite nutrition and dietetics students from different institutions under a shared vision. It gives students a platform to exchange ideas, build professional networks, develop leadership skills and connect with practitioners and opportunities in the wider profession. Through conferences, webinars, mentorship and awareness initiatives, KENDSA helps students gain experiences that extend beyond their academic programmes. I especially appreciate the sense of community it creates and the opportunity for students to contribute to the future of nutrition and dietetics in Kenya.
+
+#### A message to fellow students
+
+I encourage every nutrition and dietetics student to make the most of KENDSA. Get involved, attend webinars and conferences, participate in awareness activities, share ideas and connect with students from other institutions. Whether your interests lie in clinical or community nutrition, food service management, research, public health or entrepreneurship, KENDSA offers opportunities to learn, contribute and grow.
+
+**KENDSA is your platform, your network and your opportunity to be part of something bigger than your individual institution. Get involved, stay connected and help shape the future of our profession.**
+
+#### My commitment
+
+As Organizing Secretary, I am committed to strengthening national student engagement, improving coordination and fostering collaboration across institutions. I aspire to help build an organized, inclusive and impactful KENDSA where students feel represented, opportunities are accessible and participation contributes to the growth of future nutrition and dietetics professionals.`,
+      },
     },
     {
       title: "Secretary – Public Relations & Media Affairs",
