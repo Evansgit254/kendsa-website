@@ -231,7 +231,7 @@ Facts for each entry:
 | September 2023 | KENDSA launched | "Official inauguration of KENDSA under the KNDI umbrella" | D26 s3, s9 |
 | January 2024 | The Great Millet Quest | A nutrition advocacy event at the University of Nairobi | D26 s10 |
 | 8 March 2024 | 1st (Inaugural) Annual KENDSA Scientific Conference | University of Nairobi, Upper Kabete Campus. "Over 1,086 participants (886 in-person, 200 virtual)". Photo album | ALB, HIST, D26 s9 |
-| March 2024 | 54th Session of the Codex Committee on Food Hygiene | KENDSA "represented the student voice". Ole Sereni Hotel | D26 s10 |
+| March 2024 | 54th Session of the Codex Committee on Food Hygiene | KENDSA "represented the student voice". Ole Sereni Hotel. One photo | D26 s10, EV |
 | 2024 | Kenya Healthcare Students Summit | Strathmore University | D26 s10 |
 | 2 to 10 July 2024 | "Inspiring the Next Generation" | A week-long interactive session of webinars | P25 s9, s11 |
 | 10 July 2024 | KNDI's letter of no objection | KNDI wrote to the Registrar of Societies that it had no objection to the registration of KENDSA. **Draft** wording | LETTER |
@@ -327,6 +327,7 @@ both before they go on the site.
 - On the same day he uploaded one photo of the 1st conference, `IMG_3304`. It is 848px wide, so a larger copy would look sharper. Its file number and its stage match the photos he gave for the 2nd conference: Evans to confirm which conference it shows
 - On the same day he uploaded four photos of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University. They are on a new entry in the timeline. KNDI's banners and the photo frame of its journal are in the pictures, as part of the scene
 - On 9 Dec 2026 Evans uploaded two photos as "2024 gala dinner pictures" and said more may come: `IMG-20261209-WA0004` and `IMG-20261209-WA0005`. They are on the entry for the 1st Annual KENDSA Gala Dinner of 7 December 2024, the only gala dinner of that year in the timeline. The second is on its side, so the entry uses an upright copy that Claude made in Cloudinary, `IMG-20261209-WA0005-upright`; Evans's upload is unchanged. Both are screenshots, the first with a black bar at its top and the second blurred and heavily filtered, so the originals would look better. Each was matched to the photo Evans sent in the chat by its shape and its colours as Cloudinary reports them. An event shows up to four photos
+- On the same day he uploaded one photo of the 54th Session of the Codex Committee on Food Hygiene, `IMG-20261209-WA0006`: a large group in front of the session's backdrop. It is on that entry in the timeline. It is a screenshot, 719 by 477, so it is enlarged on the page and a larger copy would look sharper. It looks like the session's own group photo and not one KENDSA took: **Confirm** with the client that it may be published, and whose photo it is to credit
 - Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
 - Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
 

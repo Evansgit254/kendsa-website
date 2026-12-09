@@ -67,6 +67,17 @@ export const about: About = {
       date: "Mar 2024",
       title: "54th Session of the Codex Committee on Food Hygiene",
       detail: "KENDSA represented the student voice. Ole Sereni Hotel",
+      // Uploaded by Evans on 9 Dec 2026 as a photo of this session. It is a
+      // screenshot 719px wide, so a larger copy would look sharper. The
+      // session's own backdrop is in the picture, as part of the scene.
+      photos: [
+        {
+          id: "IMG-20261209-WA0006",
+          alt: draft(
+            "A large group standing behind a long table, in front of the backdrop of the 54th Session of the Codex Committee on Food Hygiene",
+          ),
+        },
+      ],
     },
     {
       date: "2024",
