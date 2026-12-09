@@ -67,6 +67,17 @@ export const about: About = {
       date: "Mar 2024",
       title: "54th Session of the Codex Committee on Food Hygiene",
       detail: "KENDSA represented the student voice. Ole Sereni Hotel",
+      // Uploaded by Evans on 9 Dec 2026 as a photo of this session. It is a
+      // screenshot 719px wide, so a larger copy would look sharper. The
+      // session's own backdrop is in the picture, as part of the scene.
+      photos: [
+        {
+          id: "IMG-20261209-WA0006",
+          alt: draft(
+            "A large group standing behind a long table, in front of the backdrop of the 54th Session of the Codex Committee on Food Hygiene",
+          ),
+        },
+      ],
     },
     {
       date: "2024",
@@ -100,6 +111,25 @@ export const about: About = {
       date: "7 Dec 2024",
       title: "1st Annual KENDSA Gala Dinner",
       detail: "Maxland Hotel, Juja",
+      // Uploaded by Evans on 9 Dec 2026 as "2024 gala dinner pictures", with
+      // more perhaps to come. His second upload, "IMG-20261209-WA0005", is on
+      // its side, so the photo here is an upright copy that Claude made in
+      // Cloudinary from it. His upload is unchanged. The descriptions say
+      // only what the photos show.
+      photos: [
+        {
+          id: "IMG-20261209-WA0004",
+          alt: draft(
+            "Three people in evening wear standing in front of a KENDSA banner",
+          ),
+        },
+        {
+          id: "IMG-20261209-WA0005-upright",
+          alt: draft(
+            "Guests standing beside dinner tables laid in white and orange, some of them clapping",
+          ),
+        },
+      ],
     },
     {
       date: "7 Feb 2025",
@@ -224,9 +254,12 @@ export const about: About = {
   ],
   // The leadership structure: each role and what it does. An office holder is
   // named only once their own biography has come from the client through
-  // Evans, which is taken as their agreement. Three have, on 6 Dec 2026.
-  // Each biography is the person's own wording. Headings that were all in
-  // capitals are in sentence case.
+  // Evans, which is taken as their agreement. Three did on 6 Dec 2026, and
+  // three more on 9 Dec 2026. Each biography is the person's own wording.
+  // Headings that were all in capitals are in sentence case.
+  //
+  // The first six roles are the client's leadership structure, in its order
+  // and its words. The seventh is not in it: see the note there.
   roles: [
     {
       title: "President",
@@ -283,6 +316,33 @@ The power of collective student leadership and the opportunity to create lasting
     {
       title: "Vice President",
       text: "Supports the President by coordinating committees, overseeing program progress, and strengthening internal leadership.",
+      // From the document "Ivys_Bio", a PDF that Evans supplied on 9 Dec 2026
+      // with a portrait he had uploaded. The block at its head is left out:
+      // her name, two lines under it, her photo and her own contact details,
+      // which are not for the site and are written nowhere in this
+      // repository. The biography is word for word under the document's own
+      // heading, with the phrases she set in bold. The card has no line under
+      // her name, because the lines in the head give professional titles: see
+      // the content brief, section 4, for that and for what the client is to
+      // confirm in the biography.
+      holder: {
+        name: "Ivy Njeri Njoroge",
+        image: {
+          id: "IMG-20261209-WA0003",
+          alt: draft("Portrait of Ivy Njeri Njoroge"),
+        },
+        bio: `#### Full professional bio
+
+Ivy Njeri Njoroge is a Nutritionist and Dietitian, a passionate **nutrition educator**, and a nationally recognised nutrition leader based in Nairobi, Kenya. She is pursuing a BSc in Food, Nutrition and Dietetics at Kenyatta University and serves as **Vice President of the Kenya Nutrition and Dietetics Students Association (KENDSA)**, having previously held the position of National MIYCN Officer. She has a unique interest in Reproductive, Maternal, Newborn, Child, and Adolescent Health and Nutrition (RMNCAH-N), with a steadfast commitment to improving nutrition outcomes across the critical **first 1,000 days of life**. She is also passionate about **holistic health** (nutrition and wellness), **nutrition advocacy**, and **leadership in healthcare**. Her slogan is “Nutritionists are the future doctors.”
+
+Ivy is currently interning as a **Nutrition Educator and Advisor at Xana Life**, including in its pharmacy, where she creates public nutrition education content on healthy living and chronic disease prevention, supports community medical camps, and trains pharmacists in basic nutrition. She has also spoken as a panelist and on live sessions during commemorations of various health days, and has led awareness campaigns across a wide range of nutrition topics.
+
+As Vice President of KENDSA, Ivy drives nutrition advocacy and partnerships, including the **3rd and 4th Annual KENDSA Food and Nutrition Conferences**. She has driven international collaborations with partners in Tanzania, Uganda, Ethiopia, Zambia, Zimbabwe, Nigeria and Rwanda, and under her leadership KENDSA won the **JND Nairobi Award for Resource and Student Mobilization** from KNDI in 2026. She was also the **Official Team Leader and Coach of Team Kenya** in the Pan-African Clinical Nutrition Quiz Competition 2026, an eight-country contest, where she led the team to **2nd place**.
+
+A bold communicator and digital advocate, Ivy is the founder of **Ivy the Nutritionist**, a personal brand creating evidence-based content across Instagram, TikTok, LinkedIn, Facebook, and X. It makes nutrition accessible, relatable, and unapologetically African for mothers, caregivers, health professionals, and the general public. She is also the **co-founder of Fruits 4 Lyf**, a Nairobi fruit-wellness venture that pairs fruit packs with education-first nutrition guidance.
+
+Ivy is a member of the **MILIRDARIO Nutrition and Health Research Journal Club**, where she works on research papers and projects on nutrition and health. She is a recipient of the **Young Student Leader of the Year 2026** award at the Golden Voice East Africa Awards. Her vision is an East Africa where every mother and child has access to the nutrition knowledge and care they deserve.`,
+      },
     },
     {
       title: "Secretary General",
@@ -347,6 +407,46 @@ I believe in building institutions, empowering people and creating a legacy that
     {
       title: "Organizing Secretary",
       text: "Coordinates event planning and logistics to ensure smooth and effective program implementation.",
+      // From the document "Joan_Organizing_sec-3", which Evans supplied on
+      // 9 Dec 2026 with a portrait. The line under her name is the document's
+      // "Third-Year Student | Chuka University", with a comma for the bar.
+      // The document spells KENDSA out as "Kenya Nutritionists and Dietitians
+      // Student Association", which is not the association's name, so her
+      // opening sentence has the confirmed name here. Her six achievements
+      // were a paragraph each and are a list. Evans uploaded the portrait
+      // the same day.
+      holder: {
+        name: "Joan Wawira Muchiri",
+        note: "Third-Year Student, Chuka University",
+        image: {
+          id: "IMG-20261209-WA0001",
+          alt: draft("Portrait of Joan Wawira Muchiri"),
+        },
+        bio: `I am Joan Wawira Muchiri, a third-year Nutrition and Dietetics student at Chuka University and the Organizing Secretary of the Kenya Nutrition and Dietetics Students Association (KENDSA). I support the coordination of association activities, strengthen communication among students and mobilize members across the country. I am passionate about student leadership, professional growth and creating opportunities for collaboration beyond the classroom.
+
+#### My bio & achievements
+
+- **National Student Mobilization:** Mobilizing nutrition and dietetics students across Kenya to increase participation and strengthen unity within KENDSA.
+- **Communication & Representation:** Strengthening communication channels between students and their institutional representatives, helping members stay informed and connected.
+- **Webinar Coordination:** Coordinating educational webinars that support knowledge sharing and professional development in nutrition, dietetics and public health.
+- **Nutrition & Health Awareness:** Coordinating activities for nutrition- and health-related awareness days, encouraging student involvement in advocacy and health promotion.
+- **Conference Mobilization:** Mobilizing students from different institutions to attend the 2026 KNDI Conference, creating opportunities for professional exposure, networking and learning.
+- **2027 National Conference Planning:** Contributing to preparations for the upcoming KENDSA National Conference, with a focus on bringing students together for learning, networking and collaboration.
+
+#### What I love about KENDSA
+
+I value KENDSA’s ability to unite nutrition and dietetics students from different institutions under a shared vision. It gives students a platform to exchange ideas, build professional networks, develop leadership skills and connect with practitioners and opportunities in the wider profession. Through conferences, webinars, mentorship and awareness initiatives, KENDSA helps students gain experiences that extend beyond their academic programmes. I especially appreciate the sense of community it creates and the opportunity for students to contribute to the future of nutrition and dietetics in Kenya.
+
+#### A message to fellow students
+
+I encourage every nutrition and dietetics student to make the most of KENDSA. Get involved, attend webinars and conferences, participate in awareness activities, share ideas and connect with students from other institutions. Whether your interests lie in clinical or community nutrition, food service management, research, public health or entrepreneurship, KENDSA offers opportunities to learn, contribute and grow.
+
+**KENDSA is your platform, your network and your opportunity to be part of something bigger than your individual institution. Get involved, stay connected and help shape the future of our profession.**
+
+#### My commitment
+
+As Organizing Secretary, I am committed to strengthening national student engagement, improving coordination and fostering collaboration across institutions. I aspire to help build an organized, inclusive and impactful KENDSA where students feel represented, opportunities are accessible and participation contributes to the growth of future nutrition and dietetics professionals.`,
+      },
     },
     {
       title: "Secretary – Public Relations & Media Affairs",
@@ -385,6 +485,53 @@ Having joined KENDSA while in her third year at Egerton University, Elaine value
 She appreciates KENDSA’s ability to bring nutrition and dietetics students together, create professional development opportunities and provide a space for meaningful engagement within the field. Looking ahead, she hopes to see KENDSA extend its reach to more universities and become an increasingly recognised platform for advocating accurate, evidence-based nutrition information and promoting the value of the nutrition and dietetics profession.
 
 > “I believe in using communication, creativity and collaboration to amplify student voices, strengthen the nutrition community and make accurate nutrition information more accessible.”`,
+      },
+    },
+    // Not one of the six roles in the client's presentation. The post comes
+    // from the holder's own biography, the document
+    // "Njoroge_Hilda_-_Professional_Biography", which Evans supplied on
+    // 9 Dec 2026 with a portrait. He uploaded the portrait the same day. The
+    // document's subtitle, "Personal Secretary to the President, KENDSA", is
+    // the role's title, without ", KENDSA". The client gave no line on what
+    // the role does, so that line is a draft made from the biography. The
+    // biography is word for word, without the line "Dec 6, 2026 · @Dr.Hilda"
+    // under its title. Its last line was in italics and is set as a
+    // quotation, as Elaine Kagai's is.
+    {
+      title: "Personal Secretary to the President",
+      text: draft(
+        "Links the President’s office with the wider membership: manages correspondence, coordinates schedules and meetings, keeps accurate records, and sees that decisions are communicated clearly and followed through.",
+      ),
+      holder: {
+        name: "Njoroge Hilda",
+        image: {
+          id: "IMG-20261209-WA0002",
+          alt: draft("Portrait of Njoroge Hilda"),
+        },
+        bio: `#### Biography
+
+Njoroge Hilda is a Nutrition and Dietetics student at the Technical University of Kenya and serves as Personal Secretary to the President of KENDSA. She is a dependable, organized and people-focused young leader who believes that strong student communities are built on clear communication, accountability and a willingness to serve.
+
+As Personal Secretary, Hilda is the link between the President’s office and the wider membership. She manages correspondence, coordinates schedules and meetings, keeps accurate records and ensures that decisions made at the top are communicated clearly and followed through. Her attention to detail and calm, professional manner help the leadership team run efficiently and make members feel heard and informed.
+
+Hilda is also an active member of TUKNDSA, the association for nutrition and dietetics students at her university. Through it, she is part of a community of future nutrition professionals who share her passion for improving health and well-being. Balancing her studies with leadership at both the university and national level has strengthened her discipline, time management and teamwork.
+
+#### What KENDSA Means to Hilda
+
+For Hilda, KENDSA is more than an association. It is a family, a training ground and a platform for purpose. It is where she has learned that leadership is not about titles but about showing up, listening and getting things done for others.
+
+Working closely with the President has taught her professionalism, responsibility and the value of every role in a team, however behind the scenes. As a future dietitian, she sees KENDSA as the place where classroom knowledge meets real-world impact and where her voice and her work matter.
+
+#### Why Students Should Join KENDSA
+
+Hilda encourages every student to be part of KENDSA because:
+
+- **It builds real skills.** Members gain hands-on experience in leadership, communication, organization and teamwork that classrooms alone cannot provide.
+- **It opens doors.** KENDSA connects students with peers, mentors and opportunities that can shape their careers.
+- **It gives students a voice.** Members take part in shaping the issues, events and decisions that affect them.
+- **It offers belonging.** In a busy university life, KENDSA provides a supportive community where every student is welcome.
+
+> “Great careers are built on knowledge, but great futures are built on community. Join KENDSA and grow with us.”`,
       },
     },
   ],

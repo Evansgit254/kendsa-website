@@ -54,7 +54,11 @@ async function insertNotice(
   return String(rows[0].slug);
 }
 
-describe("migrations", () => {
+// Two of these tests start a Postgres of their own, and the first one to do
+// so in a run also waits while PGlite loads. On a slow machine, such as the
+// one that runs CI, that takes longer than the five seconds a test is given
+// unless it says otherwise, so the tests here are given thirty.
+describe("migrations", { timeout: 30_000 }, () => {
   it("are numbered files, in order", () => {
     expect(listMigrations(migrationsDir)).toEqual([
       "001_init.sql",

@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.10, 6 December 2026. An office holder can have a line under the name and a biography, which About Us opens in place (sections 6.2 and 7). Version 1.9 let a service carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.11, 9 December 2026. The home page's callout announces registration for the 2027 conference and opens the client's own registration form (section 7.2). Version 1.10 let an office holder have a line under the name and a biography, which About Us opens in place (sections 6.2 and 7). Version 1.9 let a service carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -713,14 +713,23 @@ Payment is by M-Pesa. The payment details are on the registration poster.
 - Instagram: @KENDSA
 ```
 
-**The home page.** Until the client says otherwise, `home.callout` is:
+**The home page.** Since 9 December 2026, on Evans's instruction, `home.callout` announces
+registration and opens the client's own registration form. Until the client says otherwise, it is:
 
-- Heading: Call for abstracts is now open
-- Text: Share your research at the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards, Kisii University, 3 and 4 March 2027. Abstracts close on 30 January 2027.
-- Link: "Read the call for abstracts", to `/news/call-for-abstracts-2027`
+- Heading: Registration is now open
+- Text: Register for the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards, Kisii University, 3 and 4 March 2027. Early bird fees end on 28 December 2026.
+- Link: "Register for the conference", to `https://forms.gle/ifSwWM25khuYdRo49`
 
-After 30 January 2027 that callout is out of date. Evans decides with the client whether it then
-points to information about the conference or is hidden.
+The wording is a draft. The form is a Google Form that the client runs: it takes registrations,
+requests for accommodation and payment details. The site only links to it
+and builds none of it, so section 3.2 is unchanged. It opens in a new tab, as every link to another
+site does.
+
+The last sentence of the text is out of date after 28 December 2026: the late bird deadline is
+2 March 2027. After the conference the whole callout is out of date, and Evans decides with the
+client whether it then points to something else or is hidden. Until 9 December 2026 the callout
+announced the call for abstracts, which the hero's second button, the conference's entry on the
+services page and the footer still open.
 
 **Payment details.** The call for abstracts poster carries the M-Pesa and bank details for the fee,
 and the registration poster carries the M-Pesa details for registration. The notices do not, so
@@ -847,7 +856,7 @@ a pause is slower. Caching keeps that delay away from ordinary page views.
 
 - When `DATABASE_URL` is not set, the data functions return the sample rows in `db/sample-data.ts` and log one warning. This lets the site be built and reviewed before the database exists, and lets the build run in CI
 - Sample rows are plainly samples, with titles such as "Sample notice: office closure dates". They never say anything that could pass as a real statement by the client
-- The fallback data also holds the two real notices in section 7.2, so the home page callout has a page to open before the database exists
+- The fallback data also holds the real notices in section 7.2, so the home page's links to them have a page to open before the database exists
 - On the launched site, which is any build where `ALLOW_INDEXING` is `true`, a missing `DATABASE_URL` is an error that fails the build. Sample data is never served there. Before launch the same Vercel environment serves the staging site, which runs on sample data until the database is added
 
 ### 8.6 How the client updates content

@@ -22,16 +22,18 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | HIST | A message listing the themes and sub-themes of the first three conferences | 3 Dec 2026 |
 | D26 | Presentation "KENDSA 2026 Conference Presentation", 23 slides | 3 Dec 2026 |
 | P25 | Presentation "KENDSA Strategic Plans 2025", 31 slides. Its title slide is dated 7 March 2025 | 3 Dec 2026 |
-| EV | Evans's own word, with photos he uploaded to Cloudinary | 6 Dec 2026 |
-| PROF | Three leadership profiles: two documents and one text Evans pasted (section 4) | 6 Dec 2026 |
+| EV | Evans's own word, with photos he uploaded to Cloudinary | 6 and 9 Dec 2026 |
+| PROF | Six leadership profiles: five documents and one text Evans pasted (section 4) | 6 and 9 Dec 2026 |
 | CERT | Certificate of registration under the Societies Act, registration number SOCA-AKTYOWB, dated 7 November 2024 | 6 Dec 2026 |
 | LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024 | 6 Dec 2026 |
 | HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder | 6 Dec 2026 |
+| FORM | The client's registration form for the 2027 conference, a Google Form at `https://forms.gle/ifSwWM25khuYdRo49`, sent by Evans with the words "link is ready!". It calls itself the registration portal, and takes registrations, requests for accommodation and payment details | 9 Dec 2026 |
 
 A reference such as "D26 s3" means slide 3 of that presentation.
 
 PROF, CERT, LETTER and HISTDOC are in `docs/client-private/`, which is not in the repository: the
-repository is public, and these are not public documents.
+repository is public, and these are not public documents. The three profiles of 9 Dec 2026 reached Claude in a chat
+and not through the project folder, so Evans is to put the documents there himself.
 
 ## 1. Identity: `site.ts`
 
@@ -82,7 +84,7 @@ every page, uses none of KNDI's wording, and offers none of KNDI's services.
 | `hero.primary` | "About KENDSA", to `/about` | **Draft** label |
 | `hero.secondary` | "Call for abstracts", to `/news/call-for-abstracts-2027` | **Draft** label |
 | `band.lineOne`, `band.lineTwo` | "Advancing Nutrition and Dietetics" and "in Kenya and Beyond" | The tagline, split in two |
-| `callout` | The call for abstracts, as in spec section 7.2 | POST |
+| `callout` | Registration for the 2027 conference, with a button to the client's registration form, as in spec section 7.2. **Draft** wording. Until 9 Dec 2026 it was the call for abstracts | FORM, POST |
 | `servicesHeading` | "What does KENDSA do?" | **Draft** |
 | `trust.heading` | "Why KENDSA exists" | D26 s4 title, adapted |
 | `trust.cards` | The three cards below. Each links to `/about#why` | D26 s4 |
@@ -168,11 +170,14 @@ Facts for each entry:
 
 **History**, with the id `history`: the timeline in section 5.
 
-**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. On 6 Dec 2026 Evans supplied the biographies of three of them, which is taken as their agreement to be named:
+**Leadership structure** (D26 s6). The client gave roles and what each does, not names. **Confirm** whether to name the current office holders and show their photos. Evans supplied the biographies of three of them on 6 Dec 2026 and of two more on 9 Dec 2026, which is taken as their agreement to be named:
 
 - President: George Omollo (Otieno Omollo), "Founder & President". His profile is the document `George_Omollo_KENDSA_Leadership_Profile`, which says it was "prepared for the Leadership Board section of the KENDSA website". It is used word for word, without its letterhead and its closing line. His portrait is `GEORGE_OMOLLO_Passport_24_1` in Cloudinary. The profile names Dr. David Okeyo of KNDI and Prof. Ruth K. Oniang'o, lists three awards, and says KENDSA was registered with the Registrar of Societies: all in the client's own words, and only inside the profile
 - Secretary, Public Relations and Media Affairs: Elaine Kagai. Her biography is the document `Elaine_Kagai_KENDSA_Leadership_Bio_Final`, used word for word, with its headings in sentence case. Evans uploaded a portrait the same day, with the one word "secretary": `file_000000002e40820b8b6e04601eaac09e` in Cloudinary, a cut-out with no background. It is taken to be hers
 - Treasurer: Stephen Arnold Kiplagat. A biography in the first person, pasted by Evans with a portrait (`WhatsApp_Image_2026-12-06_at_13.56.35` in Cloudinary). Evans gave the name afterwards, the same day. Its heading line, "Co-Founder, Treasurer, Board Director & Elections Chair – KENDSA", is the line under the name, without "– KENDSA". That first part stops in the middle of its last sentence, and the end of the sentence is a placeholder on the page. Evans pasted a second part later the same day, under the headings "What Do I Value About KENDSA?", "Why Should Every Nutrition Student Join KENDSA?" and "My Vision for KENDSA". It is used word for word, with two repairs to how it was typed: "kendsa" in small letters once, and two points of a list that had run together. It names "President Omollo", in the Treasurer's own words
+- Organizing Secretary: Joan Wawira Muchiri. Her profile is the document `Joan_Organizing_sec-3`, in the first person, which Evans supplied on 9 Dec 2026 with a portrait. It is used word for word, with its headings in sentence case and three changes. Its first line, "Organizing Secretary | Kenya Nutritionists and Dietitians Student Association (KENDSA)", is left out: the card gives the role and the page is KENDSA's own. Its second line, "Third-Year Student | Chuka University", is the line under her name, with a comma for the bar. The document spells KENDSA out as "Kenya Nutritionists and Dietitians Student Association", which is not the association's name (section 1), so her opening sentence has the confirmed name in its place: **Confirm** with Evans that this is right. Her six achievements were a paragraph each and are a list, as the Treasurer's are. She names "the 2026 KNDI Conference" and "the upcoming KENDSA National Conference" of 2027, in her own words. Evans uploaded her portrait the same day, one of two he uploaded without saying whose each was: `IMG-20261209-WA0001` in Cloudinary, matched to the photo he sent with her profile by its shape and its colours as Cloudinary reports them. **Confirm** with Evans that it is hers
+- Vice President: Ivy Njeri Njoroge. Her biography is the document `Ivys_Bio`, a PDF whose own title is "Ivy Njeri Njoroge - Professional Bio", which Evans supplied on 9 Dec 2026 with a portrait. It is in the third person and is used word for word under its own heading, "Full professional bio", with the phrases she set in bold. The block at the head of the document is left out, as the President's letterhead was: her name, the lines "Nutrition Educator & Dietitian" and "Nutritionist · Advocate · VP, KENDSA", her photo, and her own email address, phone number, city and Instagram handle. Her contact details are personal: they are not on the site and are not written in this repository. The card has no line under her name, because the two lines in the head give professional titles. **Confirm** three points with the client before launch. First, the biography calls her "a Nutritionist and Dietitian" and also says she is pursuing her degree, and its head calls her a dietitian: KNDI registers nutritionists and dieticians, so the client is to say whether those words stand. Second, it says that "under her leadership KENDSA won the JND Nairobi Award for Resource and Student Mobilization from KNDI in 2026", and the President's profile lists what seems to be the same award as his own, as an "Emerging Leader": each is left in the person's own words. Third, it names her own brand, a business she co-founded and the company where she is an intern, which the client may not want on the association's site. Her portrait is `IMG-20261209-WA0003` in Cloudinary, which Evans uploaded the same day: 413 by 531, the size of the photo he sent with the biography, and with its colours. That is small for a portrait shown up to 320px wide on sharp screens, so a larger copy would be better
+- Personal Secretary to the President: Njoroge Hilda. This post is not one of the six roles the client gave (D26 s6). It comes from her own biography, the document `Njoroge_Hilda_-_Professional_Biography`, which Evans supplied on 9 Dec 2026 with a portrait, so the leadership structure on the page has a seventh card, after the six. **Confirm** with the client that the post belongs there, and where it goes in the order. The client gave no line on what the role does, so the line on the card is a **Draft** made from the biography. The biography is in the third person and is used word for word, without the line "Dec 6, 2026 · @Dr.Hilda" under its title. Its subtitle, "Personal Secretary to the President, KENDSA", is the role's title, without ", KENDSA". Its last line, in italics in the document, is set as a quotation, as Elaine Kagai's is. It names TUKNDSA, the association of nutrition and dietetics students at the Technical University of Kenya, in her own words. Her name is in the order her document gives it. Her portrait is `IMG-20261209-WA0002` in Cloudinary, matched to the photo Evans sent with the biography by its shape and its colours as Cloudinary reports them. **Confirm** with Evans that it is hers
 
 | Role | What it does |
 | - | - |
@@ -182,6 +187,7 @@ Facts for each entry:
 | Treasurer | "Manages financial planning, records, and reporting to ensure transparency and accountability." |
 | Organizing Secretary | "Coordinates event planning and logistics to ensure smooth and effective program implementation." |
 | Secretary – Public Relations & Media Affairs | "Leads public relations and communications to enhance visibility, engagement, and KENDSA’s public image." |
+| Personal Secretary to the President | Not in the presentation. **Draft**, from the holder's biography: "Links the President’s office with the wider membership: manages correspondence, coordinates schedules and meetings, keeps accurate records, and sees that decisions are communicated clearly and followed through." |
 
 **Standing committees** (D26 s7). P25 s9 and s10 also mention Research and Public Health as committee themes. **Confirm** the current list.
 
@@ -226,12 +232,12 @@ Facts for each entry:
 | September 2023 | KENDSA launched | "Official inauguration of KENDSA under the KNDI umbrella" | D26 s3, s9 |
 | January 2024 | The Great Millet Quest | A nutrition advocacy event at the University of Nairobi | D26 s10 |
 | 8 March 2024 | 1st (Inaugural) Annual KENDSA Scientific Conference | University of Nairobi, Upper Kabete Campus. "Over 1,086 participants (886 in-person, 200 virtual)". Photo album | ALB, HIST, D26 s9 |
-| March 2024 | 54th Session of the Codex Committee on Food Hygiene | KENDSA "represented the student voice". Ole Sereni Hotel | D26 s10 |
+| March 2024 | 54th Session of the Codex Committee on Food Hygiene | KENDSA "represented the student voice". Ole Sereni Hotel. One photo | D26 s10, EV |
 | 2024 | Kenya Healthcare Students Summit | Strathmore University | D26 s10 |
 | 2 to 10 July 2024 | "Inspiring the Next Generation" | A week-long interactive session of webinars | P25 s9, s11 |
 | 10 July 2024 | KNDI's letter of no objection | KNDI wrote to the Registrar of Societies that it had no objection to the registration of KENDSA. **Draft** wording | LETTER |
 | 7 November 2024 | Registered under the Societies Act | Certificate of registration from the Registrar of Societies. Registration number SOCA-AKTYOWB. **Draft** wording | CERT |
-| 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja | D26 s11, P25 s6 |
+| 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja. Two photos | D26 s11, P25 s6, EV |
 | 7 February 2025 | Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala | Sponsored by KENDSA. The album message calls it "Food and Nutrition Awards" and gives the venue as CHAK hotel, Nairobi. Photo album | ALB, D26 s11, P25 s6 |
 | 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album | ALB, HIST |
 | 21 November 2025 | Food & Nutrition Symposium | Panafric Hotel, Nairobi. Photo album | ALB |
@@ -321,6 +327,8 @@ both before they go on the site.
 - On the same day Evans asked for the conference poster on the home page's first "What does KENDSA do?" card. It is the theme poster of the 2027 conference, `conference-theme-poster` in Cloudinary, the one attached to the conference notice. It is the `image` of the first entry in `services.ts`, shown whole. Its description is a draft made from the poster's own words
 - On the same day he uploaded one photo of the 1st conference, `IMG_3304`. It is 848px wide, so a larger copy would look sharper. Its file number and its stage match the photos he gave for the 2nd conference: Evans to confirm which conference it shows
 - On the same day he uploaded four photos of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University. They are on a new entry in the timeline. KNDI's banners and the photo frame of its journal are in the pictures, as part of the scene
+- On 9 Dec 2026 Evans uploaded two photos as "2024 gala dinner pictures" and said more may come: `IMG-20261209-WA0004` and `IMG-20261209-WA0005`. They are on the entry for the 1st Annual KENDSA Gala Dinner of 7 December 2024, the only gala dinner of that year in the timeline. The second is on its side, so the entry uses an upright copy that Claude made in Cloudinary, `IMG-20261209-WA0005-upright`; Evans's upload is unchanged. Both are screenshots, the first with a black bar at its top and the second blurred and heavily filtered, so the originals would look better. Each was matched to the photo Evans sent in the chat by its shape and its colours as Cloudinary reports them. An event shows up to four photos
+- On the same day he uploaded one photo of the 54th Session of the Codex Committee on Food Hygiene, `IMG-20261209-WA0006`: a large group in front of the session's backdrop. It is on that entry in the timeline. It is a screenshot, 719 by 477, so it is enlarged on the page and a larger copy would look sharper. It looks like the session's own group photo and not one KENDSA took: **Confirm** with the client that it may be published, and whose photo it is to credit
 - Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
 - Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
 
@@ -351,7 +359,7 @@ separate piece of work with its own quotation.
 2. Whether there is an office address to show. **Answered on 5 Dec 2026, by Evans: there is no physical office.** The Contact Us page shows email, phone and social media only. Still open: whether there is a postal address
 3. Whether KNDI knows that the students' site follows the layout of its own site
 4. The label "What We Do" in place of "Services"
-5. Whether to name the current office holders and show their photos. **Answered in part on 6 Dec 2026, by Evans supplying three biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, and the other three office holders
+5. Whether to name the current office holders and show their photos. **Answered in part on 6 and 9 Dec 2026, by Evans supplying six biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, Evans's word that each of the three portraits of 9 Dec 2026 is on the right card and his word on the association's name in the Organizing Secretary's opening sentence, whether the post of Personal Secretary to the President belongs in the leadership structure, where it goes in the order and the client's own line on what it does, the three points to confirm in the Vice President's biography (section 4), and the one office holder left, the Secretary General
 6. The current list of standing committees
 7. Whether each partner is still current
 8. Whether the mentorship programme has started

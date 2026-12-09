@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { home } from "../../src/content/home";
 import { pages } from "../../src/content/pages";
 import { site } from "../../src/content/site";
 
@@ -216,12 +217,14 @@ test.describe("links to other sites", () => {
   test("open in a new tab, say so, and carry noopener noreferrer", async ({
     page,
   }) => {
-    // The only links to other sites in the built-in content are the social
-    // media profiles in the footer, and none is linked until the client
+    // The links to other sites in the built-in content are the home page's
+    // callout, while it opens the client's registration form, and the social
+    // media profiles in the footer, of which none is linked until the client
     // confirms each one. tests/unit/app-link.test.tsx checks the same thing
     // without needing one.
     test.skip(
-      site.socials.length === 0,
+      site.socials.length === 0 &&
+        !/^https?:\/\//.test(home.callout?.link.href ?? ""),
       "The content holds no link to another site yet.",
     );
     await page.goto("/");

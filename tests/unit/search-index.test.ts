@@ -118,6 +118,11 @@ describe("searchPages", () => {
     expect(hrefs("Elaine Kagai")).toContain("/about");
     expect(hrefs("Kiplagat")).toContain("/about");
     expect(hrefs("George Omollo")).toContain("/about");
+    expect(hrefs("Joan Wawira Muchiri")).toContain("/about");
+    expect(hrefs("Chuka University")).toContain("/about");
+    expect(hrefs("Ivy Njeri Njoroge")).toContain("/about");
+    expect(hrefs("Njoroge Hilda")).toContain("/about");
+    expect(hrefs("TUKNDSA")).toContain("/about");
     // The registration, from the certificate.
     expect(hrefs("SOCA-AKTYOWB")).toContain("/about");
     expect(hrefs("EUNADSA")).toContain("/about");

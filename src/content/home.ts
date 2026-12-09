@@ -9,8 +9,10 @@ import type { Home } from "./types";
 // The three photos are in Cloudinary, from the client's albums. Evans chose
 // them on 5 December 2026. Their descriptions say only what the photo shows.
 //
-// The callout comes from the call for abstracts (spec section 7.2). After
-// 30 January 2027 it is out of date.
+// The callout announces registration for the 2027 conference and opens the
+// client's own registration form, which Evans sent on 9 December 2026 (spec
+// section 7.2). Its wording is a draft. Its last sentence is out of date
+// after 28 December 2026, and all of it after the conference.
 export const home: Home = {
   hero: {
     headline: "The Pulse of Kenya’s Future Nutritionists",
@@ -37,11 +39,13 @@ export const home: Home = {
     image: { id: "DSC02069", alt: "" },
   },
   callout: {
-    heading: "Call for abstracts is now open",
-    text: "Share your research at the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards, Kisii University, 3 and 4 March 2027. Abstracts close on 30 January 2027.",
+    heading: draft("Registration is now open"),
+    text: draft(
+      "Register for the 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards, Kisii University, 3 and 4 March 2027. Early bird fees end on 28 December 2026.",
+    ),
     link: {
-      label: "Read the call for abstracts",
-      href: "/news/call-for-abstracts-2027",
+      label: draft("Register for the conference"),
+      href: "https://forms.gle/ifSwWM25khuYdRo49",
     },
   },
   servicesHeading: draft("What does KENDSA do?"),
