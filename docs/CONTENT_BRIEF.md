@@ -23,7 +23,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | D26 | Presentation "KENDSA 2026 Conference Presentation", 23 slides | 3 Dec 2026 |
 | P25 | Presentation "KENDSA Strategic Plans 2025", 31 slides. Its title slide is dated 7 March 2025 | 3 Dec 2026 |
 | EV | Evans's own word, with photos he uploaded to Cloudinary | 6 Dec 2026 |
-| PROF | Four leadership profiles: three documents and one text Evans pasted (section 4) | 6 and 9 Dec 2026 |
+| PROF | Five leadership profiles: four documents and one text Evans pasted (section 4) | 6 and 9 Dec 2026 |
 | CERT | Certificate of registration under the Societies Act, registration number SOCA-AKTYOWB, dated 7 November 2024 | 6 Dec 2026 |
 | LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024 | 6 Dec 2026 |
 | HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder | 6 Dec 2026 |
@@ -31,8 +31,8 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 A reference such as "D26 s3" means slide 3 of that presentation.
 
 PROF, CERT, LETTER and HISTDOC are in `docs/client-private/`, which is not in the repository: the
-repository is public, and these are not public documents. The profile of 9 Dec 2026 reached Claude in a chat
-and not through the project folder, so Evans is to put the document there himself.
+repository is public, and these are not public documents. The two profiles of 9 Dec 2026 reached Claude in a chat
+and not through the project folder, so Evans is to put the documents there himself.
 
 ## 1. Identity: `site.ts`
 
@@ -175,6 +175,7 @@ Facts for each entry:
 - Secretary, Public Relations and Media Affairs: Elaine Kagai. Her biography is the document `Elaine_Kagai_KENDSA_Leadership_Bio_Final`, used word for word, with its headings in sentence case. Evans uploaded a portrait the same day, with the one word "secretary": `file_000000002e40820b8b6e04601eaac09e` in Cloudinary, a cut-out with no background. It is taken to be hers
 - Treasurer: Stephen Arnold Kiplagat. A biography in the first person, pasted by Evans with a portrait (`WhatsApp_Image_2026-12-06_at_13.56.35` in Cloudinary). Evans gave the name afterwards, the same day. Its heading line, "Co-Founder, Treasurer, Board Director & Elections Chair – KENDSA", is the line under the name, without "– KENDSA". That first part stops in the middle of its last sentence, and the end of the sentence is a placeholder on the page. Evans pasted a second part later the same day, under the headings "What Do I Value About KENDSA?", "Why Should Every Nutrition Student Join KENDSA?" and "My Vision for KENDSA". It is used word for word, with two repairs to how it was typed: "kendsa" in small letters once, and two points of a list that had run together. It names "President Omollo", in the Treasurer's own words
 - Organizing Secretary: Joan Wawira Muchiri. Her profile is the document `Joan_Organizing_sec-3`, in the first person, which Evans supplied on 9 Dec 2026 with a portrait. It is used word for word, with its headings in sentence case and three changes. Its first line, "Organizing Secretary | Kenya Nutritionists and Dietitians Student Association (KENDSA)", is left out: the card gives the role and the page is KENDSA's own. Its second line, "Third-Year Student | Chuka University", is the line under her name, with a comma for the bar. The document spells KENDSA out as "Kenya Nutritionists and Dietitians Student Association", which is not the association's name (section 1), so her opening sentence has the confirmed name in its place: **Confirm** with Evans that this is right. Her six achievements were a paragraph each and are a list, as the Treasurer's are. She names "the 2026 KNDI Conference" and "the upcoming KENDSA National Conference" of 2027, in her own words. Evans uploaded her portrait the same day, one of two he uploaded without saying whose each was: `IMG-20261209-WA0001` in Cloudinary, matched to the photo he sent with her profile by its shape and its colours as Cloudinary reports them. **Confirm** with Evans that it is hers
+- Personal Secretary to the President: Njoroge Hilda. This post is not one of the six roles the client gave (D26 s6). It comes from her own biography, the document `Njoroge_Hilda_-_Professional_Biography`, which Evans supplied on 9 Dec 2026 with a portrait, so the leadership structure on the page has a seventh card, after the six. **Confirm** with the client that the post belongs there, and where it goes in the order. The client gave no line on what the role does, so the line on the card is a **Draft** made from the biography. The biography is in the third person and is used word for word, without the line "Dec 6, 2026 · @Dr.Hilda" under its title. Its subtitle, "Personal Secretary to the President, KENDSA", is the role's title, without ", KENDSA". Its last line, in italics in the document, is set as a quotation, as Elaine Kagai's is. It names TUKNDSA, the association of nutrition and dietetics students at the Technical University of Kenya, in her own words. Her name is in the order her document gives it. Her portrait is `IMG-20261209-WA0002` in Cloudinary, matched to the photo Evans sent with the biography by its shape and its colours as Cloudinary reports them. **Confirm** with Evans that it is hers
 
 | Role | What it does |
 | - | - |
@@ -184,6 +185,7 @@ Facts for each entry:
 | Treasurer | "Manages financial planning, records, and reporting to ensure transparency and accountability." |
 | Organizing Secretary | "Coordinates event planning and logistics to ensure smooth and effective program implementation." |
 | Secretary – Public Relations & Media Affairs | "Leads public relations and communications to enhance visibility, engagement, and KENDSA’s public image." |
+| Personal Secretary to the President | Not in the presentation. **Draft**, from the holder's biography: "Links the President’s office with the wider membership: manages correspondence, coordinates schedules and meetings, keeps accurate records, and sees that decisions are communicated clearly and followed through." |
 
 **Standing committees** (D26 s7). P25 s9 and s10 also mention Research and Public Health as committee themes. **Confirm** the current list.
 
@@ -353,7 +355,7 @@ separate piece of work with its own quotation.
 2. Whether there is an office address to show. **Answered on 5 Dec 2026, by Evans: there is no physical office.** The Contact Us page shows email, phone and social media only. Still open: whether there is a postal address
 3. Whether KNDI knows that the students' site follows the layout of its own site
 4. The label "What We Do" in place of "Services"
-5. Whether to name the current office holders and show their photos. **Answered in part on 6 and 9 Dec 2026, by Evans supplying four biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, Evans's word that the portrait on the Organizing Secretary's card is hers and his word on the association's name in her opening sentence, and the other two office holders, the Vice President and the Secretary General
+5. Whether to name the current office holders and show their photos. **Answered in part on 6 and 9 Dec 2026, by Evans supplying five biographies** (section 4). Still open: the end of one sentence in the Treasurer's biography, that the portrait uploaded as "secretary" is Elaine Kagai's, Evans's word that each of the two portraits of 9 Dec 2026 is on the right card and his word on the association's name in the Organizing Secretary's opening sentence, whether the post of Personal Secretary to the President belongs in the leadership structure, where it goes in the order and the client's own line on what it does, and the other two office holders, the Vice President and the Secretary General
 6. The current list of standing committees
 7. Whether each partner is still current
 8. Whether the mentorship programme has started

@@ -225,8 +225,11 @@ export const about: About = {
   // The leadership structure: each role and what it does. An office holder is
   // named only once their own biography has come from the client through
   // Evans, which is taken as their agreement. Three did on 6 Dec 2026, and
-  // a fourth on 9 Dec 2026. Each biography is the person's own wording.
+  // two more on 9 Dec 2026. Each biography is the person's own wording.
   // Headings that were all in capitals are in sentence case.
+  //
+  // The first six roles are the client's leadership structure, in its order
+  // and its words. The seventh is not in it: see the note there.
   roles: [
     {
       title: "President",
@@ -425,6 +428,53 @@ Having joined KENDSA while in her third year at Egerton University, Elaine value
 She appreciates KENDSA’s ability to bring nutrition and dietetics students together, create professional development opportunities and provide a space for meaningful engagement within the field. Looking ahead, she hopes to see KENDSA extend its reach to more universities and become an increasingly recognised platform for advocating accurate, evidence-based nutrition information and promoting the value of the nutrition and dietetics profession.
 
 > “I believe in using communication, creativity and collaboration to amplify student voices, strengthen the nutrition community and make accurate nutrition information more accessible.”`,
+      },
+    },
+    // Not one of the six roles in the client's presentation. The post comes
+    // from the holder's own biography, the document
+    // "Njoroge_Hilda_-_Professional_Biography", which Evans supplied on
+    // 9 Dec 2026 with a portrait. He uploaded the portrait the same day. The
+    // document's subtitle, "Personal Secretary to the President, KENDSA", is
+    // the role's title, without ", KENDSA". The client gave no line on what
+    // the role does, so that line is a draft made from the biography. The
+    // biography is word for word, without the line "Dec 6, 2026 · @Dr.Hilda"
+    // under its title. Its last line was in italics and is set as a
+    // quotation, as Elaine Kagai's is.
+    {
+      title: "Personal Secretary to the President",
+      text: draft(
+        "Links the President’s office with the wider membership: manages correspondence, coordinates schedules and meetings, keeps accurate records, and sees that decisions are communicated clearly and followed through.",
+      ),
+      holder: {
+        name: "Njoroge Hilda",
+        image: {
+          id: "IMG-20261209-WA0002",
+          alt: draft("Portrait of Njoroge Hilda"),
+        },
+        bio: `#### Biography
+
+Njoroge Hilda is a Nutrition and Dietetics student at the Technical University of Kenya and serves as Personal Secretary to the President of KENDSA. She is a dependable, organized and people-focused young leader who believes that strong student communities are built on clear communication, accountability and a willingness to serve.
+
+As Personal Secretary, Hilda is the link between the President’s office and the wider membership. She manages correspondence, coordinates schedules and meetings, keeps accurate records and ensures that decisions made at the top are communicated clearly and followed through. Her attention to detail and calm, professional manner help the leadership team run efficiently and make members feel heard and informed.
+
+Hilda is also an active member of TUKNDSA, the association for nutrition and dietetics students at her university. Through it, she is part of a community of future nutrition professionals who share her passion for improving health and well-being. Balancing her studies with leadership at both the university and national level has strengthened her discipline, time management and teamwork.
+
+#### What KENDSA Means to Hilda
+
+For Hilda, KENDSA is more than an association. It is a family, a training ground and a platform for purpose. It is where she has learned that leadership is not about titles but about showing up, listening and getting things done for others.
+
+Working closely with the President has taught her professionalism, responsibility and the value of every role in a team, however behind the scenes. As a future dietitian, she sees KENDSA as the place where classroom knowledge meets real-world impact and where her voice and her work matter.
+
+#### Why Students Should Join KENDSA
+
+Hilda encourages every student to be part of KENDSA because:
+
+- **It builds real skills.** Members gain hands-on experience in leadership, communication, organization and teamwork that classrooms alone cannot provide.
+- **It opens doors.** KENDSA connects students with peers, mentors and opportunities that can shape their careers.
+- **It gives students a voice.** Members take part in shaping the issues, events and decisions that affect them.
+- **It offers belonging.** In a busy university life, KENDSA provides a supportive community where every student is welcome.
+
+> “Great careers are built on knowledge, but great futures are built on community. Join KENDSA and grow with us.”`,
       },
     },
   ],
