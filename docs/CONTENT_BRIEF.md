@@ -25,15 +25,16 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | EV | Evans's own word, with photos he uploaded to Cloudinary | 6 and 9 Dec 2026 |
 | PROF | Six leadership profiles: five documents and one text Evans pasted (section 4) | 6 and 9 Dec 2026 |
 | CERT | Certificate of registration under the Societies Act, registration number SOCA-AKTYOWB, dated 7 November 2024 | 6 Dec 2026 |
-| LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024 | 6 Dec 2026 |
-| HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder | 6 Dec 2026 |
+| LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024. Not used on the site since 9 Dec 2026 (section 5) | 6 Dec 2026 |
+| HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder. Evans sent it again on 9 Dec 2026 | 6 and 9 Dec 2026 |
+| REQ | The association's letter of 2 January 2024 to KNDI's chief executive, asking for approval of its inaugural conference. Three pages, signed by the President. It has no certificate or reference number | 9 Dec 2026 |
 | FORM | The client's registration form for the 2027 conference, a Google Form at `https://forms.gle/ifSwWM25khuYdRo49`, sent by Evans with the words "link is ready!". It calls itself the registration portal, and takes registrations, requests for accommodation and payment details | 9 Dec 2026 |
 
 A reference such as "D26 s3" means slide 3 of that presentation.
 
 PROF, CERT, LETTER and HISTDOC are in `docs/client-private/`, which is not in the repository: the
-repository is public, and these are not public documents. The three profiles of 9 Dec 2026 reached Claude in a chat
-and not through the project folder, so Evans is to put the documents there himself.
+repository is public, and these are not public documents. The three profiles of 9 Dec 2026 and REQ reached Claude in a
+chat and not through the project folder, so Evans is to put the documents there himself.
 
 ## 1. Identity: `site.ts`
 
@@ -235,7 +236,6 @@ Facts for each entry:
 | March 2024 | 54th Session of the Codex Committee on Food Hygiene | KENDSA "represented the student voice". Ole Sereni Hotel. One photo | D26 s10, EV |
 | 2024 | Kenya Healthcare Students Summit | Strathmore University | D26 s10 |
 | 2 to 10 July 2024 | "Inspiring the Next Generation" | A week-long interactive session of webinars | P25 s9, s11 |
-| 10 July 2024 | KNDI's letter of no objection | KNDI wrote to the Registrar of Societies that it had no objection to the registration of KENDSA. **Draft** wording | LETTER |
 | 7 November 2024 | Registered under the Societies Act | Certificate of registration from the Registrar of Societies. Registration number SOCA-AKTYOWB. **Draft** wording | CERT |
 | 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja. Two photos | D26 s11, P25 s6, EV |
 | 7 February 2025 | Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala | Sponsored by KENDSA. The album message calls it "Food and Nutrition Awards" and gives the venue as CHAK hotel, Nairobi. Photo album | ALB, D26 s11, P25 s6 |
@@ -253,13 +253,15 @@ Left out until confirmed:
 
 What the documents of 6 Dec 2026 add, and what is held back:
 
-- CERT registers the society as the "Association of Nutrition and Dietetics Students Association of Kenya". The site's name is the one the client uses everywhere else, so the timeline gives the registration and its number and not the registered name. **Confirm** whether the registered name should appear. It explains the name on the payment accounts (question 15)
-- LETTER says KNDI is aware of KENDSA, has a protocol for it, and has no objection to its registration. Only that last fact is on the site. Nothing else in the letter is used, and the letter itself is not published: it is KNDI's
-- HISTDOC is not used as wording. It reads as a summary put together from other sources, it follows one office holder more than the association, and it names people who have sent no profile: Ivy Njoroge Njeri as Vice President for 2025/2026, Brian Muriithi and Joane Muchiri. Where it can be checked it agrees with CERT (the registration number) and with the profiles (the founding story). Where it differs from the client's other material it is not followed:
+- CERT registers the society as the "Association of Nutrition and Dietetics Students Association of Kenya". The site's name is the one the client uses everywhere else, so the timeline gives the registration and its number and not the registered name. **Confirm** whether the registered name should appear. It explains the name on the payment accounts (question 15). On 9 Dec 2026 Evans sent the certificate again and said to include only certificate numbers: the timeline's entry gives the registration number, and the certificate is not offered as a file
+- LETTER says KNDI is aware of KENDSA, has a protocol for it, and has no objection to its registration. Until 9 Dec 2026 that last fact was an entry in the timeline, dated 10 July 2024. On that day Evans said that only certificate numbers go on the site from official documents, and agreed that the entry, which has none, be taken out. Nothing in the letter is on the site now, and the letter itself is not published: it is KNDI's
+- REQ is the association's own request to KNDI for approval of the inaugural conference. It has no certificate number, so by the same instruction nothing from it is on the site. It bears on one open question, the theme of the 1st conference (section 6)
+- HISTDOC is not used as wording. It reads as a summary put together from other sources, it follows one office holder more than the association, and it names Brian Muriithi, who has sent no profile. It also names two office holders in other forms than their own profiles of 9 Dec 2026 give: "Ivy Njoroge Njeri", as Vice President for 2025/2026, and "Joane Muchiri". Where it can be checked it agrees with CERT (the registration number) and with the profiles (the founding story). Where it differs from the client's other material it is not followed:
   - The Treasurer is "Arnold Stephen Kiplagat (also referred to as Arnold Stephen or Stephen Arnold)". Evans gave "Stephen Arnold Kiplagat", which the site shows
   - "Headquartered in Nairobi, Kenyatta University". Evans said on 5 Dec 2026 that there is no physical office
   - A third theme for the 1st conference and a different one for the 2nd (section 6)
   - A second motto: "Nutrition Excellence: From the classroom to plate", which also closes the President's profile. The site's tagline is from both presentations (section 1)
+- Evans sent HISTDOC again on 9 Dec 2026, in the chat, with no word on what it is for. It is still not used as wording: Evans to say what he wants from it
 
 ## 6. Conferences: themes and sub-themes
 
@@ -294,6 +296,11 @@ HISTDOC gives the 1st conference's theme as "Nutrition and Food Systems for Sust
 says the 2nd was "under the theme of Technology Integration in Food and Nutrition Security". Neither
 matches the list above, so the 1st conference's theme is still a placeholder (question 10) and the
 2nd keeps the theme from HIST.
+
+REQ, which the association wrote two months before the 1st conference, gives the same theme as
+HISTDOC, "Nutrition and Food Systems for Sustainable Health", with five sub-themes that are not
+copied here. With D26 s9 below, three of the client's sources now point to that theme and one, HIST,
+to another. It is still the client's to confirm, and the placeholder stays until it does.
 
 **Confirm:**
 
@@ -371,7 +378,7 @@ separate piece of work with its own quotation.
 14. Permission to publish the photos, and any photographer credit. **Answered on 5 Dec 2026, by Evans: the client permits the photos to be published.** Still open: whether a photographer is to be credited
 15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
 16. The exact dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it (section 5). The timeline gives the year, 2026, from the President's profile. The photos' file names are dated 11 and 14 November 2026
-17. From the documents of 6 Dec 2026 (section 5): whether the registered name should appear on the site; whether the certificate of registration and KNDI's letter should be offered on the Downloads page; which order the Treasurer's names go in; which motto is current; and the theme of the 1st conference, now given in three ways
+17. From the documents of 6 Dec 2026 (section 5): whether the registered name should appear on the site; whether the certificate of registration and KNDI's letter should be offered on the Downloads page, **answered on 9 Dec 2026, by Evans: only certificate numbers go on the site**, so neither is offered and the timeline's entry for the letter is taken out; which order the Treasurer's names go in; which motto is current; and the theme of the 1st conference, now given in three ways by five sources (section 6)
 
 ## 12. Changes to the spec
 
