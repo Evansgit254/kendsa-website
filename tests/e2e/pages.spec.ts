@@ -12,6 +12,7 @@ test.describe("About Us", () => {
     // show again, in the order of the spec, when they have content.
     expect(headings).toEqual([
       "Why It Exists",
+      "How It Began",
       "Vision",
       "Mission",
       "History",
