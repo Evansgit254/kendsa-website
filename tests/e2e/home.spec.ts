@@ -42,15 +42,21 @@ test.describe("home page", () => {
     expect(preloaded).toContain(heroSrc ?? "no hero image");
   });
 
-  test("the callout opens the call for abstracts", async ({ page }) => {
+  test("the callout opens the registration form", async ({ page }) => {
     await page.goto("/");
     const callout = page.locator('[data-section="callout"]');
     await expect(
-      callout.getByRole("heading", { name: "Call for abstracts is now open" }),
+      callout.getByRole("heading", { name: "Registration is now open" }),
     ).toBeVisible();
-    await expect(
-      callout.getByRole("link", { name: "Read the call for abstracts" }),
-    ).toHaveAttribute("href", "/news/call-for-abstracts-2027");
+    // The form is the client's own, on another site, so it opens in a new tab.
+    const link = callout.getByRole("link", {
+      name: "Register for the conference",
+    });
+    await expect(link).toHaveAttribute(
+      "href",
+      "https://forms.gle/ifSwWM25khuYdRo49",
+    );
+    await expect(link).toHaveAttribute("target", "_blank");
   });
 
   test("the first service card shows the conference poster, whole", async ({

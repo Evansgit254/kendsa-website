@@ -27,6 +27,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | CERT | Certificate of registration under the Societies Act, registration number SOCA-AKTYOWB, dated 7 November 2024 | 6 Dec 2026 |
 | LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024 | 6 Dec 2026 |
 | HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder | 6 Dec 2026 |
+| FORM | The client's registration form for the 2027 conference, a Google Form at `https://forms.gle/ifSwWM25khuYdRo49`, sent by Evans with the words "link is ready!". It calls itself the registration portal, and takes registrations, requests for accommodation and payment details | 9 Dec 2026 |
 
 A reference such as "D26 s3" means slide 3 of that presentation.
 
@@ -83,7 +84,7 @@ every page, uses none of KNDI's wording, and offers none of KNDI's services.
 | `hero.primary` | "About KENDSA", to `/about` | **Draft** label |
 | `hero.secondary` | "Call for abstracts", to `/news/call-for-abstracts-2027` | **Draft** label |
 | `band.lineOne`, `band.lineTwo` | "Advancing Nutrition and Dietetics" and "in Kenya and Beyond" | The tagline, split in two |
-| `callout` | The call for abstracts, as in spec section 7.2 | POST |
+| `callout` | Registration for the 2027 conference, with a button to the client's registration form, as in spec section 7.2. **Draft** wording. Until 9 Dec 2026 it was the call for abstracts | FORM, POST |
 | `servicesHeading` | "What does KENDSA do?" | **Draft** |
 | `trust.heading` | "Why KENDSA exists" | D26 s4 title, adapted |
 | `trust.cards` | The three cards below. Each links to `/about#why` | D26 s4 |
