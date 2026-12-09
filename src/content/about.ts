@@ -225,7 +225,7 @@ export const about: About = {
   // The leadership structure: each role and what it does. An office holder is
   // named only once their own biography has come from the client through
   // Evans, which is taken as their agreement. Three did on 6 Dec 2026, and
-  // two more on 9 Dec 2026. Each biography is the person's own wording.
+  // three more on 9 Dec 2026. Each biography is the person's own wording.
   // Headings that were all in capitals are in sentence case.
   //
   // The first six roles are the client's leadership structure, in its order
@@ -286,6 +286,33 @@ The power of collective student leadership and the opportunity to create lasting
     {
       title: "Vice President",
       text: "Supports the President by coordinating committees, overseeing program progress, and strengthening internal leadership.",
+      // From the document "Ivys_Bio", a PDF that Evans supplied on 9 Dec 2026
+      // with a portrait he had uploaded. The block at its head is left out:
+      // her name, two lines under it, her photo and her own contact details,
+      // which are not for the site and are written nowhere in this
+      // repository. The biography is word for word under the document's own
+      // heading, with the phrases she set in bold. The card has no line under
+      // her name, because the lines in the head give professional titles: see
+      // the content brief, section 4, for that and for what the client is to
+      // confirm in the biography.
+      holder: {
+        name: "Ivy Njeri Njoroge",
+        image: {
+          id: "IMG-20261209-WA0003",
+          alt: draft("Portrait of Ivy Njeri Njoroge"),
+        },
+        bio: `#### Full professional bio
+
+Ivy Njeri Njoroge is a Nutritionist and Dietitian, a passionate **nutrition educator**, and a nationally recognised nutrition leader based in Nairobi, Kenya. She is pursuing a BSc in Food, Nutrition and Dietetics at Kenyatta University and serves as **Vice President of the Kenya Nutrition and Dietetics Students Association (KENDSA)**, having previously held the position of National MIYCN Officer. She has a unique interest in Reproductive, Maternal, Newborn, Child, and Adolescent Health and Nutrition (RMNCAH-N), with a steadfast commitment to improving nutrition outcomes across the critical **first 1,000 days of life**. She is also passionate about **holistic health** (nutrition and wellness), **nutrition advocacy**, and **leadership in healthcare**. Her slogan is “Nutritionists are the future doctors.”
+
+Ivy is currently interning as a **Nutrition Educator and Advisor at Xana Life**, including in its pharmacy, where she creates public nutrition education content on healthy living and chronic disease prevention, supports community medical camps, and trains pharmacists in basic nutrition. She has also spoken as a panelist and on live sessions during commemorations of various health days, and has led awareness campaigns across a wide range of nutrition topics.
+
+As Vice President of KENDSA, Ivy drives nutrition advocacy and partnerships, including the **3rd and 4th Annual KENDSA Food and Nutrition Conferences**. She has driven international collaborations with partners in Tanzania, Uganda, Ethiopia, Zambia, Zimbabwe, Nigeria and Rwanda, and under her leadership KENDSA won the **JND Nairobi Award for Resource and Student Mobilization** from KNDI in 2026. She was also the **Official Team Leader and Coach of Team Kenya** in the Pan-African Clinical Nutrition Quiz Competition 2026, an eight-country contest, where she led the team to **2nd place**.
+
+A bold communicator and digital advocate, Ivy is the founder of **Ivy the Nutritionist**, a personal brand creating evidence-based content across Instagram, TikTok, LinkedIn, Facebook, and X. It makes nutrition accessible, relatable, and unapologetically African for mothers, caregivers, health professionals, and the general public. She is also the **co-founder of Fruits 4 Lyf**, a Nairobi fruit-wellness venture that pairs fruit packs with education-first nutrition guidance.
+
+Ivy is a member of the **MILIRDARIO Nutrition and Health Research Journal Club**, where she works on research papers and projects on nutrition and health. She is a recipient of the **Young Student Leader of the Year 2026** award at the Golden Voice East Africa Awards. Her vision is an East Africa where every mother and child has access to the nutrition knowledge and care they deserve.`,
+      },
     },
     {
       title: "Secretary General",
