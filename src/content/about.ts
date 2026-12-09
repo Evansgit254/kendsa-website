@@ -353,11 +353,15 @@ I believe in building institutions, empowering people and creating a legacy that
       // The document spells KENDSA out as "Kenya Nutritionists and Dietitians
       // Student Association", which is not the association's name, so her
       // opening sentence has the confirmed name here. Her six achievements
-      // were a paragraph each and are a list. The portrait is not in
-      // Cloudinary yet, so the card has no photo.
+      // were a paragraph each and are a list. Evans uploaded the portrait
+      // the same day.
       holder: {
         name: "Joan Wawira Muchiri",
         note: "Third-Year Student, Chuka University",
+        image: {
+          id: "IMG-20261209-WA0001",
+          alt: draft("Portrait of Joan Wawira Muchiri"),
+        },
         bio: `I am Joan Wawira Muchiri, a third-year Nutrition and Dietetics student at Chuka University and the Organizing Secretary of the Kenya Nutrition and Dietetics Students Association (KENDSA). I support the coordination of association activities, strengthen communication among students and mobilize members across the country. I am passionate about student leadership, professional growth and creating opportunities for collaboration beyond the classroom.
 
 #### My bio & achievements
