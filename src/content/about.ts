@@ -26,6 +26,31 @@ export const about: About = {
 - **Ignite Ambition:** Turning "just students" into industry-ready innovators.
 - **Amplify the Voice:** Making sure the next generation of health leaders is heard now, not later.`,
     },
+    // How the association began, added on 9 Dec 2026 from the document
+    // "History of KENDSA", which Evans sent on 6 Dec 2026 and again on 9 Dec
+    // 2026. The heading and the wording are drafts for the client to approve.
+    // Every fact is the document's, and each one about a person is also in
+    // the President's own profile further down. The figures are the
+    // timeline's and the registration number is the certificate's.
+    //
+    // Left out because they differ from the client's other material: the
+    // headquarters, the number of institutions, the conference themes and
+    // the document's second motto. Left out too: its passages on one office
+    // holder, the other people it names in passing, one of whom has sent no
+    // profile, and who spoke at the first conference, which no other source
+    // gives. The content brief, section 5, has the detail and what the client
+    // is to confirm.
+    {
+      id: "story",
+      heading: draft("How It Began"),
+      body: draft(`KENDSA began with an idea. In his second year at Kenyatta University, George Omollo saw significant gaps for students of nutrition and dietetics: little representation at national level, too little structured mentorship from practising professionals, and few ways to network across institutions. He shared the vision with his classmates, reached out to the leaders of nutrition student associations at other universities, and brought together the group that formed the first leadership team. The association was founded in 2023.
+
+Early support came from Dr. David Okeyo, CEO of the Kenya Nutritionists and Dieticians Institute (KNDI), who issued a circular encouraging accredited institutions to form local chapters. Prof. Ruth K. Oniang’o and other professionals gave their mentorship.
+
+The formal public launch followed on 8 March 2024, at the Inaugural Scientific Conference at the University of Nairobi’s Upper Kabete Campus. More than a thousand people took part: 886 in person and 200 online.
+
+Since then KENDSA has grown through its annual scientific conferences, webinars, membership drives, local chapter activities and partnerships, both local and international. It is registered with the Registrar of Societies, under registration number SOCA-AKTYOWB, and its emphasis remains on bridging classroom learning and professional practice.`),
+    },
   ],
   statements: {
     vision:
