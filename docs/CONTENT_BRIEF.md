@@ -22,7 +22,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | HIST | A message listing the themes and sub-themes of the first three conferences | 3 Dec 2026 |
 | D26 | Presentation "KENDSA 2026 Conference Presentation", 23 slides | 3 Dec 2026 |
 | P25 | Presentation "KENDSA Strategic Plans 2025", 31 slides. Its title slide is dated 7 March 2025 | 3 Dec 2026 |
-| EV | Evans's own word, with photos he uploaded to Cloudinary | 6 Dec 2026 |
+| EV | Evans's own word, with photos he uploaded to Cloudinary | 6 and 9 Dec 2026 |
 | PROF | Six leadership profiles: five documents and one text Evans pasted (section 4) | 6 and 9 Dec 2026 |
 | CERT | Certificate of registration under the Societies Act, registration number SOCA-AKTYOWB, dated 7 November 2024 | 6 Dec 2026 |
 | LETTER | KNDI's letter of no objection to the registration of KENDSA, to the Registrar of Societies, dated 10 July 2024 | 6 Dec 2026 |
@@ -236,7 +236,7 @@ Facts for each entry:
 | 2 to 10 July 2024 | "Inspiring the Next Generation" | A week-long interactive session of webinars | P25 s9, s11 |
 | 10 July 2024 | KNDI's letter of no objection | KNDI wrote to the Registrar of Societies that it had no objection to the registration of KENDSA. **Draft** wording | LETTER |
 | 7 November 2024 | Registered under the Societies Act | Certificate of registration from the Registrar of Societies. Registration number SOCA-AKTYOWB. **Draft** wording | CERT |
-| 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja | D26 s11, P25 s6 |
+| 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja. Two photos | D26 s11, P25 s6, EV |
 | 7 February 2025 | Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala | Sponsored by KENDSA. The album message calls it "Food and Nutrition Awards" and gives the venue as CHAK hotel, Nairobi. Photo album | ALB, D26 s11, P25 s6 |
 | 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album | ALB, HIST |
 | 21 November 2025 | Food & Nutrition Symposium | Panafric Hotel, Nairobi. Photo album | ALB |
@@ -326,6 +326,7 @@ both before they go on the site.
 - On the same day Evans asked for the conference poster on the home page's first "What does KENDSA do?" card. It is the theme poster of the 2027 conference, `conference-theme-poster` in Cloudinary, the one attached to the conference notice. It is the `image` of the first entry in `services.ts`, shown whole. Its description is a draft made from the poster's own words
 - On the same day he uploaded one photo of the 1st conference, `IMG_3304`. It is 848px wide, so a larger copy would look sharper. Its file number and its stage match the photos he gave for the 2nd conference: Evans to confirm which conference it shows
 - On the same day he uploaded four photos of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University. They are on a new entry in the timeline. KNDI's banners and the photo frame of its journal are in the pictures, as part of the scene
+- On 9 Dec 2026 Evans uploaded two photos as "2024 gala dinner pictures" and said more may come: `IMG-20261209-WA0004` and `IMG-20261209-WA0005`. They are on the entry for the 1st Annual KENDSA Gala Dinner of 7 December 2024, the only gala dinner of that year in the timeline. The second is on its side, so the entry uses an upright copy that Claude made in Cloudinary, `IMG-20261209-WA0005-upright`; Evans's upload is unchanged. Both are screenshots, the first with a black bar at its top and the second blurred and heavily filtered, so the originals would look better. Each was matched to the photo Evans sent in the chat by its shape and its colours as Cloudinary reports them. An event shows up to four photos
 - Before any photo is used, Evans confirms with the client that it may be published and whether the photographer is credited
 - Photos inside the two presentations are too small to reuse. Ask for the originals if one is wanted
 

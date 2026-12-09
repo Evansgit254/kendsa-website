@@ -100,6 +100,25 @@ export const about: About = {
       date: "7 Dec 2024",
       title: "1st Annual KENDSA Gala Dinner",
       detail: "Maxland Hotel, Juja",
+      // Uploaded by Evans on 9 Dec 2026 as "2024 gala dinner pictures", with
+      // more perhaps to come. His second upload, "IMG-20261209-WA0005", is on
+      // its side, so the photo here is an upright copy that Claude made in
+      // Cloudinary from it. His upload is unchanged. The descriptions say
+      // only what the photos show.
+      photos: [
+        {
+          id: "IMG-20261209-WA0004",
+          alt: draft(
+            "Three people in evening wear standing in front of a KENDSA banner",
+          ),
+        },
+        {
+          id: "IMG-20261209-WA0005-upright",
+          alt: draft(
+            "Guests standing beside dinner tables laid in white and orange, some of them clapping",
+          ),
+        },
+      ],
     },
     {
       date: "7 Feb 2025",
