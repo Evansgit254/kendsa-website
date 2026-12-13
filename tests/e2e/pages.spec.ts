@@ -95,9 +95,19 @@ test.describe("About Us", () => {
     await expect(
       main.locator("#committees").getByRole("heading", { level: 3 }),
     ).toHaveCount(3);
-    await expect(
-      main.locator("#partners").getByRole("heading", { level: 3 }),
-    ).toHaveCount(8);
+    // Every partner is named. Each logo sits in its partner's card, and the
+    // partners with a logo come first.
+    const partners = about.partners ?? [];
+    const partnerNames = main
+      .locator("#partners")
+      .getByRole("heading", { level: 3 });
+    await expect(partnerNames).toHaveCount(partners.length);
+    await expect(main.locator("#partners img")).toHaveCount(
+      partners.filter((partner) => partner.logo).length,
+    );
+    await expect(partnerNames.first()).toHaveText(
+      partners.find((partner) => partner.logo)?.name ?? "",
+    );
   });
 
   test("a link from the home page lands on the part of the page it names", async ({

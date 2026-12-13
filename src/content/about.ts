@@ -582,6 +582,12 @@ Hilda encourages every student to be part of KENDSA because:
       ],
     },
   ],
+  // The first eight, with what each partnership covers, are the client's of
+  // 3 Dec 2026. The rest came as logos only, on 13 Dec 2026, so they have no
+  // such line: each is named as its logo names it. The name is shown under
+  // the logo, so the logo's description is left empty. The logos are in
+  // public/brand/partners, cleared of the backdrop around them and trimmed,
+  // the artwork itself unchanged.
   partners: [
     {
       name: "Makerere University (MUHUNSA)",
@@ -590,10 +596,12 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Chalimbana University (CHAUFOSNA)",
       text: "Student exchange programs & joint publications",
+      logo: { id: "/brand/partners/chaufosna.jpg", alt: "" },
     },
     {
       name: "University of Ibadan (ANSS)",
       text: "Policy dialogue & cultural exchange initiatives",
+      logo: { id: "/brand/partners/anss.jpg", alt: "" },
     },
     {
       name: "Levy Mwanawasa Medical University, Zambia",
@@ -606,6 +614,7 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Hawassa University (HU-NAFSSA)",
       text: "Nutrition research engagement & student scientific exchange",
+      logo: { id: "/brand/partners/hunafssa.jpg", alt: "" },
     },
     {
       name: "European Network of Dietetic Students (ENDietS)",
@@ -614,6 +623,81 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Institute of Food Technologists Student Association (IFTSA)",
       text: "Africa Community Session",
+    },
+    {
+      name: "Brookside",
+      text: "",
+      logo: { id: "/brand/partners/brookside.png", alt: "" },
+    },
+    {
+      name: "Shalina",
+      text: "",
+      logo: { id: "/brand/partners/shalina.png", alt: "" },
+    },
+    {
+      name: "Kenya Nutritionists and Dieticians Institute (KNDI)",
+      text: "",
+      logo: { id: "/brand/partners/kndi.png", alt: "" },
+    },
+    {
+      name: "Ageng’a Training & Research Institute (ATRI)",
+      text: "",
+      logo: { id: "/brand/partners/atri.png", alt: "" },
+    },
+    {
+      name: "Tims Nutrition Consultancy",
+      text: "",
+      logo: { id: "/brand/partners/tims-nutrition-consultancy.png", alt: "" },
+    },
+    {
+      name: "Surgipharm",
+      text: "",
+      logo: { id: "/brand/partners/surgipharm.png", alt: "" },
+    },
+    {
+      name: "Oncotrition Healthcare",
+      text: "",
+      logo: { id: "/brand/partners/oncotrition.png", alt: "" },
+    },
+    {
+      name: "Your Diet Boy",
+      text: "",
+      logo: { id: "/brand/partners/your-diet-boy.png", alt: "" },
+    },
+    {
+      name: "Nutrition for Refugee & Displaced Communities (NRDC)",
+      text: "",
+      logo: { id: "/brand/partners/nrdc.png", alt: "" },
+    },
+    {
+      name: "Nutrition and Dietetics Students’ Society of Uganda (NADSSU)",
+      text: "",
+      logo: { id: "/brand/partners/nadssu.jpg", alt: "" },
+    },
+    {
+      name: "Zimbabwe Nutrition Association (ZimNA)",
+      text: "",
+      logo: { id: "/brand/partners/zimna.jpg", alt: "" },
+    },
+    {
+      name: "Kamuzu University of Health Sciences (NADSA-KUHeS)",
+      text: "",
+      logo: { id: "/brand/partners/nadsa-kuhes.jpg", alt: "" },
+    },
+    {
+      name: "University of Zimbabwe (UZNDSA)",
+      text: "",
+      logo: { id: "/brand/partners/uzndsa.jpg", alt: "" },
+    },
+    {
+      name: "Rwanda Nutritionist Students Association (RNSA)",
+      text: "",
+      logo: { id: "/brand/partners/rnsa.jpg", alt: "" },
+    },
+    {
+      name: "Tanzania Clinical Nutrition and Dietetics Students Association (TACNUDISA)",
+      text: "",
+      logo: { id: "/brand/partners/tacnudisa.jpg", alt: "" },
     },
   ],
 };

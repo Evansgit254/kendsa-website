@@ -434,9 +434,15 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         "partner",
         group("Partner", {
           name: requiredText("Partner", 120),
-          text: text("What the partnership covers", 240),
+          text: text("What the partnership covers", 240, {
+            help: "Optional. A partner with this line is also listed on What We Do, under Partnerships Across Borders.",
+          }),
+          logo: image("Logo", {
+            optional: { offValue: "missing", switchLabel: "Show a logo" },
+            help: "Shown on a white panel above the name. Partners with a logo come first on the page. The name is shown under the logo, so the description can stay empty.",
+          }),
         }),
-        16,
+        40,
       ),
     }),
   },

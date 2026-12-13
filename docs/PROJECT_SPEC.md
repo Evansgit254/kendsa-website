@@ -3,7 +3,7 @@
 | | |
 | - | - |
 | Project | Website for the Kenya Nutrition and Dietetics Students Association (KENDSA), with a layout modelled on kndi.institute |
-| Spec version | 1.11, 9 December 2026. The home page's callout announces registration for the 2027 conference and opens the client's own registration form (section 7.2). Version 1.10 let an office holder have a line under the name and a biography, which About Us opens in place (sections 6.2 and 7). Version 1.9 let a service carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
+| Spec version | 1.12, 13 December 2026. A partner on About Us can carry a logo, shown whole on a white panel in both themes, and the partners with a logo come first. What We Do lists only the partners with a line on what the partnership covers (sections 6.2, 6.3, 7, 9.2 and 10.2). Version 1.11 had the home page's callout announce registration for the 2027 conference and open the client's own registration form (section 7.2). Version 1.10 let an office holder have a line under the name and a biography, which About Us opens in place (sections 6.2 and 7). Version 1.9 let a service carry a poster or photo, which the home page shows whole on its large first card (sections 6.1, 7 and 9.1). Version 1.8 added the client's third conference notice, the registration details (section 7.2). Version 1.7 let an event in the history timeline take up to four photos, shown in a photo grid (sections 6.2, 7 and 10.4). Version 1.6 added the shared parts for pages and lists with nothing to show, for failures and for loading (sections 6.8, 10.4, 12.5 and 15.2). Version 1.5 gave the site a new look, on Evans's instruction: a floating header, deep green opening sections, a second typeface for headings and rounder shapes (sections 5.2 to 5.5, 6 and 10). About Us gains its history, leadership structure, committees and partners (section 6.2). The pages and their wording are otherwise unchanged. Version 1.4 added the changes that the content brief of 3 December 2026 asks for (`docs/CONTENT_BRIEF.md`, section 12) |
 | Scope source | Signed proposal, version 1.1, 30 November 2026 |
 | Developer | Evans |
 
@@ -247,7 +247,7 @@ with a photo, name and title. Several blocks are repeated on the reference page.
 - History timeline, from `about.events`: a list in date order, oldest first, joined by a line down the side. Each entry is a white card with its date, a title, an optional line of detail and up to four photos in a photo grid (section 10.4)
 - Leadership structure, from `about.roles`: one tinted card for each role, with its title and what the role does. A role's holder shows only when `holder` is set, as Stitch drew it: the portrait, if there is one, at the top of the card above the role's title, as a square on a soft tint that never grows past 320px; then, under a rule at the foot of the card, the name, an optional line under it, and "Read biography" when there is a `bio`. Each card is as tall as its own content, so a card with a portrait is taller than one without. The biography opens in place, in a `details` element with no script, and while it is open its card takes the whole row so the text is a comfortable width. There is no profile page and no pop-up. No one is named without their agreement: a person's own biography, supplied by the client through Evans, counts as it
 - Standing committees, from `about.committees`: a white card each, with its name and its points, each with a tick
-- Partners, from `about.partners`: a tinted card each, with its name and one line on what the partnership covers
+- Partners, from `about.partners`: a tinted card each, with its name and, when it has one, a line on what the partnership covers. A partner's logo, when it has one, is shown whole on a white panel above the name, in both themes, because logos are made to be seen on white. The panel keeps a 3:2 shape whatever the logo's shape. Partners with a logo come first, then the rest, each group in the order of the content. Four columns from 1024px and three from 640px. Below 640px each partner is a row, with its logo beside its name, so the logos stay a sensible size and long names wrap whole
 - Ends with a tinted strip that asks "Have a question for us?" and links to Contact Us
 
 The timeline, the leadership structure, the committees and the partners were added on 5 December
@@ -264,6 +264,7 @@ which are outside this scope. This page takes their place.
 - One white card per entry in `services`, in order, on a tinted background, each with its number (matching the home grid) large and in the accent green, its title, description, an optional list of points in a tinted box, and an optional link
 - From 1024px the cards are a grid of two columns. The first entry, and any entry with a description over 500 characters or more than five points, takes the full width, and the rest sit in pairs. A narrow card with no partner is widened, so no row has a hole (`pairedSpans()` in `src/lib/grid.ts`)
 - In a full-width card, up to five points sit beside a short description. A longer list goes under the text, in two columns
+- The points of Partnerships Across Borders are the partners on About Us that have a line on what the partnership covers, each as "name: line". Partners without one, which came as logos only and some of which are in Kenya, are not listed there (`src/content/services.ts`)
 - Each card has `id` equal to its slug. The page's scroll padding keeps it clear of the floating header (section 5.3)
 - From 1024px, a side list of links to the entries, in a card, stays in view under the header while the page scrolls. Below that width, a jump menu at the top instead. Their labels say "section", not "service": "Jump to a section" and "Sections on this page"
 
@@ -462,7 +463,11 @@ type About = {
     };
   }[];
   committees?: { name: string; points: string[] }[];
-  partners?: { name: string; text: string }[];
+  partners?: {
+    name: string;
+    text: string;                                               // what the partnership covers, or empty. With it, the partner is also listed on What We Do
+    logo?: Img;                                                 // a path under /brand/partners, or a Cloudinary ID
+  }[];
   // `leadership?: { name: string; title: string; image: Img }[]` was retired on 5 December 2026:
   // a holder is now named on a role. The type keeps it until the About Us page is rebuilt.
 };
@@ -889,6 +894,7 @@ repairs.
 - Leave clear space around the logo of at least a tenth of its width
 - The lettering inside the badge cannot be read below about 120px wide. Wherever the logo is smaller than that, set "KENDSA" as text beside it
 - Favicon and app icons are generated from the same file
+- Partner logos are in `public/brand/partners/`, one file each, made on 13 December 2026 from the 18 logos the client supplied. Only the backdrop around each mark was changed: a near-white or black background reaching the edge of the picture became white, two stray lines from a screenshot were cut off, and each picture was trimmed to its mark and made no larger than 800 by 480px. The artwork itself is as supplied. Logos that came as JPEG pictures stay JPEG. They are referred to by path, such as `/brand/partners/kndi.png`, and go through the standard image component like the placeholders, so they need no Cloudinary upload
 - Interface icons come from one icon set and are used only for search, menu, arrows, the theme switch, phone, email, map pin and file
 
 ### 9.3 Documents
@@ -953,6 +959,7 @@ design review and the client has not approved it yet.
 | `--color-brand-deep` | The top bar | `#014d06` | `#014d06` |
 | `--color-on-brand` | Headings, links and the filled button on the brand surfaces | `#ffffff` | `#ffffff` |
 | `--color-on-brand-muted` | Running text on the brand surfaces | `#d3f2d5` | `#d3f2d5` |
+| `--color-logo-panel` | The panel under a partner's logo on About Us. White in both themes, because logos are made to be seen on white | `#ffffff` | `#ffffff` |
 
 Rules that keep text readable:
 

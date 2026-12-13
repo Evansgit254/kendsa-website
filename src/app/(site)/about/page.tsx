@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { PhotoGrid } from "@/components/ui/photo-grid";
 import { Prose } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
+import { SiteImage } from "@/components/ui/site-image";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { getContent } from "@/lib/data";
@@ -47,7 +48,12 @@ export default async function AboutPage() {
   const events = about.events ?? [];
   const roles = about.roles ?? [];
   const committees = about.committees ?? [];
-  const partners = about.partners ?? [];
+  // Partners with a logo come first, so the logos sit together, then the
+  // rest. Each group keeps the order of the content.
+  const partners = [
+    ...(about.partners ?? []).filter((partner) => partner.logo),
+    ...(about.partners ?? []).filter((partner) => !partner.logo),
+  ];
 
   return (
     <>
@@ -290,16 +296,40 @@ export default async function AboutPage() {
             <h2 id="partners-title" className="text-h2">
               {ui.partners}
             </h2>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {/* On a phone each partner is a row, its logo beside its name, so
+                the logos stay a sensible size and long names wrap whole. From
+                640px each is a card with the logo above the name. */}
+            <ul className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
               {partners.map((partner) => (
                 <li key={partner.name}>
-                  <Card className="h-full p-5 shadow-card">
-                    <h3 className="font-display text-lg leading-snug font-bold">
-                      {partner.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-text-muted">
-                      {partner.text}
-                    </p>
+                  <Card className="flex h-full items-center gap-4 p-4 shadow-card sm:flex-col sm:items-stretch sm:p-5">
+                    {partner.logo && (
+                      // The logo is shown whole on white in both themes. The
+                      // name beside it says whose it is, so it has no
+                      // description of its own unless the content gives one.
+                      // The picture is pinned inside the panel, so the panel
+                      // keeps its shape whatever the logo's own shape.
+                      <div className="relative aspect-[3/2] w-32 shrink-0 rounded-lg bg-logo-panel sm:w-full">
+                        <SiteImage
+                          image={partner.logo}
+                          width={480}
+                          height={320}
+                          fit="whole"
+                          sizes="(min-width: 1024px) 15rem, (min-width: 640px) 28vw, 8rem"
+                          className="absolute inset-0 size-full object-contain p-2 sm:p-4"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <h3 className="font-display text-base leading-snug font-bold sm:text-lg">
+                        {partner.name}
+                      </h3>
+                      {partner.text.trim() && (
+                        <p className="mt-2 text-sm text-text-muted">
+                          {partner.text}
+                        </p>
+                      )}
+                    </div>
                   </Card>
                 </li>
               ))}
