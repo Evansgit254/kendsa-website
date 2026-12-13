@@ -222,10 +222,11 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       // saw them in Evans's screenshot of the message and matched each by
       // the faces and colours Cloudinary finds in it.
       //
-      // The other eight Evans uploaded the same day as more photos of this
-      // symposium. Claude has not seen them, so their descriptions say only
-      // what Cloudinary finds: how many faces, or none. The last has no faces
-      // and is mostly green and gold, so it may be a poster, not a photo.
+      // The fourth Evans uploaded the same day with seven others as more
+      // photos of this symposium. The client said that evening the seven were
+      // not rightly placed, and they are now on the Nutrition Academy Food and
+      // Nutrition Awards. Claude has not seen the fourth, so its description
+      // says only what Cloudinary finds in it.
       photos: [
         {
           id: "36e59a36-3ab7-4ab4-8e31-c3f5ba314276",
@@ -248,36 +249,6 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
         {
           id: "09ffb474-cb3b-4f27-aff1-d50f0e2311e9",
           alt: draft("A close-up of one person at the symposium"),
-        },
-        {
-          id: "9d129dc1-bc72-4582-bee0-e5a1e68251bf",
-          alt: draft("Five people standing side by side at the symposium"),
-        },
-        {
-          id: "ea1435ca-0e35-40a1-85e8-524197091621",
-          alt: draft(
-            "A large group of people standing together at the symposium",
-          ),
-        },
-        {
-          id: "525cf4fc-75f0-4817-ac39-2c342197477a",
-          alt: draft("Three people together at the symposium"),
-        },
-        {
-          id: "10a7376d-2448-4aad-8adc-09995edc5e6a",
-          alt: draft("Three people at the symposium, in a darker photo"),
-        },
-        {
-          id: "b5778ef7-8eb0-4639-9158-41838a25a0ca",
-          alt: draft("Two people at the symposium"),
-        },
-        {
-          id: "1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a",
-          alt: draft("A view of the symposium"),
-        },
-        {
-          id: "97d83fb4-31ec-453d-9a2f-1cd01bf0742b",
-          alt: draft("A green and gold image from the symposium"),
         },
       ],
     },
@@ -323,10 +294,17 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       // runs oldest first and 24 April 2026 comes after the 3rd conference,
       // so the entry sits after it. He gave no venue.
       //
-      // The photos are the three Evans uploaded the same day. Claude saw only
-      // the first, in Evans's screenshot of the message, and matched it by
-      // the faces and colours Cloudinary finds in it. Claude has not seen the
-      // other two, so their descriptions say only what those faces show.
+      // The first three photos are the ones Evans uploaded for the awards that
+      // day. Claude saw only the first, in Evans's screenshot of the message,
+      // and matched it by the faces and colours Cloudinary finds in it. It has
+      // not seen the second and third, so their descriptions say only what
+      // those faces show. The other six were first placed on the Food &
+      // Nutrition Symposium. That evening the client said they were not
+      // rightly placed and pointed to this event. Claude saw them in the
+      // client's screenshot, and its descriptions come from that. A seventh
+      // from that set, a poster for an evening on 7 February 2025
+      // ("97d83fb4-31ec-453d-9a2f-1cd01bf0742b"), is left out until the client
+      // says where it goes.
       photos: [
         {
           id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
@@ -341,6 +319,40 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
         {
           id: "a887b57e-f338-454b-ada4-eed114e1128a",
           alt: draft("A guest at the awards"),
+        },
+        {
+          id: "9d129dc1-bc72-4582-bee0-e5a1e68251bf",
+          alt: draft(
+            "Guests in evening wear seated around a dinner table laid in orange and blue",
+          ),
+        },
+        {
+          id: "ea1435ca-0e35-40a1-85e8-524197091621",
+          alt: draft(
+            "A group standing in a row in front of a projector screen",
+          ),
+        },
+        {
+          id: "525cf4fc-75f0-4817-ac39-2c342197477a",
+          alt: draft(
+            "A woman receiving a certificate from two men in suits, in front of a KNDI Journal of Nutrition and Dietetics banner",
+          ),
+        },
+        {
+          id: "10a7376d-2448-4aad-8adc-09995edc5e6a",
+          alt: draft(
+            "Two men in dinner jackets and bow ties holding a certificate, in front of a banner with a laurel wreath",
+          ),
+        },
+        {
+          id: "b5778ef7-8eb0-4639-9158-41838a25a0ca",
+          alt: draft(
+            "A woman and a man in a dinner jacket holding a certificate, in front of a KENDSA banner",
+          ),
+        },
+        {
+          id: "1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a",
+          alt: draft("A guest reading a brochure at a dinner table"),
         },
       ],
     },
