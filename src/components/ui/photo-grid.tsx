@@ -1,8 +1,10 @@
+import { ChevronDown } from "lucide-react";
 import type { Img } from "@/content/types";
+import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { SiteImage } from "./site-image";
 
-/** The most photos one grid shows. */
+/** The most photos the laid-out set shows. Any more wait under "More photos". */
 export const PHOTO_GRID_MAX = 4;
 
 type Tile = {
@@ -90,8 +92,10 @@ const layouts: Record<number, { grid: string; tiles: Tile[] }> = {
 };
 
 type Props = {
-  /** One to four photos. Any after the fourth are left out. */
+  /** The photos. The first four are laid out as a set; any more are under a button. */
   photos: Img[];
+  /** What the photos are of, so that a screen reader can tell one "More photos" from another. */
+  title?: string;
   className?: string;
 };
 
@@ -101,34 +105,70 @@ type Props = {
  * photo to the shape of its tile, around what matters in the picture. With no
  * photos it shows nothing.
  */
-export function PhotoGrid({ photos, className }: Props) {
+export function PhotoGrid({ photos, title, className }: Props) {
   const shown = photos.slice(0, PHOTO_GRID_MAX);
+  const more = photos.slice(PHOTO_GRID_MAX);
   if (shown.length === 0) return null;
   const layout = layouts[shown.length];
 
   return (
-    <ul className={cx("grid gap-3 md:gap-4", layout.grid, className)}>
-      {shown.map((photo, index) => {
-        const tile = layout.tiles[index];
-        return (
-          <li
-            key={photo.id}
-            className={cx(
-              "relative overflow-hidden rounded-xl bg-surface",
-              tile.place,
-            )}
-          >
-            {/* The photo fills its tile and adds no height of its own. */}
-            <SiteImage
-              image={photo}
-              width={tile.width}
-              height={tile.height}
-              sizes={tile.sizes}
-              className="absolute inset-0 size-full object-cover"
+    <div className={className}>
+      <ul className={cx("grid gap-3 md:gap-4", layout.grid)}>
+        {shown.map((photo, index) => {
+          const tile = layout.tiles[index];
+          return (
+            <li
+              key={photo.id}
+              className={cx(
+                "relative overflow-hidden rounded-xl bg-surface",
+                tile.place,
+              )}
+            >
+              {/* The photo fills its tile and adds no height of its own. */}
+              <SiteImage
+                image={photo}
+                width={tile.width}
+                height={tile.height}
+                sizes={tile.sizes}
+                className="absolute inset-0 size-full object-cover"
+              />
+            </li>
+          );
+        })}
+      </ul>
+      {/* Photos after the fourth wait behind a button, so that one event with
+          many photos does not stretch the timeline. Each is shown in a tile
+          of the same shape, cut around what matters in it. */}
+      {more.length > 0 && (
+        <details className="group mt-3 md:mt-4">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-primary select-none [&::-webkit-details-marker]:hidden">
+            <span>
+              {ui.morePhotos} ({more.length})
+              {title && <span className="sr-only">: {title}</span>}
+            </span>
+            <ChevronDown
+              aria-hidden="true"
+              className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
             />
-          </li>
-        );
-      })}
-    </ul>
+          </summary>
+          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {more.map((photo) => (
+              <li
+                key={photo.id}
+                className="relative aspect-[3/2] overflow-hidden rounded-xl bg-surface"
+              >
+                <SiteImage
+                  image={photo}
+                  width={600}
+                  height={400}
+                  sizes="(min-width: 1280px) 260px, (min-width: 768px) 22vw, 50vw"
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
   );
 }

@@ -191,10 +191,15 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "21 Nov 2025",
       title: "Food & Nutrition Symposium",
       detail: "Panafric Hotel, Nairobi",
-      // The photos George Omollo sent Evans for this symposium, in his order.
-      // Evans uploaded them on 13 Dec 2026. Claude saw them in Evans's
-      // screenshot of the message and matched each by the faces and colours
-      // Cloudinary finds in it.
+      // The first three are the photos George Omollo sent Evans for this
+      // symposium, in his order. Evans uploaded them on 13 Dec 2026. Claude
+      // saw them in Evans's screenshot of the message and matched each by
+      // the faces and colours Cloudinary finds in it.
+      //
+      // The other eight Evans uploaded the same day as more photos of this
+      // symposium. Claude has not seen them, so their descriptions say only
+      // what Cloudinary finds: how many faces, or none. The last has no faces
+      // and is mostly green and gold, so it may be a poster, not a photo.
       photos: [
         {
           id: "36e59a36-3ab7-4ab4-8e31-c3f5ba314276",
@@ -213,6 +218,40 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
           alt: draft(
             "A group of people in formal wear standing in a row in front of a wood-panelled wall hung with pictures",
           ),
+        },
+        {
+          id: "09ffb474-cb3b-4f27-aff1-d50f0e2311e9",
+          alt: draft("A close-up of one person at the symposium"),
+        },
+        {
+          id: "9d129dc1-bc72-4582-bee0-e5a1e68251bf",
+          alt: draft("Five people standing side by side at the symposium"),
+        },
+        {
+          id: "ea1435ca-0e35-40a1-85e8-524197091621",
+          alt: draft(
+            "A large group of people standing together at the symposium",
+          ),
+        },
+        {
+          id: "525cf4fc-75f0-4817-ac39-2c342197477a",
+          alt: draft("Three people together at the symposium"),
+        },
+        {
+          id: "10a7376d-2448-4aad-8adc-09995edc5e6a",
+          alt: draft("Three people at the symposium, in a darker photo"),
+        },
+        {
+          id: "b5778ef7-8eb0-4639-9158-41838a25a0ca",
+          alt: draft("Two people at the symposium"),
+        },
+        {
+          id: "1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a",
+          alt: draft("A view of the symposium"),
+        },
+        {
+          id: "97d83fb4-31ec-453d-9a2f-1cd01bf0742b",
+          alt: draft("A green and gold image from the symposium"),
         },
       ],
     },

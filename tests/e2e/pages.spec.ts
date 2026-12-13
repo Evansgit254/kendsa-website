@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { about } from "../../src/content/about";
+import { ui } from "../../src/content/ui";
 
 test.describe("About Us", () => {
   test("shows its parts in the order of the spec", async ({ page }) => {
@@ -77,12 +78,16 @@ test.describe("About Us", () => {
     await expect(entries.first()).toContainText("KENDSA launched");
 
     // Each event's photos sit in its own entry, and each has a description.
+    // Photos after the fourth wait behind "More photos", which opens them.
     const events = about.events ?? [];
     for (const event of events.filter((e) => e.photos?.length)) {
       const entry = entries.filter({ hasText: event.title });
-      await expect(entry.getByRole("img")).toHaveCount(
-        event.photos?.length ?? 0,
-      );
+      const count = event.photos?.length ?? 0;
+      if (count > 4) {
+        await expect(entry.getByRole("img")).toHaveCount(4);
+        await entry.getByText(ui.morePhotos).click();
+      }
+      await expect(entry.getByRole("img")).toHaveCount(count);
       for (const photo of event.photos ?? []) {
         await expect(
           entry.getByRole("img", { name: photo.alt, exact: true }),
