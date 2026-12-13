@@ -66,6 +66,41 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "Sep 2023",
       title: "KENDSA launched",
       detail: "Official inauguration of KENDSA under the KNDI umbrella",
+      // On 13 Dec 2026 the client pointed to this entry and sent KNDI's
+      // circular of 26 January 2024, which introduces KENDSA to universities
+      // and colleges and has KNDI's protocol for overseeing KENDSA attached.
+      // Evans asked for it to be added. Each page is a picture made in
+      // Cloudinary from the PDF, as the certificates on What We Do are. The
+      // title and descriptions are Claude's, from the document itself.
+      document: {
+        title: draft(
+          "KNDI’s circular of 26 Jan 2024 introducing KENDSA to universities and colleges",
+        ),
+        pages: [
+          {
+            id: "kndi-circular-2024-01-26-page-1",
+            alt: draft(
+              "Page 1 of KNDI’s circular of 26 Jan 2024 to universities and colleges, on associations for students of nutrition and dietetics",
+            ),
+          },
+          {
+            id: "kndi-circular-2024-01-26-page-2",
+            alt: draft(
+              "Page 2 of the circular, in which KNDI introduces KENDSA and names its officials, signed by KNDI’s chief executive",
+            ),
+          },
+          {
+            id: "kndi-circular-2024-01-26-page-3",
+            alt: draft(
+              "Page 1 of KNDI’s protocol for overseeing KENDSA, attached to the circular",
+            ),
+          },
+          {
+            id: "kndi-circular-2024-01-26-page-4",
+            alt: draft("Page 2 of KNDI’s protocol for overseeing KENDSA"),
+          },
+        ],
+      },
     },
     {
       date: "Jan 2024",
