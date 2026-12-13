@@ -183,9 +183,21 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "7–8 Mar 2025",
       title: "2nd Annual KENDSA Scientific Conference & General Meeting",
       detail: "Egerton University",
-      // Its photos moved to the 1st conference on 13 Dec 2026, on the
-      // client's word. Photos of this conference are to come from the
-      // client.
+      // Its first photos moved to the 1st conference on 13 Dec 2026, on the
+      // client's word. These two are from the photos George Omollo then sent
+      // Evans for this conference, and Evans uploaded them the same day.
+      // Claude has not seen them, so their descriptions say only what
+      // Cloudinary finds in them: seven faces in the first, 14 in the second.
+      photos: [
+        {
+          id: "IMG_0395",
+          alt: draft("A group of people at the conference"),
+        },
+        {
+          id: "IMG_0396",
+          alt: draft("A large group of people at the conference"),
+        },
+      ],
     },
     {
       date: "21 Nov 2025",
