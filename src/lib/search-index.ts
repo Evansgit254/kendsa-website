@@ -123,6 +123,13 @@ function aboutText({ about }: Pick<Content, "about">): string {
         partner.text,
       ]),
     ),
+    ...headed(
+      ui.sponsors,
+      ...(about.sponsors ?? []).flatMap((sponsor) => [
+        sponsor.name,
+        sponsor.text,
+      ]),
+    ),
   );
 }
 

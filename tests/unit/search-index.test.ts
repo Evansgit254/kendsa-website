@@ -133,6 +133,8 @@ describe("searchPages", () => {
     // the partners abroad on What We Do.
     expect(hrefs("Surgipharm")).toContain("/about");
     expect(hrefs("Surgipharm")).not.toContain("/services#partnerships");
+    // So is a sponsor, which has a part of its own.
+    expect(hrefs("Brookside")).toContain("/about");
     expect(hrefs("Egerton")).toContain("/services#annual-conference");
     expect(hrefs("kendsaofficial@gmail.com")).toContain("/contact");
     expect(hrefs("todo")).toEqual([]);

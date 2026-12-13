@@ -753,6 +753,42 @@ Hilda encourages every student to be part of KENDSA because:
       text: "Africa Community Session",
     },
     {
+      name: "Nutrition and Dietetics Students’ Society of Uganda (NADSSU)",
+      text: "",
+      logo: { id: "/brand/partners/nadssu.jpg", alt: "" },
+    },
+    {
+      name: "Zimbabwe Nutrition Association (ZimNA)",
+      text: "",
+      logo: { id: "/brand/partners/zimna.jpg", alt: "" },
+    },
+    {
+      name: "Kamuzu University of Health Sciences (NADSA-KUHeS)",
+      text: "",
+      logo: { id: "/brand/partners/nadsa-kuhes.jpg", alt: "" },
+    },
+    {
+      name: "University of Zimbabwe (UZNDSA)",
+      text: "",
+      logo: { id: "/brand/partners/uzndsa.jpg", alt: "" },
+    },
+    {
+      name: "Rwanda Nutritionist Students Association (RNSA)",
+      text: "",
+      logo: { id: "/brand/partners/rnsa.jpg", alt: "" },
+    },
+    {
+      name: "Tanzania Clinical Nutrition and Dietetics Students Association (TACNUDISA)",
+      text: "",
+      logo: { id: "/brand/partners/tacnudisa.jpg", alt: "" },
+    },
+  ],
+  // Sponsors, apart from the partners since 13 Dec 2026, when the client
+  // said they had been combined. They are the nine organisations whose logos
+  // came on their own, not the student and professional bodies: the client
+  // is to confirm the list, KNDI, ATRI and NRDC above all.
+  sponsors: [
+    {
       name: "Brookside",
       text: "",
       logo: { id: "/brand/partners/brookside.png", alt: "" },
@@ -796,36 +832,6 @@ Hilda encourages every student to be part of KENDSA because:
       name: "Nutrition for Refugee & Displaced Communities (NRDC)",
       text: "",
       logo: { id: "/brand/partners/nrdc.png", alt: "" },
-    },
-    {
-      name: "Nutrition and Dietetics Students’ Society of Uganda (NADSSU)",
-      text: "",
-      logo: { id: "/brand/partners/nadssu.jpg", alt: "" },
-    },
-    {
-      name: "Zimbabwe Nutrition Association (ZimNA)",
-      text: "",
-      logo: { id: "/brand/partners/zimna.jpg", alt: "" },
-    },
-    {
-      name: "Kamuzu University of Health Sciences (NADSA-KUHeS)",
-      text: "",
-      logo: { id: "/brand/partners/nadsa-kuhes.jpg", alt: "" },
-    },
-    {
-      name: "University of Zimbabwe (UZNDSA)",
-      text: "",
-      logo: { id: "/brand/partners/uzndsa.jpg", alt: "" },
-    },
-    {
-      name: "Rwanda Nutritionist Students Association (RNSA)",
-      text: "",
-      logo: { id: "/brand/partners/rnsa.jpg", alt: "" },
-    },
-    {
-      name: "Tanzania Clinical Nutrition and Dietetics Students Association (TACNUDISA)",
-      text: "",
-      logo: { id: "/brand/partners/tacnudisa.jpg", alt: "" },
     },
   ],
 };

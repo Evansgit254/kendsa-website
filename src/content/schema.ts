@@ -444,6 +444,21 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         }),
         40,
       ),
+      sponsors: list(
+        "Sponsors",
+        "sponsor",
+        group("Sponsor", {
+          name: requiredText("Sponsor", 120),
+          text: text("What the sponsorship covers", 240, {
+            help: "Optional. One line, shown under the name.",
+          }),
+          logo: image("Logo", {
+            optional: { offValue: "missing", switchLabel: "Show a logo" },
+            help: "Shown on a white panel above the name. Sponsors with a logo come first on the page. The name is shown under the logo, so the description can stay empty.",
+          }),
+        }),
+        40,
+      ),
     }),
   },
 

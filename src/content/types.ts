@@ -180,6 +180,8 @@ export type About = {
   roles?: AboutRole[];
   committees?: { name: string; points: string[] }[];
   partners?: AboutPartner[];
+  /** Sponsors, in a part of their own after the partners. */
+  sponsors?: AboutPartner[];
 };
 
 /**
