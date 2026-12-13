@@ -226,6 +226,36 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       ],
     },
     {
+      date: "24 Apr 2026",
+      title: "Nutrition Academy Food and Nutrition Awards",
+      // Added on 13 Dec 2026 from George Omollo's message, which Evans passed
+      // on. The name and the date are his. He pointed to a place between the
+      // Food & Nutrition Symposium and the 3rd conference, but the timeline
+      // runs oldest first and 24 April 2026 comes after the 3rd conference,
+      // so the entry sits after it. He gave no venue.
+      //
+      // The photos are the three Evans uploaded the same day. Claude saw only
+      // the first, in Evans's screenshot of the message, and matched it by
+      // the faces and colours Cloudinary finds in it. Claude has not seen the
+      // other two, so their descriptions say only what those faces show.
+      photos: [
+        {
+          id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
+          alt: draft(
+            "A man in a black suit and bow tie holding a glass award, with guests seated at tables behind him",
+          ),
+        },
+        {
+          id: "b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed",
+          alt: draft("A group of people standing side by side"),
+        },
+        {
+          id: "a887b57e-f338-454b-ada4-eed114e1128a",
+          alt: draft("A guest at the awards"),
+        },
+      ],
+    },
+    {
       // Evans named this event on 6 Dec 2026 and uploaded its photos. It is
       // KNDI's conference, not KENDSA's. He gave no date. The year is from
       // the President's profile, which says the conference was in 2026. The
