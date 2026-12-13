@@ -1,10 +1,12 @@
 import { ArrowRight, CircleCheck } from "lucide-react";
+import { getCldImageUrl } from "next-cloudinary";
 import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
-import type { Service } from "@/content/types";
+import { SiteImage } from "@/components/ui/site-image";
+import type { Img, Service } from "@/content/types";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { getContent } from "@/lib/data";
@@ -20,8 +22,69 @@ const jumpLink =
 /** An entry with this much to say takes the full width. */
 const LONG_DESCRIPTION = 500;
 const MANY_POINTS = 5;
+const MANY_PHOTOS = 3;
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
+
+/**
+ * Where a picture opens full size: its own file, or a large copy from
+ * Cloudinary. None while Cloudinary is not set up, as on a fresh checkout.
+ */
+function fullSize(photo: Img): string | null {
+  if (photo.id.startsWith("/")) return photo.id;
+  if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) return null;
+  return getCldImageUrl({ src: photo.id, width: 1600 });
+}
+
+/**
+ * An entry's pictures, such as certificates: shown whole, two to a row on a
+ * phone, and each opens full size in a new tab, where it can be read.
+ */
+function Photos({ photos, wide }: { photos: Img[]; wide: boolean }) {
+  return (
+    <ul
+      className={cx(
+        "mt-6 grid grid-cols-2 gap-3 lg:gap-4",
+        wide && "md:grid-cols-3 lg:grid-cols-4",
+      )}
+    >
+      {photos.map((photo) => {
+        const href = fullSize(photo);
+        const picture = (
+          <SiteImage
+            image={photo}
+            width={600}
+            height={424}
+            fit="whole"
+            sizes={
+              wide
+                ? "(min-width: 1024px) 14rem, (min-width: 768px) 30vw, 45vw"
+                : "(min-width: 1024px) 18rem, 45vw"
+            }
+            className="h-auto w-full"
+          />
+        );
+        const frame =
+          "block overflow-hidden rounded-lg border border-border bg-bg";
+        return (
+          <li key={photo.id}>
+            {href ? (
+              <AppLink
+                href={href}
+                newTab
+                className={cx(frame, "transition hover:border-primary")}
+              >
+                {picture}
+              </AppLink>
+            ) : (
+              <div className={frame}>{picture}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** The list of links to each entry's card. It is used twice: see below. */
 function ServiceLinks({ items }: { items: Service[] }) {
@@ -92,7 +155,8 @@ export default async function ServicesPage() {
       (service, index) =>
         index === 0 ||
         service.description.length > LONG_DESCRIPTION ||
-        (service.points?.length ?? 0) > MANY_POINTS,
+        (service.points?.length ?? 0) > MANY_POINTS ||
+        (service.photos?.length ?? 0) >= MANY_PHOTOS,
     ),
   );
 
@@ -193,6 +257,9 @@ export default async function ServicesPage() {
                       />
                     )}
                   </div>
+                  {(service.photos?.length ?? 0) > 0 && (
+                    <Photos photos={service.photos ?? []} wide={wide} />
+                  )}
                 </section>
               );
             })}
