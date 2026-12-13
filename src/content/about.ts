@@ -77,13 +77,35 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       title: "1st (Inaugural) Annual KENDSA Scientific Conference",
       detail:
         "University of Nairobi, Upper Kabete Campus. Over 1,086 participants (886 in-person, 200 virtual)",
-      // Uploaded by Evans on 6 Dec 2026, who said it is of this conference.
-      // The file is small, 848px wide.
+      // On 13 Dec 2026 Evans passed on the client's word, from George
+      // Omollo, that these four photos are of this conference. They were
+      // first placed under the 2nd conference. Evans chose and uploaded
+      // them on 6 Dec 2026. His other photo of this conference,
+      // "IMG_3304.jpg.jpg", is from the same set and is left out, because
+      // an entry shows four at most and it is the smallest file.
       photos: [
         {
-          id: "IMG_3304.jpg.jpg",
+          id: "IMG_2903.jpg.jpg",
           alt: draft(
-            "Three people wearing name badges, standing side by side in front of a lectern",
+            "Seven people, most in blue T-shirts, seated and standing in front of KENDSA banners",
+          ),
+        },
+        {
+          id: "IMG_3297.jpg.jpg",
+          alt: draft(
+            "A row of people standing on a stage under coloured lights",
+          ),
+        },
+        {
+          id: "IMG_3299.jpg.jpg",
+          alt: draft(
+            "Six people with name badges standing in a row on a stage",
+          ),
+        },
+        {
+          id: "IMG_3305.jpg.jpg",
+          alt: draft(
+            "Five people standing together outdoors in front of a KENDSA banner",
           ),
         },
       ],
@@ -161,34 +183,9 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "7–8 Mar 2025",
       title: "2nd Annual KENDSA Scientific Conference & General Meeting",
       detail: "Egerton University",
-      // Chosen and uploaded by Evans on 6 Dec 2026, as the photos of the 3rd
-      // conference below were.
-      photos: [
-        {
-          id: "IMG_2903.jpg.jpg",
-          alt: draft(
-            "Seven people, most in blue T-shirts, seated and standing in front of KENDSA banners",
-          ),
-        },
-        {
-          id: "IMG_3297.jpg.jpg",
-          alt: draft(
-            "A row of people standing on a stage under coloured lights",
-          ),
-        },
-        {
-          id: "IMG_3299.jpg.jpg",
-          alt: draft(
-            "Six people with name badges standing in a row on a stage",
-          ),
-        },
-        {
-          id: "IMG_3305.jpg.jpg",
-          alt: draft(
-            "Five people standing together outdoors in front of a KENDSA banner",
-          ),
-        },
-      ],
+      // Its photos moved to the 1st conference on 13 Dec 2026, on the
+      // client's word. Photos of this conference are to come from the
+      // client.
     },
     {
       date: "21 Nov 2025",
