@@ -128,6 +128,18 @@ export type AboutEvent = {
   photos?: Img[];
 };
 
+/** A partner on About Us. */
+export type AboutPartner = {
+  name: string;
+  /**
+   * What the partnership covers, in one line, or empty. A partner with this
+   * line is also listed on What We Do, under Partnerships Across Borders.
+   */
+  text: string;
+  /** The partner's logo, shown on a white panel above the name. */
+  logo?: Img;
+};
+
 /** The person who holds an office. Named only with their agreement. */
 export type AboutHolder = {
   name: string;
@@ -159,7 +171,7 @@ export type About = {
   events?: AboutEvent[];
   roles?: AboutRole[];
   committees?: { name: string; points: string[] }[];
-  partners?: { name: string; text: string }[];
+  partners?: AboutPartner[];
 };
 
 /**

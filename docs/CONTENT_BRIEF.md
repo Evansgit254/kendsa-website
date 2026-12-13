@@ -29,6 +29,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder. Evans sent it again on 9 Dec 2026. A short text drawn from it, "How It Began", is a draft on About Us (sections 4 and 5) | 6 and 9 Dec 2026 |
 | REQ | The association's letter of 2 January 2024 to KNDI's chief executive, asking for approval of its inaugural conference. Three pages, signed by the President. It has no certificate or reference number | 9 Dec 2026 |
 | FORM | The client's registration form for the 2027 conference, a Google Form at `https://forms.gle/ifSwWM25khuYdRo49`, sent by Evans with the words "link is ready!". It calls itself the registration portal, and takes registrations, requests for accommodation and payment details | 9 Dec 2026 |
+| PLOGO | Partner logos that Evans sent in the chat with the words "Partners logos": eight PDFs and eleven pictures, for 18 organisations. Chalimbana University's came twice, on white and on black. Prepared for the site in `public/brand/partners/` (section 4, Partners) | 13 Dec 2026 |
 
 A reference such as "D26 s3" means slide 3 of that presentation.
 
@@ -221,6 +222,29 @@ Facts for each entry:
 | European Network of Dietetic Students (ENDietS) | "Global mentorship, professional networking & international exposure" |
 | Institute of Food Technologists Student Association (IFTSA) | Africa Community Session |
 
+**Partner logos** (PLOGO). Three are for partners in the table above: `chaufosna.jpg`, `anss.jpg` and `hunafssa.jpg`. The other five above have no logo yet. The other 15 logos are for organisations not in the table. They are added as partners named as their logos name them, with no line on what the partnership covers, since the client gave none. Partners with a logo come first on About Us. Partnerships Across Borders on What We Do lists only the partners with a line, so it still lists the eight above. Each logo's artwork is as supplied: only the backdrop around it changed, and it was trimmed (spec section 9.2).
+
+| Partner, as named on the page | Logo file and notes |
+| - | - |
+| Brookside | `brookside.png`, on its own blue block |
+| Shalina | `shalina.png`. The colour key in the client's file is left out |
+| Kenya Nutritionists and Dieticians Institute (KNDI) | `kndi.png`. Named as the rest of the site names KNDI. The logo writes "&" |
+| Ageng'a Training & Research Institute (ATRI) | `atri.png`. The logo also carries the coat of arms of Kenya with "Republic of Kenya", "Plc" after the name, and "A Subsidiary of Kenya Nutritionists & Dieticians Institute (KNDI)". The name on the page leaves out "Plc" |
+| Tims Nutrition Consultancy | `tims-nutrition-consultancy.png` |
+| Surgipharm | `surgipharm.png`. The client's file is only 300px wide, so it looks a little soft on sharp screens |
+| Oncotrition Healthcare | `oncotrition.png` |
+| Your Diet Boy | `your-diet-boy.png`, on its own black block. The file was called "Dietboy"; the logo reads "Your Diet Boy" |
+| Nutrition for Refugee & Displaced Communities (NRDC) | `nrdc.png` |
+| Nutrition and Dietetics Students' Society of Uganda (NADSSU) | `nadssu.jpg`. The black around the round badge became white |
+| Zimbabwe Nutrition Association (ZimNA) | `zimna.jpg`. The black corners left by a round crop became white |
+| Kamuzu University of Health Sciences (NADSA-KUHeS) | `nadsa-kuhes.jpg`. The logo names the body: Nutrition and Dietetics Student Association |
+| University of Zimbabwe (UZNDSA) | `uzndsa.jpg`. The logo names the body: Nutrition and Dietetics Students Association |
+| Rwanda Nutritionist Students Association (RNSA) | `rnsa.jpg` |
+| Tanzania Clinical Nutrition and Dietetics Students Association (TACNUDISA) | `tacnudisa.jpg` |
+
+- Not used: the second copy of Chalimbana University's logo, on black
+- **Confirm** with the client: each name as written; a line on what each partnership covers, where it wants one; that each organisation is happy for its logo to be shown; and a larger file of Surgipharm's logo. A line for a partner in Kenya would also list it under Partnerships Across Borders, so that list would need changing first
+
 **Where KENDSA is going** (D26 s22, "Vision 2026 & Beyond"). **Confirm** that the client wants these published, since they include targets.
 
 - "Radical Outreach: KENDSA aims to double its community nutrition outreach by expanding engagement beyond campuses into major markets and health centers across Kenya."
@@ -396,6 +420,7 @@ separate piece of work with its own quotation.
 16. The exact dates of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University, and what part KENDSA took in it (section 5). The timeline gives the year, 2026, from the President's profile. The photos' file names are dated 11 and 14 November 2026
 17. From the documents of 6 Dec 2026 (section 5): whether the registered name should appear on the site; whether the certificate of registration and KNDI's letter should be offered on the Downloads page, **answered on 9 Dec 2026, by Evans: only certificate numbers go on the site**, so neither is offered and the timeline's entry for the letter is taken out; which order the Treasurer's names go in; which motto is current; and the theme of the 1st conference, now given in three ways by five sources (section 6)
 18. From the draft "How It Began" on About Us (section 5): its wording; whether Dr. David Okeyo and Prof. Ruth K. Oniang'o are to be named in it, and how each is styled; whether a co-founder is to be named; and whether "launched" belongs to September 2023 or to the conference of 8 March 2024
+19. From the partner logos (section 4, Partners): each name as written; a line on what each partnership covers, where the client wants one; that each organisation is happy for its logo to be shown; and a larger file of Surgipharm's logo
 
 ## 12. Changes to the spec
 

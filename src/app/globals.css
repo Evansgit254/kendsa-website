@@ -29,6 +29,10 @@
   --color-on-brand: #ffffff;
   --color-on-brand-muted: #d3f2d5;
 
+  /* The panel under a partner's logo. White in both themes, because logos
+     are made to be seen on white. */
+  --color-logo-panel: #ffffff;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Headings. Body text stays in the sans family above. */
   --font-display:

@@ -145,9 +145,12 @@ Topics in 2024:`,
     description: draft(
       "KENDSA works with student and professional bodies in other countries:",
     ),
-    // The partners are listed once, in about.ts.
-    points: (about.partners ?? []).map(
-      (partner) => `${partner.name}: ${partner.text}`,
-    ),
+    // The partners are listed once, in about.ts. Only those with a line on
+    // what the partnership covers are listed here: they are the partners
+    // abroad that the client described. The others came as logos only, and
+    // some of them are in Kenya.
+    points: (about.partners ?? [])
+      .filter((partner) => partner.text.trim())
+      .map((partner) => `${partner.name}: ${partner.text}`),
   },
 ];

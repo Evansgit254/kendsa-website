@@ -129,6 +129,10 @@ describe("searchPages", () => {
     expect(hrefs("1,000 days")).toContain("/about");
     expect(hrefs("Hawassa")).toContain("/about");
     expect(hrefs("Makerere")).toContain("/services#partnerships");
+    // A partner that came as a logo only is on About Us, and is not one of
+    // the partners abroad on What We Do.
+    expect(hrefs("Surgipharm")).toContain("/about");
+    expect(hrefs("Surgipharm")).not.toContain("/services#partnerships");
     expect(hrefs("Egerton")).toContain("/services#annual-conference");
     expect(hrefs("kendsaofficial@gmail.com")).toContain("/contact");
     expect(hrefs("todo")).toEqual([]);
