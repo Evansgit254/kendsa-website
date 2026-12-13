@@ -97,6 +97,54 @@ Topics in 2024:`,
     points: [
       "Officially issued Certificates of Leadership to all 57 KENDSA National & Chapter Leaders",
     ],
+    // The certificates Evans uploaded to Cloudinary on 13 Dec 2026, as PDFs.
+    // Claude made a picture of each, 1600px wide, in Cloudinary's "kendsa"
+    // folder, and those are what the page shows. Each description is made
+    // from the certificate's own words, apart from Maina Erick's: Claude has
+    // not seen that one, so its description gives only the name, from the
+    // file name, and the year. Elleanor Ebagole's certificate is to follow.
+    photos: [
+      {
+        id: "leadership-certificate-2023-24-brett-muriithi",
+        alt: draft(
+          "Certificate of appreciation for Brett Muriithi, Vice President, 2023/2024",
+        ),
+      },
+      {
+        id: "leadership-certificate-2023-24-brighton-onyango",
+        alt: draft(
+          "Certificate of appreciation for Brighton Onyango, Standing Committee on Nutrition Education, 2023/2024",
+        ),
+      },
+      {
+        id: "leadership-certificate-2023-24-johnmark-ogutu",
+        alt: draft(
+          "Certificate of appreciation for Johnmark Ogutu, Standing Committee on Professional Exchange, 2023/2024",
+        ),
+      },
+      {
+        id: "leadership-certificate-2024-25-amos-kamau",
+        alt: draft(
+          "Certificate of appreciation for Amos Kamau, Secretary General, 2024/2025",
+        ),
+      },
+      {
+        id: "leadership-certificate-2024-25-brenda-mukami",
+        alt: draft(
+          "Certificate of appreciation for Brenda Mukami, Public Relations and Media Committee, 2024/2025",
+        ),
+      },
+      {
+        id: "leadership-certificate-2024-25-fidelis-seteiyian",
+        alt: draft(
+          "Certificate of appreciation for Fidelis Seteiyian, Secretary for Public Relations and Media Affairs, 2024/2025",
+        ),
+      },
+      {
+        id: "leadership-certificate-2024-25-maina-erick",
+        alt: draft("Certificate of appreciation for Maina Erick, 2024/2025"),
+      },
+    ],
   },
   {
     slug: "advocacy",
