@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CldImage } from "next-cloudinary";
+import { CldImage, getCldImageUrl } from "next-cloudinary";
 import type { Img } from "@/content/types";
 import { cx } from "@/lib/cx";
 
@@ -89,4 +89,15 @@ export function SiteImage({
       className={className}
     />
   );
+}
+
+/**
+ * Where a picture opens full size, so a certificate or a page can be read:
+ * its own file, or a copy from Cloudinary 1600px wide. Null while Cloudinary
+ * is not set up, since a Cloudinary picture then has nowhere to open.
+ */
+export function fullSizeHref(image: Img): string | null {
+  if (image.id.startsWith("/")) return image.id;
+  if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) return null;
+  return getCldImageUrl({ src: image.id, width: 1600 });
 }

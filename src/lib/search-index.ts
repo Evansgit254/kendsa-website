@@ -97,6 +97,7 @@ function aboutText({ about }: Pick<Content, "about">): string {
         event.date,
         event.title,
         event.detail,
+        event.document?.title,
       ]),
     ),
     ...headed(

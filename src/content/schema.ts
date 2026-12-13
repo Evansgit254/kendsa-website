@@ -387,6 +387,23 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
           photos: list("Photos", "photo", image("Photo"), 12, {
             help: "Up to 12 photos of the event. The first four are laid out together, the first largest. Any more are under a button, More photos.",
           }),
+          document: group(
+            "Document",
+            {
+              title: requiredText("What the document is", 160, {
+                help: "Shown above its pages. For example: KNDI's circular of 26 Jan 2024.",
+              }),
+              pages: list("Pages", "page", image("Page"), 12, {
+                help: "A picture of each page, in order. Each is shown whole, under the photos, and opens full size, where it can be read. Upload a PDF to Cloudinary and use a picture of each page.",
+              }),
+            },
+            {
+              optional: {
+                offValue: "missing",
+                switchLabel: "Show a document",
+              },
+            },
+          ),
         }),
         40,
         { help: "Oldest first." },

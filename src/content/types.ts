@@ -134,6 +134,16 @@ export type AboutEvent = {
    * first largest. Any more are under a button, "More photos".
    */
   photos?: Img[];
+  /** A document about the event, such as a letter, shown under the photos. */
+  document?: EventDocument;
+};
+
+/** A document on a timeline entry, shown as a picture of each page. */
+export type EventDocument = {
+  /** What the document is, shown above its pages. */
+  title: string;
+  /** A picture of each page, in order, up to 12. Each opens full size. */
+  pages: Img[];
 };
 
 /** A partner on About Us. */

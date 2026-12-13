@@ -80,18 +80,34 @@ test.describe("About Us", () => {
 
     // Each event's photos sit in its own entry, and each has a description.
     // Photos after the fourth wait behind "More photos", which opens them.
+    // The pages of an entry's document are pictures too, always shown.
     const events = about.events ?? [];
     for (const event of events.filter((e) => e.photos?.length)) {
       const entry = entries.filter({ hasText: event.title });
       const count = event.photos?.length ?? 0;
+      const pages = event.document?.pages.length ?? 0;
       if (count > 4) {
-        await expect(entry.getByRole("img")).toHaveCount(4);
+        await expect(entry.getByRole("img")).toHaveCount(4 + pages);
         await entry.getByText(ui.morePhotos).click();
       }
-      await expect(entry.getByRole("img")).toHaveCount(count);
+      await expect(entry.getByRole("img")).toHaveCount(count + pages);
       for (const photo of event.photos ?? []) {
         await expect(
           entry.getByRole("img", { name: photo.alt, exact: true }),
+        ).toHaveCount(1);
+      }
+    }
+
+    // An entry's document says what it is, then shows each of its pages,
+    // each with a description.
+    for (const event of events.filter((e) => e.document)) {
+      const entry = entries.filter({ hasText: event.title });
+      await expect(
+        entry.getByRole("figure", { name: event.document?.title }),
+      ).toBeVisible();
+      for (const page of event.document?.pages ?? []) {
+        await expect(
+          entry.getByRole("img", { name: page.alt, exact: true }),
         ).toHaveCount(1);
       }
     }
