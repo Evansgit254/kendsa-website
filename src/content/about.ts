@@ -191,6 +191,30 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "21 Nov 2025",
       title: "Food & Nutrition Symposium",
       detail: "Panafric Hotel, Nairobi",
+      // The photos George Omollo sent Evans for this symposium, in his order.
+      // Evans uploaded them on 13 Dec 2026. Claude saw them in Evans's
+      // screenshot of the message and matched each by the faces and colours
+      // Cloudinary finds in it.
+      photos: [
+        {
+          id: "36e59a36-3ab7-4ab4-8e31-c3f5ba314276",
+          alt: draft(
+            "Four people standing side by side outdoors, in front of plants and a wooden lattice",
+          ),
+        },
+        {
+          id: "72a49a3a-5df0-447c-8735-e808ff793fd1",
+          alt: draft(
+            "Two men standing together outdoors, one in a black polo shirt and one in a grey checked suit",
+          ),
+        },
+        {
+          id: "334944a1-f3b6-4a08-9624-9e9502e27b9a",
+          alt: draft(
+            "A group of people in formal wear standing in a row in front of a wood-panelled wall hung with pictures",
+          ),
+        },
+      ],
     },
     {
       date: "6–7 Mar 2026",
