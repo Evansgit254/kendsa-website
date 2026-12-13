@@ -77,13 +77,35 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       title: "1st (Inaugural) Annual KENDSA Scientific Conference",
       detail:
         "University of Nairobi, Upper Kabete Campus. Over 1,086 participants (886 in-person, 200 virtual)",
-      // Uploaded by Evans on 6 Dec 2026, who said it is of this conference.
-      // The file is small, 848px wide.
+      // On 13 Dec 2026 Evans passed on the client's word, from George
+      // Omollo, that these four photos are of this conference. They were
+      // first placed under the 2nd conference. Evans chose and uploaded
+      // them on 6 Dec 2026. His other photo of this conference,
+      // "IMG_3304.jpg.jpg", is from the same set and is left out, because
+      // an entry shows four at most and it is the smallest file.
       photos: [
         {
-          id: "IMG_3304.jpg.jpg",
+          id: "IMG_2903.jpg.jpg",
           alt: draft(
-            "Three people wearing name badges, standing side by side in front of a lectern",
+            "Seven people, most in blue T-shirts, seated and standing in front of KENDSA banners",
+          ),
+        },
+        {
+          id: "IMG_3297.jpg.jpg",
+          alt: draft(
+            "A row of people standing on a stage under coloured lights",
+          ),
+        },
+        {
+          id: "IMG_3299.jpg.jpg",
+          alt: draft(
+            "Six people with name badges standing in a row on a stage",
+          ),
+        },
+        {
+          id: "IMG_3305.jpg.jpg",
+          alt: draft(
+            "Five people standing together outdoors in front of a KENDSA banner",
           ),
         },
       ],
@@ -161,32 +183,19 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "7–8 Mar 2025",
       title: "2nd Annual KENDSA Scientific Conference & General Meeting",
       detail: "Egerton University",
-      // Chosen and uploaded by Evans on 6 Dec 2026, as the photos of the 3rd
-      // conference below were.
+      // Its first photos moved to the 1st conference on 13 Dec 2026, on the
+      // client's word. These two are from the photos George Omollo then sent
+      // Evans for this conference, and Evans uploaded them the same day.
+      // Claude has not seen them, so their descriptions say only what
+      // Cloudinary finds in them: seven faces in the first, 14 in the second.
       photos: [
         {
-          id: "IMG_2903.jpg.jpg",
-          alt: draft(
-            "Seven people, most in blue T-shirts, seated and standing in front of KENDSA banners",
-          ),
+          id: "IMG_0395",
+          alt: draft("A group of people at the conference"),
         },
         {
-          id: "IMG_3297.jpg.jpg",
-          alt: draft(
-            "A row of people standing on a stage under coloured lights",
-          ),
-        },
-        {
-          id: "IMG_3299.jpg.jpg",
-          alt: draft(
-            "Six people with name badges standing in a row on a stage",
-          ),
-        },
-        {
-          id: "IMG_3305.jpg.jpg",
-          alt: draft(
-            "Five people standing together outdoors in front of a KENDSA banner",
-          ),
+          id: "IMG_0396",
+          alt: draft("A large group of people at the conference"),
         },
       ],
     },
@@ -194,6 +203,69 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "21 Nov 2025",
       title: "Food & Nutrition Symposium",
       detail: "Panafric Hotel, Nairobi",
+      // The first three are the photos George Omollo sent Evans for this
+      // symposium, in his order. Evans uploaded them on 13 Dec 2026. Claude
+      // saw them in Evans's screenshot of the message and matched each by
+      // the faces and colours Cloudinary finds in it.
+      //
+      // The other eight Evans uploaded the same day as more photos of this
+      // symposium. Claude has not seen them, so their descriptions say only
+      // what Cloudinary finds: how many faces, or none. The last has no faces
+      // and is mostly green and gold, so it may be a poster, not a photo.
+      photos: [
+        {
+          id: "36e59a36-3ab7-4ab4-8e31-c3f5ba314276",
+          alt: draft(
+            "Four people standing side by side outdoors, in front of plants and a wooden lattice",
+          ),
+        },
+        {
+          id: "72a49a3a-5df0-447c-8735-e808ff793fd1",
+          alt: draft(
+            "Two men standing together outdoors, one in a black polo shirt and one in a grey checked suit",
+          ),
+        },
+        {
+          id: "334944a1-f3b6-4a08-9624-9e9502e27b9a",
+          alt: draft(
+            "A group of people in formal wear standing in a row in front of a wood-panelled wall hung with pictures",
+          ),
+        },
+        {
+          id: "09ffb474-cb3b-4f27-aff1-d50f0e2311e9",
+          alt: draft("A close-up of one person at the symposium"),
+        },
+        {
+          id: "9d129dc1-bc72-4582-bee0-e5a1e68251bf",
+          alt: draft("Five people standing side by side at the symposium"),
+        },
+        {
+          id: "ea1435ca-0e35-40a1-85e8-524197091621",
+          alt: draft(
+            "A large group of people standing together at the symposium",
+          ),
+        },
+        {
+          id: "525cf4fc-75f0-4817-ac39-2c342197477a",
+          alt: draft("Three people together at the symposium"),
+        },
+        {
+          id: "10a7376d-2448-4aad-8adc-09995edc5e6a",
+          alt: draft("Three people at the symposium, in a darker photo"),
+        },
+        {
+          id: "b5778ef7-8eb0-4639-9158-41838a25a0ca",
+          alt: draft("Two people at the symposium"),
+        },
+        {
+          id: "1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a",
+          alt: draft("A view of the symposium"),
+        },
+        {
+          id: "97d83fb4-31ec-453d-9a2f-1cd01bf0742b",
+          alt: draft("A green and gold image from the symposium"),
+        },
+      ],
     },
     {
       date: "6–7 Mar 2026",
@@ -225,6 +297,36 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
           alt: draft(
             "The conference hall seen from the side, with rows of people seated at long tables",
           ),
+        },
+      ],
+    },
+    {
+      date: "24 Apr 2026",
+      title: "Nutrition Academy Food and Nutrition Awards",
+      // Added on 13 Dec 2026 from George Omollo's message, which Evans passed
+      // on. The name and the date are his. He pointed to a place between the
+      // Food & Nutrition Symposium and the 3rd conference, but the timeline
+      // runs oldest first and 24 April 2026 comes after the 3rd conference,
+      // so the entry sits after it. He gave no venue.
+      //
+      // The photos are the three Evans uploaded the same day. Claude saw only
+      // the first, in Evans's screenshot of the message, and matched it by
+      // the faces and colours Cloudinary finds in it. Claude has not seen the
+      // other two, so their descriptions say only what those faces show.
+      photos: [
+        {
+          id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
+          alt: draft(
+            "A man in a black suit and bow tie holding a glass award, with guests seated at tables behind him",
+          ),
+        },
+        {
+          id: "b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed",
+          alt: draft("A group of people standing side by side"),
+        },
+        {
+          id: "a887b57e-f338-454b-ada4-eed114e1128a",
+          alt: draft("A guest at the awards"),
         },
       ],
     },

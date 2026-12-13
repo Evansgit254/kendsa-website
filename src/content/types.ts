@@ -129,7 +129,10 @@ export type AboutEvent = {
   title: string;
   /** The place, and a line about the event. */
   detail?: string;
-  /** Up to four photos of the event. The first is shown largest. */
+  /**
+   * Up to 12 photos of the event. The first four are laid out together, the
+   * first largest. Any more are under a button, "More photos".
+   */
   photos?: Img[];
 };
 

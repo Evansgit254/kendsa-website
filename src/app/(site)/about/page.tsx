@@ -211,7 +211,11 @@ export default async function AboutPage() {
                         {event.detail}
                       </p>
                     )}
-                    <PhotoGrid photos={event.photos ?? []} className="mt-5" />
+                    <PhotoGrid
+                      photos={event.photos ?? []}
+                      title={event.title}
+                      className="mt-5"
+                    />
                   </Card>
                 </li>
               ))}

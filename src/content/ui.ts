@@ -47,6 +47,7 @@ export const ui = {
   goal: "Goal",
   coreValues: "Core values",
   history: "History",
+  morePhotos: "More photos",
   leadershipStructure: "Leadership structure",
   readBiography: "Read biography",
   committees: "Standing committees",

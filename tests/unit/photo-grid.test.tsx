@@ -32,12 +32,29 @@ describe("PhotoGrid", () => {
     }
   });
 
-  it("leaves out any photo after the fourth", () => {
+  it("puts any photo after the fourth under More photos", () => {
     vi.stubEnv("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME", "");
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    const html = renderToStaticMarkup(<PhotoGrid photos={photos(6)} />);
-    expect(tiles(html)).toBe(4);
-    expect(html).not.toContain("Photo 5");
+    const html = renderToStaticMarkup(
+      <PhotoGrid photos={photos(6)} title="An event" />,
+    );
+    // Four laid out together, then two more behind the button.
+    expect(tiles(html)).toBe(6);
+    const [set, rest] = html.split("<details");
+    expect(tiles(set)).toBe(4);
+    expect(set).not.toContain("Photo 5");
+    expect(rest).toContain("More photos (2)");
+    // The event's name tells one button from another on a screen reader.
+    expect(rest).toContain(": An event</span>");
+    expect(rest).toContain('aria-label="Photo 5"');
+    expect(rest).toContain('aria-label="Photo 6"');
+  });
+
+  it("has no More photos button with four photos or fewer", () => {
+    vi.stubEnv("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME", "");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const html = renderToStaticMarkup(<PhotoGrid photos={photos(4)} />);
+    expect(html).not.toContain("<details");
   });
 
   it("makes the first photo the large one from four photos down to three", () => {
