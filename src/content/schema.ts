@@ -477,6 +477,9 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
             switchLabel: "Show a poster or photo",
           },
         }),
+        photos: list("Pictures", "picture", image("Picture"), 12, {
+          help: "Optional pictures under the entry on What We Do, such as certificates. Each is shown whole and opens full size. An entry with three or more takes the full width of the page.",
+        }),
       }),
       12,
       { min: 1, uniqueBy: "slug" },

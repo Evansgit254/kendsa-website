@@ -115,6 +115,11 @@ export type Service = {
    * large first card, so it is seen only while this entry is the first.
    */
   image?: Img;
+  /**
+   * Pictures shown under the entry on What We Do, such as certificates.
+   * Each opens full size in a new tab.
+   */
+  photos?: Img[];
 };
 
 /** One entry in the history timeline on About Us. */

@@ -167,6 +167,20 @@ test.describe("Services page", () => {
     );
   });
 
+  test("an entry's pictures show in it, each with its description", async ({
+    page,
+  }) => {
+    await page.goto("/services");
+    for (const service of services.filter((s) => s.photos?.length)) {
+      const entry = page.locator(`#${service.slug}`);
+      for (const photo of service.photos ?? []) {
+        await expect(
+          entry.getByRole("img", { name: photo.alt, exact: true }),
+        ).toHaveCount(1);
+      }
+    }
+  });
+
   test("the side list shows from 1024px and jumps to a service", async ({
     page,
   }) => {
