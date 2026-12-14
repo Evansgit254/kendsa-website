@@ -51,7 +51,14 @@ test.describe("About Us", () => {
       }
 
       // Closed at first. Opening it shows the words and widens the card.
-      const heading = card.getByRole("heading", { level: 4 }).first();
+      // The biography's opening words stand for the rest of it.
+      const opening = (role.holder?.bio ?? "")
+        .replace(/[#*_`>]/g, "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 6)
+        .join(" ");
+      const heading = card.getByText(opening).first();
       await expect(heading).toBeHidden();
       const closedWidth = (await card.boundingBox())?.width ?? 0;
       await card.locator("summary").click();
