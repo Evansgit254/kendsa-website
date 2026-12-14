@@ -375,6 +375,51 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
             "The conference hall seen from the side, with rows of people seated at long tables",
           ),
         },
+        // Seven more, sent by George Omollo ("on 3rd conference at Kenyatta
+        // University add the following photos too") and uploaded by Evans on
+        // 14 Dec 2026. Alt text is generic until George describes them.
+        {
+          id: "380ade42-dbac-4273-8829-9c8c4a114d74",
+          alt: draft(
+            "Photo 5 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
+        {
+          id: "3048bdb9-1df8-45b6-97f5-fbd2887b044c",
+          alt: draft(
+            "Photo 6 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
+        {
+          id: "b83de25d-60e7-4400-9eb8-e2de55fa7a03",
+          alt: draft(
+            "Photo 7 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
+        {
+          id: "b0216216-2ed9-43e2-93bd-f50c122ee347",
+          alt: draft(
+            "Photo 8 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
+        {
+          id: "687fea78-f125-4233-8fb2-39e56c9c1d60",
+          alt: draft(
+            "Photo 9 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
+        {
+          id: "0374a701-ffb0-446a-88e0-ee7b891346ea",
+          alt: draft(
+            "Photo 10 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
+        {
+          id: "3c4adde6-25e7-4660-a518-c4ed76239cbc",
+          alt: draft(
+            "Photo 11 of the 3rd Annual KENDSA Scientific Food and Nutrition Conference at Kenyatta University",
+          ),
+        },
       ],
     },
     {
