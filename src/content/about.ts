@@ -767,6 +767,7 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Makerere University (MUHUNSA)",
       text: "Research partnerships & public health campaigns",
+      logo: { id: "/brand/partners/muhunsa.jpg", alt: "" },
     },
     {
       name: "Chalimbana University (CHAUFOSNA)",
@@ -781,10 +782,12 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Levy Mwanawasa Medical University, Zambia",
       text: "Technical webinars & leadership exchange programs",
+      logo: { id: "/brand/partners/lmmu.jpg", alt: "" },
     },
     {
       name: "University of Karachi, Department of Human Nutrition, Pakistan",
       text: "Academic collaboration & cross-continental knowledge sharing",
+      logo: { id: "/brand/partners/university-of-karachi.jpg", alt: "" },
     },
     {
       name: "Hawassa University (HU-NAFSSA)",
@@ -794,6 +797,7 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "European Network of Dietetic Students (ENDietS)",
       text: "Global mentorship, professional networking & international exposure",
+      logo: { id: "/brand/partners/endiets.jpg", alt: "" },
     },
     {
       name: "Institute of Food Technologists Student Association (IFTSA)",
