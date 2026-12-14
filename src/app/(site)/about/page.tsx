@@ -12,6 +12,7 @@ import { PhotoGrid } from "@/components/ui/photo-grid";
 import { Prose } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
 import { SiteImage } from "@/components/ui/site-image";
+import type { AboutPartner } from "@/content/types";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
 import { getContent } from "@/lib/data";
@@ -48,12 +49,6 @@ export default async function AboutPage() {
   const events = about.events ?? [];
   const roles = about.roles ?? [];
   const committees = about.committees ?? [];
-  // Partners with a logo come first, so the logos sit together, then the
-  // rest. Each group keeps the order of the content.
-  const partners = [
-    ...(about.partners ?? []).filter((partner) => partner.logo),
-    ...(about.partners ?? []).filter((partner) => !partner.logo),
-  ];
 
   return (
     <>
@@ -294,55 +289,23 @@ export default async function AboutPage() {
         </Section>
       )}
 
-      {partners.length > 0 && (
-        <Section id="partners" aria-labelledby="partners-title">
-          <Container>
-            <h2 id="partners-title" className="text-h2">
-              {ui.partners}
-            </h2>
-            {/* On a phone each partner is a row, its logo beside its name, so
-                the logos stay a sensible size and long names wrap whole. From
-                640px each is a card with the logo above the name. */}
-            <ul className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-              {partners.map((partner) => (
-                <li key={partner.name}>
-                  <Card className="flex h-full items-center gap-4 p-4 shadow-card sm:flex-col sm:items-stretch sm:p-5">
-                    {partner.logo && (
-                      // The logo is shown whole on white in both themes. The
-                      // name beside it says whose it is, so it has no
-                      // description of its own unless the content gives one.
-                      // The picture is pinned inside the panel, so the panel
-                      // keeps its shape whatever the logo's own shape.
-                      <div className="relative aspect-[3/2] w-32 shrink-0 rounded-lg bg-logo-panel sm:w-full">
-                        <SiteImage
-                          image={partner.logo}
-                          width={480}
-                          height={320}
-                          fit="whole"
-                          sizes="(min-width: 1024px) 15rem, (min-width: 640px) 28vw, 8rem"
-                          className="absolute inset-0 size-full object-contain p-2 sm:p-4"
-                        />
-                      </div>
-                    )}
-                    <div>
-                      <h3 className="font-display text-base leading-snug font-bold sm:text-lg">
-                        {partner.name}
-                      </h3>
-                      {partner.text.trim() && (
-                        <p className="mt-2 text-sm text-text-muted">
-                          {partner.text}
-                        </p>
-                      )}
-                    </div>
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      )}
+      <Organisations
+        id="partners"
+        title={ui.partners}
+        items={about.partners ?? []}
+      />
+      {/* The sponsors stand apart from the partners, on a tinted band, so
+          the two are not read as one list. */}
+      <Organisations
+        id="sponsors"
+        title={ui.sponsors}
+        items={about.sponsors ?? []}
+        tinted
+      />
 
-      <section className="bg-surface">
+      {/* A rule along the top keeps the strip apart from the sponsors, which
+          are on the same tint. */}
+      <section className="border-t border-border bg-surface">
         <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center lg:py-16">
           <p className="text-h3 lg:text-h2">{ui.contactPrompt}</p>
           <ButtonLink href="/contact">
@@ -352,5 +315,79 @@ export default async function AboutPage() {
         </Container>
       </section>
     </>
+  );
+}
+
+/**
+ * Partners or sponsors: a card each, those with a logo first so the logos
+ * sit together, then the rest, each group in the order of the content.
+ */
+function Organisations({
+  id,
+  title,
+  items,
+  tinted = false,
+}: {
+  id: string;
+  title: string;
+  items: AboutPartner[];
+  tinted?: boolean;
+}) {
+  const ordered = [
+    ...items.filter((item) => item.logo),
+    ...items.filter((item) => !item.logo),
+  ];
+  if (ordered.length === 0) return null;
+  return (
+    <Section
+      id={id}
+      tone={tinted ? "surface" : "plain"}
+      aria-labelledby={`${id}-title`}
+    >
+      <Container>
+        <h2 id={`${id}-title`} className="text-h2">
+          {title}
+        </h2>
+        {/* On a phone each is a row, its logo beside its name, so the logos
+            stay a sensible size and long names wrap whole. From 640px each
+            is a card with the logo above the name. */}
+        <ul className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+          {ordered.map((item) => (
+            <li key={item.name}>
+              <Card
+                tone={tinted ? "plain" : "surface"}
+                className="flex h-full items-center gap-4 p-4 shadow-card sm:flex-col sm:items-stretch sm:p-5"
+              >
+                {item.logo && (
+                  // The logo is shown whole on white in both themes. The name
+                  // beside it says whose it is, so it has no description of
+                  // its own unless the content gives one. The picture is
+                  // pinned inside the panel, so the panel keeps its shape
+                  // whatever the logo's own shape.
+                  <div className="relative aspect-[3/2] w-32 shrink-0 rounded-lg bg-logo-panel sm:w-full">
+                    <SiteImage
+                      image={item.logo}
+                      width={480}
+                      height={320}
+                      fit="whole"
+                      sizes="(min-width: 1024px) 15rem, (min-width: 640px) 28vw, 8rem"
+                      className="absolute inset-0 size-full object-contain p-2 sm:p-4"
+                    />
+                  </div>
+                )}
+                <div>
+                  <h3 className="font-display text-base leading-snug font-bold sm:text-lg">
+                    {item.name}
+                  </h3>
+                  {item.text.trim() && (
+                    <p className="mt-2 text-sm text-text-muted">{item.text}</p>
+                  )}
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </Section>
   );
 }

@@ -52,6 +52,7 @@ export const ui = {
   readBiography: "Read biography",
   committees: "Standing committees",
   partners: "Partners",
+  sponsors: "Sponsors",
   contactPrompt: "Have a question for us?",
   // Contact Us
   contactDetails: "Contact details",

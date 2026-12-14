@@ -20,6 +20,7 @@ test.describe("About Us", () => {
       "Leadership structure",
       "Standing committees",
       "Partners",
+      "Sponsors",
     ]);
   });
 
@@ -112,6 +113,15 @@ test.describe("About Us", () => {
     );
     await expect(partnerNames.first()).toHaveText(
       partners.find((partner) => partner.logo)?.name ?? "",
+    );
+
+    // The sponsors have a part of their own, laid out the same way.
+    const sponsors = about.sponsors ?? [];
+    await expect(
+      main.locator("#sponsors").getByRole("heading", { level: 3 }),
+    ).toHaveCount(sponsors.length);
+    await expect(main.locator("#sponsors img")).toHaveCount(
+      sponsors.filter((sponsor) => sponsor.logo).length,
     );
   });
 

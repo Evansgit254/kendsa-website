@@ -29,7 +29,7 @@ real text. `docs/PROJECT_SPEC.md` still decides how each section is built.
 | HISTDOC | A six-page text, "History of KENDSA". It has no author or date, and much of it is about one office holder. Evans sent it again on 9 Dec 2026. A short text drawn from it, "How It Began", is a draft on About Us (sections 4 and 5) | 6 and 9 Dec 2026 |
 | REQ | The association's letter of 2 January 2024 to KNDI's chief executive, asking for approval of its inaugural conference. Three pages, signed by the President. It has no certificate or reference number | 9 Dec 2026 |
 | FORM | The client's registration form for the 2027 conference, a Google Form at `https://forms.gle/ifSwWM25khuYdRo49`, sent by Evans with the words "link is ready!". It calls itself the registration portal, and takes registrations, requests for accommodation and payment details | 9 Dec 2026 |
-| WA | Messages from George Omollo to Evans on WhatsApp, which Evans sent as screenshots: the photos of the 1st conference, the photos of the Food & Nutrition Symposium, and the Nutrition Academy Food and Nutrition Awards of 24 April 2026 with their photos (sections 5 and 8) | 13 Dec 2026 |
+| WA | Messages from George Omollo to Evans on WhatsApp, which Evans sent as screenshots: the photos of the 1st conference, the photos of the Food & Nutrition Symposium, and the Nutrition Academy Food and Nutrition Awards of 24 April 2026 with their photos; then, the same evening, his corrections: photos placed on the wrong event, sponsors shown as partners, and partners still without a logo (sections 4, 5 and 8) | 13 Dec 2026 |
 | PLOGO | Partner logos that Evans sent in the chat with the words "Partners logos": eight PDFs and eleven pictures, for 18 organisations. Chalimbana University's came twice, on white and on black. Prepared for the site in `public/brand/partners/` (section 4, Partners) | 13 Dec 2026 |
 | LCERT | Certificates of appreciation for office holders of 2023/24 and 2024/25, from KENDSA and signed by George Omollo, Founder, and Dr. David Okeyo, CEO of KNDI. Evans sent seven in the chat, then uploaded seven PDFs to Cloudinary: six of the same, one for Maina Erick that Claude has not seen, and a second copy of one. Elleanor Ebagole's, sent in the chat, was not among the uploads (section 3) | 13 Dec 2026 |
 
@@ -224,9 +224,9 @@ Facts for each entry:
 | European Network of Dietetic Students (ENDietS) | "Global mentorship, professional networking & international exposure" |
 | Institute of Food Technologists Student Association (IFTSA) | Africa Community Session |
 
-**Partner logos** (PLOGO). Three are for partners in the table above: `chaufosna.jpg`, `anss.jpg` and `hunafssa.jpg`. The other five above have no logo yet. The other 15 logos are for organisations not in the table. They are added as partners named as their logos name them, with no line on what the partnership covers, since the client gave none. Partners with a logo come first on About Us. Partnerships Across Borders on What We Do lists only the partners with a line, so it still lists the eight above. Each logo's artwork is as supplied: only the backdrop around it changed, and it was trimmed (spec section 9.2).
+**Partner logos** (PLOGO). Three are for partners in the table above: `chaufosna.jpg`, `anss.jpg` and `hunafssa.jpg`. The other five above have no logo yet: **Ask** the client for them (question 21). The other 15 logos are for organisations not in the table. They were first added as partners, named as their logos name them, with no line on what the partnership covers, since the client gave none. On 13 Dec 2026 George Omollo said, through Evans, that sponsors and partners had been combined. Nine of the 15 are now **Sponsors**, with the id `sponsors`, a part of its own after the partners: the companies and institutes among the logos. The poster of 7 February 2025 in his screenshot names KNDI and Tims Nutrition Consultancy among its sponsors. The other six, student and nutrition associations, stay partners. **Confirm** the split with the client, above all KNDI, ATRI and NRDC. Partners and sponsors with a logo come first in their parts on About Us. Partnerships Across Borders on What We Do lists only the partners with a line, so it still lists the eight above. Each logo's artwork is as supplied: only the backdrop around it changed, and it was trimmed (spec section 9.2).
 
-| Partner, as named on the page | Logo file and notes |
+| Sponsor, as named on the page | Logo file and notes |
 | - | - |
 | Brookside | `brookside.png`, on its own blue block |
 | Shalina | `shalina.png`. The colour key in the client's file is left out |
@@ -237,6 +237,9 @@ Facts for each entry:
 | Oncotrition Healthcare | `oncotrition.png` |
 | Your Diet Boy | `your-diet-boy.png`, on its own black block. The file was called "Dietboy"; the logo reads "Your Diet Boy" |
 | Nutrition for Refugee & Displaced Communities (NRDC) | `nrdc.png` |
+
+| Partner, as named on the page | Logo file and notes |
+| - | - |
 | Nutrition and Dietetics Students' Society of Uganda (NADSSU) | `nadssu.jpg`. The black around the round badge became white |
 | Zimbabwe Nutrition Association (ZimNA) | `zimna.jpg`. The black corners left by a round crop became white |
 | Kamuzu University of Health Sciences (NADSA-KUHeS) | `nadsa-kuhes.jpg`. The logo names the body: Nutrition and Dietetics Student Association |
@@ -245,7 +248,7 @@ Facts for each entry:
 | Tanzania Clinical Nutrition and Dietetics Students Association (TACNUDISA) | `tacnudisa.jpg` |
 
 - Not used: the second copy of Chalimbana University's logo, on black
-- **Confirm** with the client: each name as written; a line on what each partnership covers, where it wants one; that each organisation is happy for its logo to be shown; and a larger file of Surgipharm's logo. A line for a partner in Kenya would also list it under Partnerships Across Borders, so that list would need changing first
+- **Confirm** with the client: each name as written; which organisations are sponsors and which partners; a line on what each partnership or sponsorship covers, where it wants one; that each organisation is happy for its logo to be shown; and a larger file of Surgipharm's logo. A line for a partner in Kenya would also list it under Partnerships Across Borders, so that list would need changing first
 
 **Where KENDSA is going** (D26 s22, "Vision 2026 & Beyond"). **Confirm** that the client wants these published, since they include targets.
 
@@ -266,11 +269,11 @@ Facts for each entry:
 | 2 to 10 July 2024 | "Inspiring the Next Generation" | A week-long interactive session of webinars | P25 s9, s11 |
 | 7 November 2024 | Registered under the Societies Act | Certificate of registration from the Registrar of Societies. Registration number SOCA-AKTYOWB. **Draft** wording | CERT |
 | 7 December 2024 | 1st Annual KENDSA Gala Dinner | Maxland Hotel, Juja. Two photos | D26 s11, P25 s6, EV |
-| 7 February 2025 | Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala | Sponsored by KENDSA. The album message calls it "Food and Nutrition Awards" and gives the venue as CHAK hotel, Nairobi. Photo album | ALB, D26 s11, P25 s6 |
-| 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album. Two photos from George Omollo (section 8) | ALB, HIST, WA |
+| 7 February 2025 | Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala | Sponsored by KENDSA. The album message calls it "Food and Nutrition Awards" and gives the venue as CHAK hotel, Nairobi, which is on the site from 14 Dec 2026. Eight photos: the poster first, then seven (section 8) | ALB, D26 s11, P25 s6, WA |
+| 7 and 8 March 2025 | 2nd Annual KENDSA Scientific Conference & General Meeting | Egerton University. Photo album. Four photos from George Omollo (section 8) | ALB, HIST, WA |
 | 21 November 2025 | Food & Nutrition Symposium | Panafric Hotel, Nairobi. Photo album. Three photos from George Omollo (section 8) | ALB, WA |
+| 24 April 2026 | Nutrition Academy Food and Nutrition Awards | No venue given. Three photos (section 8). Placed before the 3rd conference, where George Omollo pointed three times, though its date comes after the conference's: **Confirm** the date | WA |
 | 6 and 7 March 2026 | 3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting | Kenyatta University. Photo album | ALB, HIST |
-| 24 April 2026 | Nutrition Academy Food and Nutrition Awards | No venue given. Three photos (section 8). George Omollo pointed to a place before the 3rd conference, but the date puts it after: **Confirm** the date | WA |
 | 2026 | 6th International Nutrition and Dietetics Scientific Conference (KNDI) | Kisii University. KNDI's conference, not KENDSA's. Four photos. The year is from the President's profile, which also says he received an award at it. The exact dates are not given | EV |
 | 3 and 4 March 2027 | 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards | Kisii University. Upcoming | POST |
 
@@ -278,7 +281,7 @@ Left out until confirmed:
 
 - P25 s4 lists a "2nd Annual Scientific Conference at Kenyatta University Medical Research Club (KUMREC) (June 2024)" and KNDI's "4th International Nutrition & Dietetics Scientific Conference (August 2024)" among achievements. It is not clear what part KENDSA played in either
 - The LinkedIn Live session in D26 s12 has no date in the text
-- **Confirm** that the album dated 7 February 2025 shows the NDA Awards Gala that KENDSA sponsored
+- **Answered on 13 Dec 2026, by the client:** the album dated 7 February 2025 shows the NDA Awards Gala that KENDSA sponsored. The client sent the gala's poster and seven photos for its entry, so the venue the album message gives, CHAK hotel, Nairobi, is on the site
 
 What the documents of 6 Dec 2026 add, and what is held back:
 
@@ -377,10 +380,12 @@ both before they go on the site.
 - On the same day Evans asked for the conference poster on the home page's first "What does KENDSA do?" card. It is the theme poster of the 2027 conference, `conference-theme-poster` in Cloudinary, the one attached to the conference notice. It is the `image` of the first entry in `services.ts`, shown whole. Its description is a draft made from the poster's own words
 - On the same day he uploaded one photo of the 1st conference, `IMG_3304`. It is 848px wide, so a larger copy would look sharper. Its file number and its stage match the photos he gave for the 2nd conference: Evans to confirm which conference it shows
 - On 13 Dec 2026 Evans passed on the client's correction, from George Omollo: the four photos on the 2nd conference's entry are of the 1st conference. They moved to the 1st conference's entry, in the same order, which answers the point above: `IMG_3304` is of the 1st conference too. It is left out, because an entry shows four photos at most and it is the smallest file. The 2nd conference's entry has no photos until the client's own arrive. George Omollo's message about them was cut off in the screenshot Evans sent
-- George Omollo then sent Evans photos of the 2nd conference, and Evans uploaded two of them: `IMG_0395` and `IMG_0396`, both 4080 by 3060. They are on the 2nd conference's entry. Claude has not seen them, so their descriptions say only what Cloudinary finds in them. More of his photos may follow
+- George Omollo then sent Evans photos of the 2nd conference, and Evans uploaded two of them: `IMG_0395` and `IMG_0396`, both 4080 by 3060. The same evening George Omollo called them the wrong photos, and they came off. They carry no camera date, and their sizes match two files in his message dated November 2026
+- Evans then uploaded four more from that message: `IMG_0393`, `IMG_0394`, `IMG_0397` and `IMG_0398`, all 4608 by 2592 from one phone. Their camera data dates them 7 and 8 March 2025, the conference's days, and two match the file names in his message. They are the 2nd conference's photos, in that order. Claude has not seen them, so their descriptions give the day and only what Cloudinary finds in them
 - The same day Evans uploaded three photos of the Nutrition Academy Food and Nutrition Awards of 24 April 2026, which George Omollo had sent him: `7a28e5d7-1e9e-42f0-aa67-62e76cde5752`, `b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed` and `a887b57e-f338-454b-ada4-eed114e1128a`. They are on the awards' new entry in the timeline. Claude saw only the first, in Evans's screenshot, and matched it by the faces and colours Cloudinary finds in it. The other two have plain descriptions, made from the faces Cloudinary finds, until someone describes them from the photos
 - The same day Evans uploaded the three photos George Omollo sent him for the Food & Nutrition Symposium of 21 November 2025: `36e59a36-3ab7-4ab4-8e31-c3f5ba314276`, `72a49a3a-5df0-447c-8735-e808ff793fd1` and `334944a1-f3b6-4a08-9624-9e9502e27b9a`. They are on the symposium's entry in the timeline, in his order. Claude saw them in Evans's screenshot of the message, and each was matched by the faces and colours Cloudinary finds in it
 - Evans then uploaded eight more photos of the symposium. They follow George Omollo's three, so the entry has 11: four laid out together and seven under "More photos". Claude has not seen them, so their descriptions say only what Cloudinary finds in them, how many faces or none. One, `97d83fb4-31ec-453d-9a2f-1cd01bf0742b`, has no faces and is mostly green and gold, so it may be a poster: it is last. **Check** these eight, and describe them from the photos
+- On 13 Dec 2026 George Omollo said, through Evans, that the seven under "More photos" on the symposium were not rightly placed. Claude first took them for the Nutrition Academy Food and Nutrition Awards, which he named in the same message. On 14 Dec 2026 Evans showed what he meant: asked about the NDA gala of 7 February 2025, he had sent the seven ("Ndizo hizi", these are the ones) and the poster ("Begin from here"). All eight that Evans uploaded as more photos of the symposium are on the gala's entry: the poster, `97d83fb4-31ec-453d-9a2f-1cd01bf0742b`, first, then `b5778ef7-8eb0-4639-9158-41838a25a0ca`, `525cf4fc-75f0-4817-ac39-2c342197477a`, `9d129dc1-bc72-4582-bee0-e5a1e68251bf`, `10a7376d-2448-4aad-8adc-09995edc5e6a`, `ea1435ca-0e35-40a1-85e8-524197091621`, `1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a` and `09ffb474-cb3b-4f27-aff1-d50f0e2311e9`. Claude saw all but the last in the client's screenshots, and their descriptions come from them. The order after the poster is Claude's. The symposium keeps George Omollo's three. The awards of 2026 keep the three Evans uploaded for them, in the order the client sent them in, with descriptions from the client's messages: one is a trophy, the Nutrition Media Excellence Award, engraved with George Omollo's name
 - On the same day he uploaded four photos of KNDI's 6th International Nutrition and Dietetics Scientific Conference at Kisii University. They are on a new entry in the timeline. KNDI's banners and the photo frame of its journal are in the pictures, as part of the scene
 - On 9 Dec 2026 Evans uploaded two photos as "2024 gala dinner pictures" and said more may come: `IMG-20261209-WA0004` and `IMG-20261209-WA0005`. They are on the entry for the 1st Annual KENDSA Gala Dinner of 7 December 2024, the only gala dinner of that year in the timeline. The second is on its side, so the entry uses an upright copy that Claude made in Cloudinary, `IMG-20261209-WA0005-upright`; Evans's upload is unchanged. Both are screenshots, the first with a black bar at its top and the second blurred and heavily filtered, so the originals would look better. Each was matched to the photo Evans sent in the chat by its shape and its colours as Cloudinary reports them. An event shows up to four photos
 - On the same day he uploaded one photo of the 54th Session of the Codex Committee on Food Hygiene, `IMG-20261209-WA0006`: a large group in front of the session's backdrop. It is on that entry in the timeline. It is a screenshot, 719 by 477, so it is enlarged on the page and a larger copy would look sharper. It looks like the session's own group photo and not one KENDSA took: **Confirm** with the client that it may be published, and whose photo it is to credit
@@ -421,7 +426,7 @@ separate piece of work with its own quotation.
 9. Whether the "Vision 2026 & Beyond" aims should be published
 10. The theme of the first conference, and where "Artificial intelligence and personalized nutrition" belongs (section 6)
 11. Who gave the two awards, and when (section 7)
-12. Whether the 7 February 2025 album is the NDA Awards Gala
+12. Whether the 7 February 2025 album is the NDA Awards Gala. **Answered on 13 Dec 2026, by the client: it is** (section 5)
 13. Current figures for chapters, leaders and webinars
 14. Permission to publish the photos, and any photographer credit. **Answered on 5 Dec 2026, by Evans: the client permits the photos to be published.** Still open: whether a photographer is to be credited
 15. Still open from before: the name on the payment accounts, the colours, and whether to go live before 15 January 2027
@@ -430,6 +435,7 @@ separate piece of work with its own quotation.
 18. From the draft "How It Began" on About Us (section 5): its wording; whether Dr. David Okeyo and Prof. Ruth K. Oniang'o are to be named in it, and how each is styled; whether a co-founder is to be named; and whether "launched" belongs to September 2023 or to the conference of 8 March 2024
 19. From the partner logos (section 4, Partners): each name as written; a line on what each partnership covers, where the client wants one; that each organisation is happy for its logo to be shown; and a larger file of Surgipharm's logo
 20. From the certificates on What We Do (section 3, Leadership Development): that the people named agree to their certificates being shown; that the two signatures may be shown; Maina Erick's name and role as they should read; and Elleanor Ebagole's certificate, which Evans is to upload
+21. From George Omollo's corrections of 13 Dec 2026 (sections 4 and 8): which organisations are sponsors and which partners, above all KNDI, ATRI and NRDC; logos for the five partners without one, Makerere University (MUHUNSA), Levy Mwanawasa Medical University, the University of Karachi, ENDietS and IFTSA, as files from the client, since logos are never taken from other sites; and the date of the Nutrition Academy Food and Nutrition Awards, 24 April 2026, which comes after the 3rd conference of 6 and 7 March 2026, though the entry is placed before it, where he pointed. Where the poster of 7 February 2025 goes was answered on 13 Dec 2026: it is the NDA gala's
 
 ## 12. Changes to the spec
 
@@ -442,4 +448,5 @@ This material needs these changes to `docs/PROJECT_SPEC.md`:
 | 6.2 | About Us gains four blocks: the history timeline, the leadership structure as roles, the standing committees and the partners. Each is hidden when empty |
 | 6.6 | "Visit us" and the map are hidden when there is no address. The page then shows email, phone and social media |
 | 7 | `about.ts` gains `events`, `roles`, `committees` and `partners`. `leadership` becomes optional detail on a role: a holder's name and photo |
+| 6.2 and 7 | From 13 Dec 2026, About Us has a part for sponsors, `about.sponsors`, after the partners (spec version 1.15) |
 | 7.1 | `site.socials` is empty until the profile links are confirmed. The tagline and description come from this brief. Point to this brief for everything else |
