@@ -863,12 +863,67 @@ Hilda encourages every student to be part of KENDSA because:
       text: "",
       logo: { id: "/brand/partners/tacnudisa.jpg", alt: "" },
     },
-    // Universities whose logos Evans sent on 14 Dec 2026, to go with the
-    // partners. Name and logo only: no claim on what the partnership covers.
+    // Institutions whose logos Evans sent on 14 Dec 2026, with the partners:
+    // George Omollo asked for them. Name and logo only, with no claim on what
+    // each partnership covers. Each logo had a Google Lens button over a blank
+    // corner of the screenshot, which was removed; the artwork is as sent.
     {
       name: "University of Nairobi",
       text: "",
       logo: { id: "/brand/partners/university-of-nairobi.jpg", alt: "" },
+    },
+    {
+      name: "Egerton University",
+      text: "",
+      logo: { id: "/brand/partners/egerton-university.jpg", alt: "" },
+    },
+    {
+      name: "Kenyatta University",
+      text: "",
+      logo: { id: "/brand/partners/kenyatta-university.jpg", alt: "" },
+    },
+    {
+      name: "Chuka University",
+      text: "",
+      logo: { id: "/brand/partners/chuka-university.jpg", alt: "" },
+    },
+    {
+      name: "Kenya Medical Training College (KMTC)",
+      text: "",
+      logo: { id: "/brand/partners/kmtc.jpg", alt: "" },
+    },
+    {
+      name: "Karatina University",
+      text: "",
+      logo: { id: "/brand/partners/karatina-university.jpg", alt: "" },
+    },
+    {
+      name: "Mount Kenya University",
+      text: "",
+      logo: { id: "/brand/partners/mount-kenya-university.jpg", alt: "" },
+    },
+    {
+      name: "Kenya Methodist University (KEMU)",
+      text: "",
+      logo: { id: "/brand/partners/kenya-methodist-university.jpg", alt: "" },
+    },
+    {
+      name: "Technical University of Kenya (TUK)",
+      text: "",
+      logo: {
+        id: "/brand/partners/technical-university-of-kenya.jpg",
+        alt: "",
+      },
+    },
+    {
+      name: "Machakos University",
+      text: "",
+      logo: { id: "/brand/partners/machakos-university.jpg", alt: "" },
+    },
+    {
+      name: "The Nairobi National Polytechnic",
+      text: "",
+      logo: { id: "/brand/partners/nairobi-national-polytechnic.jpg", alt: "" },
     },
   ],
   // Sponsors, apart from the partners since 13 Dec 2026, when the client
