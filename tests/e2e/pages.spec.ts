@@ -22,6 +22,7 @@ test.describe("About Us", () => {
       "Partners",
       "Sponsors",
       "Officials 2024/2025",
+      "Leadership by year",
     ]);
   });
 
@@ -154,6 +155,12 @@ test.describe("About Us", () => {
     await expect(
       main.locator("#officials").getByRole("heading", { level: 3 }),
     ).toHaveCount(officials.length);
+
+    // Each year's main office holders, in a card for the year.
+    const years = about.leadershipHistory ?? [];
+    await expect(
+      main.locator("#past-leadership").getByRole("heading", { level: 3 }),
+    ).toHaveCount(years.length);
   });
 
   test("a link from the home page lands on the part of the page it names", async ({

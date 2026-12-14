@@ -51,6 +51,7 @@ export default async function AboutPage() {
   const roles = about.roles ?? [];
   const committees = about.committees ?? [];
   const officials = about.officials ?? [];
+  const leadershipHistory = about.leadershipHistory ?? [];
 
   return (
     <>
@@ -332,6 +333,38 @@ export default async function AboutPage() {
                 </li>
               ))}
             </ul>
+          </Container>
+        </Section>
+      )}
+
+      {leadershipHistory.length > 0 && (
+        <Section
+          id="past-leadership"
+          tone="surface"
+          aria-labelledby="past-leadership-title"
+        >
+          <Container>
+            <h2 id="past-leadership-title" className="text-h2">
+              {ui.leadershipByYear}
+            </h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:gap-6">
+              {leadershipHistory.map((entry) => (
+                <Card key={entry.year} tone="plain" className="h-full">
+                  <h3 className="text-h3">{entry.year}</h3>
+                  <ul className="mt-4 space-y-4">
+                    {entry.officers.map((officer) => (
+                      <li key={`${officer.position}-${officer.name}`}>
+                        <p className="font-semibold">{officer.name}</p>
+                        <p className="text-text-muted">{officer.position}</p>
+                        <p className="text-sm text-text-muted">
+                          {officer.institution}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              ))}
+            </div>
           </Container>
         </Section>
       )}

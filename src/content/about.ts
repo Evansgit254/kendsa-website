@@ -940,6 +940,111 @@ Hilda encourages every student to be part of KENDSA because:
       logo: { id: "/brand/partners/ministry-of-health.jpg", alt: "" },
     },
   ],
+  // Who held the main offices each year, as Evans sent it on 14 Dec 2026 from
+  // the client. Spellings are as in his message, which differ in places from
+  // the certificates and biographies: see the content brief.
+  leadershipHistory: [
+    {
+      year: "2023/2024",
+      officers: [
+        {
+          name: "Bret Mureithi",
+          position: "Vice President",
+          institution: "Kabarak University",
+        },
+        {
+          name: "Sharon Jepkorir",
+          position: "Secretary General",
+          institution: "Kabarak University",
+        },
+        {
+          name: "Elleanor Ebagole",
+          position: "Organizing Secretary",
+          institution: "Kenya Medical Training College",
+        },
+      ],
+    },
+    {
+      year: "2024/2025",
+      officers: [
+        {
+          name: "Raphael Obego",
+          position: "Vice President",
+          institution: "University of Nairobi",
+        },
+        {
+          name: "Amos Kamau",
+          position: "Secretary General",
+          institution: "Kiambu National Polytechnic",
+        },
+        {
+          name: "Erick Maina",
+          position: "Organizing Secretary",
+          institution: "Kenya Medical Training College",
+        },
+      ],
+    },
+    {
+      year: "2025/2026",
+      officers: [
+        {
+          name: "Sylvia Anami",
+          position: "Vice President",
+          institution: "Kenyatta University",
+        },
+        {
+          name: "Fidelis Siteiyan",
+          position: "Secretary General",
+          institution: "Jomo Kenyatta University of Agriculture and Technology",
+        },
+        {
+          name: "Francis Lantei",
+          position: "Secretary General",
+          institution: "Kenyatta University",
+        },
+        {
+          name: "Mary Makena",
+          position: "Organizing Secretary",
+          institution: "Masinde Muliro University",
+        },
+        {
+          name: "Elaine Kagai",
+          position: "Public Relations Officer",
+          institution: "Egerton University",
+        },
+      ],
+    },
+    {
+      year: "2026/2027",
+      officers: [
+        {
+          name: "Ivy Njeri",
+          position: "Vice President",
+          institution: "Kenyatta University",
+        },
+        {
+          name: "Brian Muriithi",
+          position: "Secretary General",
+          institution: "Kenyatta University",
+        },
+        {
+          name: "Joan Wawira",
+          position: "Organizing Secretary",
+          institution: "Chuka University",
+        },
+        {
+          name: "Elaine Kagai",
+          position: "Public Relations Officer",
+          institution: "Egerton University",
+        },
+        {
+          name: "Hilda Njoroge",
+          position: "Executive’s Personal Assistant",
+          institution: "Technical University of Kenya",
+        },
+      ],
+    },
+  ],
   // The officials of 2024/2025, from the client's spreadsheet of 14 Dec 2026.
   // Names, positions and institutions only: the sheet also held personal email
   // addresses and phone numbers, which never go in this repository. Spelling and

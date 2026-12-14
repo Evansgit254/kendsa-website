@@ -176,6 +176,13 @@ export type AboutOfficial = {
   institution: string;
 };
 
+/** The main office holders of one year. */
+export type AboutLeadershipYear = {
+  /** As it reads on the page, such as "2024/2025". */
+  year: string;
+  officers: AboutOfficial[];
+};
+
 /** A role in the leadership structure, and what it does. */
 export type AboutRole = {
   title: string;
@@ -201,6 +208,8 @@ export type About = {
   sponsors?: AboutPartner[];
   /** The officials of 2024/2025, in a part of their own at the end. */
   officials?: AboutOfficial[];
+  /** The main office holders of each year, last on the page. */
+  leadershipHistory?: AboutLeadershipYear[];
 };
 
 /**
