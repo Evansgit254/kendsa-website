@@ -176,8 +176,64 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
     {
       date: "7 Feb 2025",
       title: "Nutrition and Dietetics Academy (NDA) 1st Annual Awards Gala",
-      detail:
-        "Sponsored by KENDSA. [[TODO: the venue, once the client confirms that its album of 7 February 2025 shows this gala]]",
+      // The venue is from the client's album message dated 7 February 2025,
+      // which calls the evening "Food and Nutrition Awards". On 13 Dec 2026
+      // the client sent the gala's poster and seven photos for this entry,
+      // saying to begin from the poster, which settles that the album shows
+      // this gala. Evans had uploaded them that day as more photos of the
+      // Food & Nutrition Symposium. The poster comes first, as the client
+      // asked. The order of the rest is Claude's: the three that show the
+      // evening best are laid out, and the others are under "More photos".
+      // Claude saw the poster and six of them in the client's screenshots,
+      // and its descriptions come from that. It has not seen the last, so its
+      // description says only what Cloudinary finds in it.
+      detail: "Sponsored by KENDSA. CHAK hotel, Nairobi",
+      photos: [
+        {
+          id: "97d83fb4-31ec-453d-9a2f-1cd01bf0742b",
+          alt: draft(
+            "The poster for the Food, Nutrition and Dietetics Awards Gala Dinner, its first annual edition, on 7 February 2025 from 6pm, with a trophy and its sponsors’ logos",
+          ),
+        },
+        {
+          id: "b5778ef7-8eb0-4639-9158-41838a25a0ca",
+          alt: draft(
+            "A woman and a man in a dinner jacket holding a certificate, in front of a KENDSA banner",
+          ),
+        },
+        {
+          id: "525cf4fc-75f0-4817-ac39-2c342197477a",
+          alt: draft(
+            "A woman receiving a certificate from two men in suits, in front of a KNDI Journal of Nutrition and Dietetics banner",
+          ),
+        },
+        {
+          id: "9d129dc1-bc72-4582-bee0-e5a1e68251bf",
+          alt: draft(
+            "Guests in evening wear seated around a dinner table laid in orange and blue",
+          ),
+        },
+        {
+          id: "10a7376d-2448-4aad-8adc-09995edc5e6a",
+          alt: draft(
+            "Two men in dinner jackets and bow ties holding a certificate, in front of a banner with a laurel wreath",
+          ),
+        },
+        {
+          id: "ea1435ca-0e35-40a1-85e8-524197091621",
+          alt: draft(
+            "A group standing in a row in front of a projector screen",
+          ),
+        },
+        {
+          id: "1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a",
+          alt: draft("A guest reading a brochure at a dinner table"),
+        },
+        {
+          id: "09ffb474-cb3b-4f27-aff1-d50f0e2311e9",
+          alt: draft("A close-up of one guest at the gala"),
+        },
+      ],
     },
     {
       date: "7–8 Mar 2025",
@@ -217,16 +273,12 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       date: "21 Nov 2025",
       title: "Food & Nutrition Symposium",
       detail: "Panafric Hotel, Nairobi",
-      // The first three are the photos George Omollo sent Evans for this
-      // symposium, in his order. Evans uploaded them on 13 Dec 2026. Claude
-      // saw them in Evans's screenshot of the message and matched each by
-      // the faces and colours Cloudinary finds in it.
-      //
-      // The fourth Evans uploaded the same day with seven others as more
-      // photos of this symposium. The client said that evening the seven were
-      // not rightly placed, and they are now on the Nutrition Academy Food and
-      // Nutrition Awards. Claude has not seen the fourth, so its description
-      // says only what Cloudinary finds in it.
+      // These are the photos George Omollo sent Evans for this symposium, in
+      // his order. Evans uploaded them on 13 Dec 2026. Claude saw them in
+      // Evans's screenshot of the message and matched each by the faces and
+      // colours Cloudinary finds in it. The eight Evans uploaded next as more
+      // photos of it are of the NDA's gala of 7 February 2025, as the client
+      // said on 13 Dec 2026, and are on that entry.
       photos: [
         {
           id: "36e59a36-3ab7-4ab4-8e31-c3f5ba314276",
@@ -246,9 +298,41 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
             "A group of people in formal wear standing in a row in front of a wood-panelled wall hung with pictures",
           ),
         },
+      ],
+    },
+    {
+      date: "24 Apr 2026",
+      title: "Nutrition Academy Food and Nutrition Awards",
+      // Added on 13 Dec 2026 from George Omollo's message, which Evans passed
+      // on. The name and the date are his. He gave no venue. He pointed three
+      // times to this place, between the Food & Nutrition Symposium and the
+      // 3rd conference, so the entry is here on his word, though its date
+      // comes after the conference's: the client is asked to confirm the date.
+      //
+      // The photos are the three Evans uploaded for the awards on 13 Dec
+      // 2026, in the order the client sent them: the man in the bow tie, the
+      // trophy, then the group. Claude saw the first in Evans's screenshot of
+      // the message, and the other two in the client's messages that Evans
+      // showed on 14 Dec 2026, and matched each by its shape and the faces
+      // Cloudinary finds in it.
+      photos: [
         {
-          id: "09ffb474-cb3b-4f27-aff1-d50f0e2311e9",
-          alt: draft("A close-up of one person at the symposium"),
+          id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
+          alt: draft(
+            "A man in a black suit and bow tie holding a glass award, with guests seated at tables behind him",
+          ),
+        },
+        {
+          id: "a887b57e-f338-454b-ada4-eed114e1128a",
+          alt: draft(
+            "A glass trophy from the Food and Nutrition Awards 2026: the Nutrition Media Excellence Award, engraved with George Omollo’s name",
+          ),
+        },
+        {
+          id: "b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed",
+          alt: draft(
+            "Six people in formal wear holding certificates and gold trophies",
+          ),
         },
       ],
     },
@@ -282,77 +366,6 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
           alt: draft(
             "The conference hall seen from the side, with rows of people seated at long tables",
           ),
-        },
-      ],
-    },
-    {
-      date: "24 Apr 2026",
-      title: "Nutrition Academy Food and Nutrition Awards",
-      // Added on 13 Dec 2026 from George Omollo's message, which Evans passed
-      // on. The name and the date are his. He pointed to a place between the
-      // Food & Nutrition Symposium and the 3rd conference, but the timeline
-      // runs oldest first and 24 April 2026 comes after the 3rd conference,
-      // so the entry sits after it. He gave no venue.
-      //
-      // The first three photos are the ones Evans uploaded for the awards that
-      // day. Claude saw only the first, in Evans's screenshot of the message,
-      // and matched it by the faces and colours Cloudinary finds in it. It has
-      // not seen the second and third, so their descriptions say only what
-      // those faces show. The other six were first placed on the Food &
-      // Nutrition Symposium. That evening the client said they were not
-      // rightly placed and pointed to this event. Claude saw them in the
-      // client's screenshot, and its descriptions come from that. A seventh
-      // from that set, a poster for an evening on 7 February 2025
-      // ("97d83fb4-31ec-453d-9a2f-1cd01bf0742b"), is left out until the client
-      // says where it goes.
-      photos: [
-        {
-          id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
-          alt: draft(
-            "A man in a black suit and bow tie holding a glass award, with guests seated at tables behind him",
-          ),
-        },
-        {
-          id: "b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed",
-          alt: draft("A group of people standing side by side"),
-        },
-        {
-          id: "a887b57e-f338-454b-ada4-eed114e1128a",
-          alt: draft("A guest at the awards"),
-        },
-        {
-          id: "9d129dc1-bc72-4582-bee0-e5a1e68251bf",
-          alt: draft(
-            "Guests in evening wear seated around a dinner table laid in orange and blue",
-          ),
-        },
-        {
-          id: "ea1435ca-0e35-40a1-85e8-524197091621",
-          alt: draft(
-            "A group standing in a row in front of a projector screen",
-          ),
-        },
-        {
-          id: "525cf4fc-75f0-4817-ac39-2c342197477a",
-          alt: draft(
-            "A woman receiving a certificate from two men in suits, in front of a KNDI Journal of Nutrition and Dietetics banner",
-          ),
-        },
-        {
-          id: "10a7376d-2448-4aad-8adc-09995edc5e6a",
-          alt: draft(
-            "Two men in dinner jackets and bow ties holding a certificate, in front of a banner with a laurel wreath",
-          ),
-        },
-        {
-          id: "b5778ef7-8eb0-4639-9158-41838a25a0ca",
-          alt: draft(
-            "A woman and a man in a dinner jacket holding a certificate, in front of a KENDSA banner",
-          ),
-        },
-        {
-          id: "1bc6c634-feb0-4f00-97b8-9d1f8fe3da3a",
-          alt: draft("A guest reading a brochure at a dinner table"),
         },
       ],
     },
