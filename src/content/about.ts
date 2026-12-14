@@ -905,5 +905,12 @@ Hilda encourages every student to be part of KENDSA because:
       text: "",
       logo: { id: "/brand/partners/nrdc.png", alt: "" },
     },
+    // Evans sent this logo on 14 Dec 2026 with no words. Soy Afric is a
+    // company, so it is listed with the sponsors: Evans is asked to confirm.
+    {
+      name: "Soy Afric",
+      text: "",
+      logo: { id: "/brand/partners/soyafric.jpg", alt: "" },
+    },
   ],
 };
