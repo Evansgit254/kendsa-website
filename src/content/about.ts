@@ -143,6 +143,15 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
             "Five people standing together outdoors in front of a KENDSA banner",
           ),
         },
+        // Evans uploaded this on 14 Dec 2026, after George Omollo said it
+        // is also of the 1st conference. A fifth photo, so it is under
+        // "More photos".
+        {
+          id: "0d524a99-dd62-4154-8bc1-2329d80d65ea",
+          alt: draft(
+            "A lecture hall full of students seated at rows of wooden desks, with a KENDSA logo in the corner",
+          ),
+        },
       ],
     },
     {
@@ -822,6 +831,7 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Institute of Food Technologists Student Association (IFTSA)",
       text: "Africa Community Session",
+      logo: { id: "/brand/partners/iftsa.jpg", alt: "" },
     },
     {
       name: "Nutrition and Dietetics Students’ Society of Uganda (NADSSU)",
