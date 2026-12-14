@@ -468,3 +468,5 @@ This material needs these changes to `docs/PROJECT_SPEC.md`:
 | 6.2 and 7 | From 13 Dec 2026, About Us has a part for sponsors, `about.sponsors`, after the partners (spec version 1.15) |
 | 6.2, 7 and 10.2 | From 13 Dec 2026, a timeline entry can carry a document, shown as a picture of each page (spec version 1.16) |
 | 7.1 | `site.socials` is empty until the profile links are confirmed. The tagline and description come from this brief. Point to this brief for everything else |
+
+| Stanbic Bank, RUFORUM, TAGDev 2.0, CESAAM (Egerton University), Ministry of Health | `stanbic.jpg`, `ruforum.jpg`, `tagdev.jpg`, `cesaam.jpg`, `ministry-of-health.jpg`, from 14 Dec 2026: George Omollo sent each logo marked "Sponsor". Backdrops made white and trimmed. The Ministry of Health logo carries Kenya's coat of arms: **Confirm** with George that KENDSA may show it. Farmer's Choice: no logo yet |

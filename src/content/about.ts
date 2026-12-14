@@ -912,5 +912,32 @@ Hilda encourages every student to be part of KENDSA because:
       text: "",
       logo: { id: "/brand/partners/soyafric.jpg", alt: "" },
     },
+    // George Omollo sent these five logos on 14 Dec 2026, each marked
+    // "Sponsor". Names are as printed on the logos.
+    {
+      name: "Stanbic Bank",
+      text: "",
+      logo: { id: "/brand/partners/stanbic.jpg", alt: "" },
+    },
+    {
+      name: "RUFORUM",
+      text: "",
+      logo: { id: "/brand/partners/ruforum.jpg", alt: "" },
+    },
+    {
+      name: "TAGDev 2.0",
+      text: "",
+      logo: { id: "/brand/partners/tagdev.jpg", alt: "" },
+    },
+    {
+      name: "CESAAM, Egerton University",
+      text: "",
+      logo: { id: "/brand/partners/cesaam.jpg", alt: "" },
+    },
+    {
+      name: "Ministry of Health",
+      text: "",
+      logo: { id: "/brand/partners/ministry-of-health.jpg", alt: "" },
+    },
   ],
 };
