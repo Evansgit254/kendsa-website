@@ -831,6 +831,7 @@ Hilda encourages every student to be part of KENDSA because:
     {
       name: "Institute of Food Technologists Student Association (IFTSA)",
       text: "Africa Community Session",
+      logo: { id: "/brand/partners/iftsa.jpg", alt: "" },
     },
     {
       name: "Nutrition and Dietetics Students’ Society of Uganda (NADSSU)",
