@@ -1034,6 +1034,45 @@ Hilda encourages every student to be part of KENDSA because:
       text: "",
       logo: { id: "/brand/partners/nairobi-national-polytechnic.jpg", alt: "" },
     },
+    // The seven that Evans asked to use as sent, with the Google Lens button
+    // taken off. The button had covered a corner of some of the artwork: the
+    // K of Kisii's name (so only its crest is shown), the F of Maseno's motto,
+    // and a small part of the Bumbe and Masinde Muliro logos.
+    {
+      name: "Kisii University",
+      text: "",
+      logo: { id: "/brand/partners/kisii-university.jpg", alt: "" },
+    },
+    {
+      name: "Maseno University",
+      text: "",
+      logo: { id: "/brand/partners/maseno-university.jpg", alt: "" },
+    },
+    {
+      name: "Jomo Kenyatta University of Agriculture and Technology (JKUAT)",
+      text: "",
+      logo: { id: "/brand/partners/jkuat.jpg", alt: "" },
+    },
+    {
+      name: "Masinde Muliro University of Science and Technology (MMUST)",
+      text: "",
+      logo: { id: "/brand/partners/masinde-muliro-university.jpg", alt: "" },
+    },
+    {
+      name: "Bumbe National Polytechnic",
+      text: "",
+      logo: { id: "/brand/partners/bumbe-national-polytechnic.jpg", alt: "" },
+    },
+    {
+      name: "The Kabete National Polytechnic",
+      text: "",
+      logo: { id: "/brand/partners/kabete-national-polytechnic.jpg", alt: "" },
+    },
+    {
+      name: "Kabarak University",
+      text: "",
+      logo: { id: "/brand/partners/kabarak-university.jpg", alt: "" },
+    },
   ],
   // Sponsors, apart from the partners since 13 Dec 2026, when the client
   // said they had been combined. They are the nine organisations whose logos
