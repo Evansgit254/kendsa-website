@@ -833,8 +833,9 @@ Hilda encourages every student to be part of KENDSA because:
   ],
   // Sponsors, apart from the partners since 13 Dec 2026, when the client
   // said they had been combined. They are the nine organisations whose logos
-  // came on their own, not the student and professional bodies: the client
-  // is to confirm the list, KNDI, ATRI and NRDC above all.
+  // came on their own, not the student and professional bodies. Evans
+  // confirmed the list on 14 Dec 2026, KNDI, ATRI and NRDC included, and
+  // gave Shalina's full name.
   sponsors: [
     {
       name: "Brookside",
@@ -842,7 +843,7 @@ Hilda encourages every student to be part of KENDSA because:
       logo: { id: "/brand/partners/brookside.png", alt: "" },
     },
     {
-      name: "Shalina",
+      name: "Shalina Healthcare Kenya Limited",
       text: "",
       logo: { id: "/brand/partners/shalina.png", alt: "" },
     },
