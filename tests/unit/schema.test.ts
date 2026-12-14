@@ -209,6 +209,32 @@ describe("checkContent", () => {
     });
   });
 
+  it("takes a document for an event: what it is, and up to 12 pages", () => {
+    const about = copy(defaultContent.about);
+    const page = { id: "site/a-page", alt: "" };
+    about.events = [
+      {
+        date: "2024",
+        title: "An event",
+        document: { title: "A letter", pages: Array(12).fill(page) },
+      },
+    ];
+    expect(checkContent("about", about).ok).toBe(true);
+
+    about.events[0].document = { title: "", pages: Array(13).fill(page) };
+    const wrong = checkContent("about", about);
+    expect(wrong.ok ? {} : wrong.errors).toEqual({
+      "events.0.document.title": "This is needed.",
+      "events.0.document.pages": "There are 13 here. The most is 12.",
+    });
+
+    // An event without a document has none.
+    about.events = [{ date: "2024", title: "An event" }];
+    const none = checkContent("about", about);
+    expect(none.ok).toBe(true);
+    expect(none.value.events?.[0]).not.toHaveProperty("document");
+  });
+
   it("allows four values on the home page, and no more", () => {
     const home = copy(defaultContent.home);
     expect(home.values.cards).toHaveLength(4);

@@ -125,6 +125,8 @@ describe("searchPages", () => {
     expect(hrefs("TUKNDSA")).toContain("/about");
     // The registration, from the certificate.
     expect(hrefs("SOCA-AKTYOWB")).toContain("/about");
+    // A document on an entry in the timeline, by what it is.
+    expect(hrefs("universities and colleges")).toContain("/about");
     expect(hrefs("EUNADSA")).toContain("/about");
     expect(hrefs("1,000 days")).toContain("/about");
     expect(hrefs("Hawassa")).toContain("/about");

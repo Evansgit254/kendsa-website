@@ -1,11 +1,10 @@
 import { ArrowRight, CircleCheck } from "lucide-react";
-import { getCldImageUrl } from "next-cloudinary";
 import { AppLink } from "@/components/ui/app-link";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
-import { SiteImage } from "@/components/ui/site-image";
+import { fullSizeHref, SiteImage } from "@/components/ui/site-image";
 import type { Img, Service } from "@/content/types";
 import { ui } from "@/content/ui";
 import { cx } from "@/lib/cx";
@@ -27,16 +26,6 @@ const MANY_PHOTOS = 3;
 const twoDigits = (value: number) => String(value).padStart(2, "0");
 
 /**
- * Where a picture opens full size: its own file, or a large copy from
- * Cloudinary. None while Cloudinary is not set up, as on a fresh checkout.
- */
-function fullSize(photo: Img): string | null {
-  if (photo.id.startsWith("/")) return photo.id;
-  if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) return null;
-  return getCldImageUrl({ src: photo.id, width: 1600 });
-}
-
-/**
  * An entry's pictures, such as certificates: shown whole, two to a row on a
  * phone, and each opens full size in a new tab, where it can be read.
  */
@@ -49,7 +38,7 @@ function Photos({ photos, wide }: { photos: Img[]; wide: boolean }) {
       )}
     >
       {photos.map((photo) => {
-        const href = fullSize(photo);
+        const href = fullSizeHref(photo);
         const picture = (
           <SiteImage
             image={photo}

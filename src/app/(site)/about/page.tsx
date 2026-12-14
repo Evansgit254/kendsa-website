@@ -2,6 +2,7 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardNumber } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { DocumentPages } from "@/components/ui/document-pages";
 import {
   HolderPortrait,
   OfficeHolder,
@@ -211,6 +212,12 @@ export default async function AboutPage() {
                       title={event.title}
                       className="mt-5"
                     />
+                    {event.document && (
+                      <DocumentPages
+                        document={event.document}
+                        className="mt-5"
+                      />
+                    )}
                   </Card>
                 </li>
               ))}

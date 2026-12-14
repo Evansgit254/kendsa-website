@@ -32,6 +32,8 @@
   /* The panel under a partner's logo. White in both themes, because logos
      are made to be seen on white. */
   --color-logo-panel: #ffffff;
+  /* Behind the pages of a document. White in both themes, as paper is. */
+  --color-paper: #ffffff;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Headings. Body text stays in the sans family above. */
