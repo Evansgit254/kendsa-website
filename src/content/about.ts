@@ -853,6 +853,13 @@ Hilda encourages every student to be part of KENDSA because:
       text: "",
       logo: { id: "/brand/partners/tacnudisa.jpg", alt: "" },
     },
+    // Universities whose logos Evans sent on 14 Dec 2026, to go with the
+    // partners. Name and logo only: no claim on what the partnership covers.
+    {
+      name: "University of Nairobi",
+      text: "",
+      logo: { id: "/brand/partners/university-of-nairobi.jpg", alt: "" },
+    },
   ],
   // Sponsors, apart from the partners since 13 Dec 2026, when the client
   // said they had been combined. They are the nine organisations whose logos
