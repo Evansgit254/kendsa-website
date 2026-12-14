@@ -542,6 +542,26 @@ Ivy is a member of the **MILIRDARIO Nutrition and Health Research Journal Club**
     {
       title: "Secretary General",
       text: "Oversees official documentation, records, and compliance to ensure smooth and accountable operations.",
+      // Evans sent this profile and the portrait on 14 Dec 2026, as two PDFs.
+      // The biography is the profile's text as written. The portrait is a
+      // picture made in Cloudinary from the PDF Evans uploaded, at its own
+      // size, 320 by 470px.
+      holder: {
+        name: "Brian Murithi",
+        image: {
+          id: "brian-murithi-portrait",
+          alt: draft("Portrait of Brian Murithi"),
+        },
+        bio: `Brian Murithi is a dedicated student leader, public health advocate, and the Secretary General of the Kenya Nutrition and Dietetics Students Association (KENDSA). Driven by a commitment to elevating the nutrition and dietetics profession across Kenya, he works closely with the national executive team to drive inter-university coordination, streamline secretariat operations, strengthen member chapter engagement, and spearhead institutional partnerships alongside regulatory compliance initiatives.
+
+Prior to assuming the role of Secretary General, Brian served KENDSA as the National Officer for Lifestyle Diseases and HIV, spearheading student-led awareness campaigns, capacity-building forums, and preventive health advocacy targeting non-communicable diseases and chronic care nutrition. His leadership journey is anchored by grassroots mobilization—having previously served as Vice President of the Kenyatta University Nutrition and Dietetics Students Association (KUNDSA), and currently serving as Vice Chair of the Organizing Committee for the National Conference on Health, Nutrition, Preventive Healthcare, and Food.
+
+Beyond association governance, Brian is a B.Sc. Clinical Nutrition and Dietetics scholar at Kenyatta University and the Founder of OncoNutrix Integrated Health Care Center. He holds a unique clinical interest in Gastroenterology, Renal Nutrition, Oncology, Metabolic Health, and NCDs management. Through OncoNutrix, he translates complex clinical science into accessible, community-centered wellness—leading health education series and public engagements focused on preventive nutrition and holistic chronic care.
+
+To Brian, KENDSA is more than a student organization; it is a vital incubator for national healthcare transformation. He deeply values its capacity to unite emerging professionals across institutions, amplify the student voice in health policy, and instill a culture of clinical excellence well before graduation.
+
+An Aspiring Clinical Dietitian, Health Educator, Speaker, and Mental Health Advocate, Brian is a passionate Lifestyle and Preventive Medicine Enthusiast and Leader in Excellence. Continuously sharpening his clinical and entrepreneurial acumen, he is currently enrolled in the Jijali Entrepreneurship Leadership Training and actively contributes to the Mildradio Research and Journal Club—remaining steadfast in his mission to empower the next generation of nutritionists and dietitians across Kenya.`,
+      },
     },
     {
       title: "Treasurer",
