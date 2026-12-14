@@ -188,18 +188,18 @@ describe("checkContent", () => {
     expect(result.value.events?.[0].photos).toEqual([]);
   });
 
-  it("takes up to 12 photos for an event, each with an image", () => {
+  it("takes up to 16 photos for an event, each with an image", () => {
     const about = copy(defaultContent.about);
     const photo = { id: "site/a-photo", alt: "" };
     about.events = [
-      { date: "2024", title: "An event", photos: Array(12).fill(photo) },
+      { date: "2024", title: "An event", photos: Array(16).fill(photo) },
     ];
     expect(checkContent("about", about).ok).toBe(true);
 
-    about.events[0].photos = Array(13).fill(photo);
+    about.events[0].photos = Array(17).fill(photo);
     const tooMany = checkContent("about", about);
     expect(tooMany.ok ? {} : tooMany.errors).toEqual({
-      "events.0.photos": "There are 13 here. The most is 12.",
+      "events.0.photos": "There are 17 here. The most is 16.",
     });
 
     about.events[0].photos = [{ id: "", alt: "" }];
