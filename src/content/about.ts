@@ -447,6 +447,70 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
             "Three people standing in a corridor, holding a large photo frame around themselves",
           ),
         },
+        // George Omollo asked on 14 Dec 2026 for these ten photos to be added
+        // to this conference. Evans uploaded them to Cloudinary the same day.
+        // They are in the order the upload listed them, and nobody has
+        // described them yet, so each has a plain draft description.
+        {
+          id: "109fd407-2319-49d4-b1c2-32a97373ae25",
+          alt: draft(
+            "Photo 5 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "2a00b6ab-3e8c-4325-97e2-803b06552a12",
+          alt: draft(
+            "Photo 6 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "82aded53-61b1-47b0-ae38-4c7f2755d964",
+          alt: draft(
+            "Photo 7 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "a044462d-5257-4405-983e-8fa6a0accced",
+          alt: draft(
+            "Photo 8 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "3086d2df-5343-4abb-bcbf-0b2c320dba3f",
+          alt: draft(
+            "Photo 9 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "1995c030-a8aa-44e7-aed6-ab3705507910",
+          alt: draft(
+            "Photo 10 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "b89124e7-ce6d-4871-bfb4-301a6956d0c2",
+          alt: draft(
+            "Photo 11 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "f7b6bea1-585b-4270-b241-f72da4f1796c",
+          alt: draft(
+            "Photo 12 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "c09c942b-b6e8-4615-b79b-b55098d7f93d",
+          alt: draft(
+            "Photo 13 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
+        {
+          id: "e237655d-a07c-4868-9602-07dc6dd69eef",
+          alt: draft(
+            "Photo 14 of the 6th International Nutrition and Dietetics Scientific Conference at Kisii University",
+          ),
+        },
       ],
     },
     {
