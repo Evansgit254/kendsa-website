@@ -470,3 +470,5 @@ This material needs these changes to `docs/PROJECT_SPEC.md`:
 | 7.1 | `site.socials` is empty until the profile links are confirmed. The tagline and description come from this brief. Point to this brief for everything else |
 
 | Stanbic Bank, RUFORUM, TAGDev 2.0, CESAAM (Egerton University), Ministry of Health | `stanbic.jpg`, `ruforum.jpg`, `tagdev.jpg`, `cesaam.jpg`, `ministry-of-health.jpg`, from 14 Dec 2026: George Omollo sent each logo marked "Sponsor". Backdrops made white and trimmed. The Ministry of Health logo carries Kenya's coat of arms: **Confirm** with George that KENDSA may show it. Farmer's Choice: no logo yet |
+
+| KENDSA officials 2024/2025 | `about.officials`, from `KENDSA_OFFICIALS_2024-2025.xlsx` sent on 14 Dec 2026: 34 people, with name, position and institution only. Personal emails and phone numbers in the sheet are not used. Positions are as the client wrote them, with capitals and spelling tidied. The sheet names Amos Kamau as Secretary General for 2024/2025, and the site now names Brian Murithi in that role: **Confirm** the period each list covers |

@@ -476,6 +476,16 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         }),
         40,
       ),
+      officials: list(
+        "Officials 2024/2025",
+        "official",
+        group("Official", {
+          name: requiredText("Name", 80),
+          position: requiredText("Position", 160),
+          institution: requiredText("Institution", 120),
+        }),
+        60,
+      ),
     }),
   },
 

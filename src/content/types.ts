@@ -169,6 +169,13 @@ export type AboutHolder = {
   bio?: string;
 };
 
+/** One of the officials of a year, as the client listed them. */
+export type AboutOfficial = {
+  name: string;
+  position: string;
+  institution: string;
+};
+
 /** A role in the leadership structure, and what it does. */
 export type AboutRole = {
   title: string;
@@ -192,6 +199,8 @@ export type About = {
   partners?: AboutPartner[];
   /** Sponsors, in a part of their own after the partners. */
   sponsors?: AboutPartner[];
+  /** The officials of 2024/2025, in a part of their own at the end. */
+  officials?: AboutOfficial[];
 };
 
 /**

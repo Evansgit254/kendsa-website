@@ -50,6 +50,7 @@ export default async function AboutPage() {
   const events = about.events ?? [];
   const roles = about.roles ?? [];
   const committees = about.committees ?? [];
+  const officials = about.officials ?? [];
 
   return (
     <>
@@ -310,8 +311,33 @@ export default async function AboutPage() {
         tinted
       />
 
-      {/* A rule along the top keeps the strip apart from the sponsors, which
-          are on the same tint. */}
+      {officials.length > 0 && (
+        <Section id="officials" aria-labelledby="officials-title">
+          <Container>
+            <h2 id="officials-title" className="text-h2">
+              {ui.officials}
+            </h2>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {officials.map((official) => (
+                <li key={`${official.name}-${official.position}`}>
+                  <Card className="h-full p-5">
+                    <h3 className="font-display text-lg leading-snug font-bold">
+                      {official.name}
+                    </h3>
+                    <p className="mt-1 text-text-muted">{official.position}</p>
+                    <p className="mt-1 text-sm text-text-muted">
+                      {official.institution}
+                    </p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
+
+      {/* A rule along the top keeps the strip apart from the section above it
+          when that is also on the tint. */}
       <section className="border-t border-border bg-surface">
         <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center lg:py-16">
           <p className="text-h3 lg:text-h2">{ui.contactPrompt}</p>

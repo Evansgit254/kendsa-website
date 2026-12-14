@@ -940,4 +940,182 @@ Hilda encourages every student to be part of KENDSA because:
       logo: { id: "/brand/partners/ministry-of-health.jpg", alt: "" },
     },
   ],
+  // The officials of 2024/2025, from the client's spreadsheet of 14 Dec 2026.
+  // Names, positions and institutions only: the sheet also held personal email
+  // addresses and phone numbers, which never go in this repository. Spelling and
+  // capital letters were tidied; the positions are as the client wrote them.
+  officials: [
+    {
+      name: "George Omollo",
+      position: "Founder and President",
+      institution: "Kenyatta University",
+    },
+    {
+      name: "Obego Raphael",
+      position: "Vice President",
+      institution: "University of Nairobi",
+    },
+    {
+      name: "Amos Kamau",
+      position: "Secretary General",
+      institution: "Kiambu National Polytechnic",
+    },
+    {
+      name: "Arnold Kiplagat",
+      position: "Treasurer",
+      institution: "Kenyatta University",
+    },
+    {
+      name: "Maina Erick",
+      position: "Organizing Secretary",
+      institution: "Kenya Medical Training College",
+    },
+    {
+      name: "Fidelis Seteiyian",
+      position: "Secretary, Public Relations and Media Affairs",
+      institution: "Jomo Kenyatta University of Agriculture and Technology",
+    },
+    {
+      name: "Wairimu Rukahu",
+      position:
+        "National Officer, Standing Committee on Maternal and Child Nutrition",
+      institution: "Mount Kenya University",
+    },
+    {
+      name: "Sharon Tallam",
+      position: "National Officer, Standing Committee on Public Health",
+      institution: "University of Eastern Africa Baraton",
+    },
+    {
+      name: "Johnmark Ogutu",
+      position: "National Officer, Standing Committee on Nutrition Education",
+      institution: "Egerton University",
+    },
+    {
+      name: "Ruthcaro Wambui",
+      position:
+        "National Officer, Standing Committee on Lifestyle Diseases and HIV",
+      institution: "University of Nairobi",
+    },
+    {
+      name: "Edwin Onyango",
+      position: "National Officer, Standing Committee on Research",
+      institution: "Kenyatta University",
+    },
+    {
+      name: "Dorcas Nkatha",
+      position: "Local Officer, Public Relations and Media Committee",
+      institution: "Mount Kenya University",
+    },
+    {
+      name: "Emewae Lawrence Achuka",
+      position: "Maseno University Representative",
+      institution: "Maseno University",
+    },
+    {
+      name: "Georgian Scavian",
+      position: "University of Nairobi Representative",
+      institution: "University of Nairobi",
+    },
+    {
+      name: "Ian Miheso",
+      position: "Elections Committee",
+      institution: "University of Nairobi",
+    },
+    {
+      name: "Mirriam Mwikali",
+      position: "Kenyatta University Representative",
+      institution: "Kenyatta University",
+    },
+    {
+      name: "Simon Mbugua",
+      position: "Chuka University Representative",
+      institution: "Chuka University",
+    },
+    {
+      name: "Tina Alai",
+      position: "University of Nairobi Representative",
+      institution: "University of Nairobi",
+    },
+    {
+      name: "Darlene Owori",
+      position: "Mount Kenya University Representative",
+      institution: "Mount Kenya University",
+    },
+    {
+      name: "Qatra Mohamednur Hassan",
+      position: "Local Officer, Nutrition Education Committee",
+      institution: "Kenya Medical Training College",
+    },
+    {
+      name: "Maryann Kanyi",
+      position: "Local Officer, Lifestyle Diseases and HIV Committee",
+      institution: "Jomo Kenyatta University of Agriculture and Technology",
+    },
+    {
+      name: "Mary Makena",
+      position: "Masinde Muliro University Representative",
+      institution: "Masinde Muliro University",
+    },
+    {
+      name: "Sylvia Biyaki",
+      position: "University of Nairobi Representative",
+      institution: "University of Nairobi",
+    },
+    {
+      name: "Veronicah Ngina",
+      position: "Elections Committee",
+      institution: "Mount Kenya University",
+    },
+    {
+      name: "Grace Waithera",
+      position: "Elections Committee",
+      institution: "Mount Kenya University",
+    },
+    {
+      name: "Henry Rehema",
+      position: "Elections Committee",
+      institution: "Kenya Methodist University",
+    },
+    {
+      name: "Sylvia Anami",
+      position: "Local Officer, Nutrition Education",
+      institution: "Kenyatta University",
+    },
+    {
+      name: "Frankline Mogambi",
+      position: "Chuka University Representative",
+      institution: "Chuka University",
+    },
+    {
+      name: "Dianah Bundi",
+      position: "Elections Committee",
+      institution: "University of Eastern Africa Baraton",
+    },
+    {
+      name: "Robert Ojina",
+      position: "Masters Nutrition Representative",
+      institution: "Mount Kenya University",
+    },
+    {
+      name: "Kiplangat Solomon Bett",
+      position: "Kabete National Polytechnic Representative",
+      institution: "Kabete National Polytechnic",
+    },
+    {
+      name: "Mirriam Chepkemoi",
+      position: "Local Officer, Public Health Committee",
+      institution: "Jomo Kenyatta University of Agriculture and Technology",
+    },
+    {
+      name: "Elleanor Ebagole",
+      position: "Elections Committee",
+      institution: "Kenya Medical Training College",
+    },
+    {
+      name: "Okoth Vivian",
+      position: "Dedan Kimathi University Representative",
+      institution: "Dedan Kimathi University of Technology",
+    },
+  ],
 };
