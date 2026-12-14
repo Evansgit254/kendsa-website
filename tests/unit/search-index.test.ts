@@ -121,6 +121,12 @@ describe("searchPages", () => {
     expect(hrefs("Joan Wawira Muchiri")).toContain("/about");
     expect(hrefs("Chuka University")).toContain("/about");
     expect(hrefs("Ivy Njeri Njoroge")).toContain("/about");
+    // An official of 2024/2025, by name and by institution.
+    expect(hrefs("Okoth Vivian")).toContain("/about");
+    expect(hrefs("Dedan Kimathi")).toContain("/about");
+    // Past years' office holders.
+    expect(hrefs("Kabarak")).toContain("/about");
+    expect(hrefs("Sharon Jepkorir")).toContain("/about");
     expect(hrefs("Njoroge Hilda")).toContain("/about");
     expect(hrefs("TUKNDSA")).toContain("/about");
     // The registration, from the certificate.

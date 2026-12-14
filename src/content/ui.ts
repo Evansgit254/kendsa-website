@@ -53,6 +53,8 @@ export const ui = {
   committees: "Standing committees",
   partners: "Partners",
   sponsors: "Sponsors",
+  officials: "Officials 2024/2025",
+  leadershipByYear: "Leadership by year",
   contactPrompt: "Have a question for us?",
   // Contact Us
   contactDetails: "Contact details",

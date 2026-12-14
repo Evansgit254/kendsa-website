@@ -75,6 +75,8 @@ describe("links to parts of pages", () => {
       "committees",
       "partners",
       "sponsors",
+      "officials",
+      "past-leadership",
     ];
     for (const anchor of anchors("/about")) {
       expect(ids, `/about#${anchor}`).toContain(anchor);

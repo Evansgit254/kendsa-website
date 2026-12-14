@@ -111,6 +111,25 @@ function aboutText({ about }: Pick<Content, "about">): string {
       ]),
     ),
     ...headed(
+      ui.officials,
+      ...(about.officials ?? []).flatMap((official) => [
+        official.name,
+        official.position,
+        official.institution,
+      ]),
+    ),
+    ...headed(
+      ui.leadershipByYear,
+      ...(about.leadershipHistory ?? []).flatMap((entry) => [
+        entry.year,
+        ...entry.officers.flatMap((officer) => [
+          officer.name,
+          officer.position,
+          officer.institution,
+        ]),
+      ]),
+    ),
+    ...headed(
       ui.committees,
       ...(about.committees ?? []).flatMap((committee) => [
         committee.name,

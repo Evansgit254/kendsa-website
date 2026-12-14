@@ -50,6 +50,8 @@ export default async function AboutPage() {
   const events = about.events ?? [];
   const roles = about.roles ?? [];
   const committees = about.committees ?? [];
+  const officials = about.officials ?? [];
+  const leadershipHistory = about.leadershipHistory ?? [];
 
   return (
     <>
@@ -310,8 +312,65 @@ export default async function AboutPage() {
         tinted
       />
 
-      {/* A rule along the top keeps the strip apart from the sponsors, which
-          are on the same tint. */}
+      {officials.length > 0 && (
+        <Section id="officials" aria-labelledby="officials-title">
+          <Container>
+            <h2 id="officials-title" className="text-h2">
+              {ui.officials}
+            </h2>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {officials.map((official) => (
+                <li key={`${official.name}-${official.position}`}>
+                  <Card className="h-full p-5">
+                    <h3 className="font-display text-lg leading-snug font-bold">
+                      {official.name}
+                    </h3>
+                    <p className="mt-1 text-text-muted">{official.position}</p>
+                    <p className="mt-1 text-sm text-text-muted">
+                      {official.institution}
+                    </p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
+
+      {leadershipHistory.length > 0 && (
+        <Section
+          id="past-leadership"
+          tone="surface"
+          aria-labelledby="past-leadership-title"
+        >
+          <Container>
+            <h2 id="past-leadership-title" className="text-h2">
+              {ui.leadershipByYear}
+            </h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:gap-6">
+              {leadershipHistory.map((entry) => (
+                <Card key={entry.year} tone="plain" className="h-full">
+                  <h3 className="text-h3">{entry.year}</h3>
+                  <ul className="mt-4 space-y-4">
+                    {entry.officers.map((officer) => (
+                      <li key={`${officer.position}-${officer.name}`}>
+                        <p className="font-semibold">{officer.name}</p>
+                        <p className="text-text-muted">{officer.position}</p>
+                        <p className="text-sm text-text-muted">
+                          {officer.institution}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* A rule along the top keeps the strip apart from the section above it
+          when that is also on the tint. */}
       <section className="border-t border-border bg-surface">
         <Container className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center lg:py-16">
           <p className="text-h3 lg:text-h2">{ui.contactPrompt}</p>

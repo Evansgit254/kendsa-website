@@ -21,6 +21,8 @@ test.describe("About Us", () => {
       "Standing committees",
       "Partners",
       "Sponsors",
+      "Officials 2024/2025",
+      "Leadership by year",
     ]);
   });
 
@@ -146,6 +148,19 @@ test.describe("About Us", () => {
     await expect(main.locator("#sponsors img")).toHaveCount(
       sponsors.filter((sponsor) => sponsor.logo).length,
     );
+
+    // The officials of 2024/2025 are the last part before the closing strip:
+    // a card each, with the name, the position and the institution.
+    const officials = about.officials ?? [];
+    await expect(
+      main.locator("#officials").getByRole("heading", { level: 3 }),
+    ).toHaveCount(officials.length);
+
+    // Each year's main office holders, in a card for the year.
+    const years = about.leadershipHistory ?? [];
+    await expect(
+      main.locator("#past-leadership").getByRole("heading", { level: 3 }),
+    ).toHaveCount(years.length);
   });
 
   test("a link from the home page lands on the part of the page it names", async ({
