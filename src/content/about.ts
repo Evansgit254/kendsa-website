@@ -336,42 +336,6 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
       ],
     },
     {
-      date: "24 Apr 2026",
-      title: "Nutrition Academy Food and Nutrition Awards",
-      // Added on 13 Dec 2026 from George Omollo's message, which Evans passed
-      // on. The name and the date are his. He gave no venue. He pointed three
-      // times to this place, between the Food & Nutrition Symposium and the
-      // 3rd conference, so the entry is here on his word, though its date
-      // comes after the conference's: the client is asked to confirm the date.
-      //
-      // The photos are the three Evans uploaded for the awards on 13 Dec
-      // 2026, in the order the client sent them: the man in the bow tie, the
-      // trophy, then the group. Claude saw the first in Evans's screenshot of
-      // the message, and the other two in the client's messages that Evans
-      // showed on 14 Dec 2026, and matched each by its shape and the faces
-      // Cloudinary finds in it.
-      photos: [
-        {
-          id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
-          alt: draft(
-            "A man in a black suit and bow tie holding a glass award, with guests seated at tables behind him",
-          ),
-        },
-        {
-          id: "a887b57e-f338-454b-ada4-eed114e1128a",
-          alt: draft(
-            "A glass trophy from the Food and Nutrition Awards 2026: the Nutrition Media Excellence Award, engraved with George Omollo’s name",
-          ),
-        },
-        {
-          id: "b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed",
-          alt: draft(
-            "Six people in formal wear holding certificates and gold trophies",
-          ),
-        },
-      ],
-    },
-    {
       date: "6–7 Mar 2026",
       title:
         "3rd Annual KENDSA Scientific Food and Nutrition Conference & General Meeting",
@@ -400,6 +364,41 @@ Since then KENDSA has grown through its annual scientific conferences, webinars,
           id: "IMG_2793.jpg.jpg",
           alt: draft(
             "The conference hall seen from the side, with rows of people seated at long tables",
+          ),
+        },
+      ],
+    },
+    {
+      date: "24 Apr 2026",
+      title: "Nutrition Academy Food and Nutrition Awards",
+      // Added on 13 Dec 2026 from George Omollo's message, which Evans passed
+      // on. The name and the date are his. He gave no venue. He pointed to a
+      // place before the 3rd conference, but Evans confirmed the date on 14
+      // Dec 2026, so the entry is after the conference, in date order.
+      //
+      // The photos are the three Evans uploaded for the awards on 13 Dec
+      // 2026, in the order the client sent them: the man in the bow tie, the
+      // trophy, then the group. Claude saw the first in Evans's screenshot of
+      // the message, and the other two in the client's messages that Evans
+      // showed on 14 Dec 2026, and matched each by its shape and the faces
+      // Cloudinary finds in it.
+      photos: [
+        {
+          id: "7a28e5d7-1e9e-42f0-aa67-62e76cde5752",
+          alt: draft(
+            "A man in a black suit and bow tie holding a glass award, with guests seated at tables behind him",
+          ),
+        },
+        {
+          id: "a887b57e-f338-454b-ada4-eed114e1128a",
+          alt: draft(
+            "A glass trophy from the Food and Nutrition Awards 2026: the Nutrition Media Excellence Award, engraved with George Omollo’s name",
+          ),
+        },
+        {
+          id: "b06d6e4d-8b3c-402c-8fe5-aec76b07e2ed",
+          alt: draft(
+            "Six people in formal wear holding certificates and gold trophies",
           ),
         },
       ],
