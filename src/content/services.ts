@@ -9,8 +9,9 @@ import type { Service } from "./types";
 // client's own wording.
 //
 // Left out until the client answers (brief, section 11): the mentorship
-// programme, and the theme and sub-themes of the first conference, which its
-// documents give in two ways.
+// programme. The first conference's theme and sub-themes are as George Omollo
+// sent them again on 14 Dec 2026; the client's other documents give it
+// differently (brief, section 6).
 export const services: Service[] = [
   {
     slug: "annual-conference",
@@ -37,7 +38,13 @@ export const services: Service[] = [
 - The use of technology in nutrition education
 - Digital health tools for nutrition intervention
 
-**1st conference: University of Nairobi, Upper Kabete Campus, 8 March 2024.** Over 1,086 participants (886 in-person, 200 virtual). [[TODO: the theme and sub-themes of the 1st conference, once the client confirms them]]`,
+**1st conference: University of Nairobi, Upper Kabete Campus, 8 March 2024.** Over 1,086 participants (886 in-person, 200 virtual). Theme: "Transforming Nutrition Education and Practice for Sustainable Health and Well-Being". Sub-themes:
+
+- Biotechnology and food safety
+- Integrating nutrition into primary care practices
+- Opportunities for nutrition professionals in diverse settings
+- Nutrition interventions for equitable health outcomes
+- Sustainable agriculture practices`,
     ),
     link: {
       label: draft("Read the call for abstracts"),

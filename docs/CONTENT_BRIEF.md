@@ -355,13 +355,16 @@ every line it gave, in order.
 
 HISTDOC gives the 1st conference's theme as "Nutrition and Food Systems for Sustainable Health", and
 says the 2nd was "under the theme of Technology Integration in Food and Nutrition Security". Neither
-matches the list above, so the 1st conference's theme is still a placeholder (question 10) and the
-2nd keeps the theme from HIST.
+matches the list above. On 14 Dec 2026 Evans sent the same theme and five sub-themes again, as the
+client's message for the 1st conference, so they are now on the services page as sent (the numbering
+in his message stops at four, so the five lines are shown as a plain list). The other documents still
+differ (question 10): **Confirm** that this is the theme the client wants shown. The 2nd keeps the
+theme from HIST.
 
 REQ, which the association wrote two months before the 1st conference, gives the same theme as
 HISTDOC, "Nutrition and Food Systems for Sustainable Health", with five sub-themes that are not
 copied here. With D26 s9 below, three of the client's sources now point to that theme and one, HIST,
-to another. It is still the client's to confirm, and the placeholder stays until it does.
+to another. It is still the client's to confirm. The placeholder came out on 14 Dec 2026, when Evans sent the HIST theme again.
 
 **Confirm:**
 
