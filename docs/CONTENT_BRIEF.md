@@ -483,3 +483,5 @@ This material needs these changes to `docs/PROJECT_SPEC.md`:
 | 6th International Nutrition and Dietetics Scientific Conference, ten more photos | Uploaded by Evans on 14 Dec 2026 at George Omollo's request. Cloudinary IDs `109fd407…` to `e237655d…`, on the timeline entry after its first four. Their descriptions are only numbered drafts: **Ask** for a line on each, or for the order the client wants them in |
 
 | Seven more university and college logos | Used as Evans sent them on 14 Dec 2026, with the Google Lens button removed. Kisii shows its crest only, and Maseno's motto has lost its first letter. **Ask** for clean files for Kisii, Maseno, Masinde Muliro and Bumbe to replace these. The Nutrition and Dietetics Academy's logo has not come |
+
+| Webinar speaker certificates | Eight, from George Omollo, 15 Dec 2026: Jeniffer Munanie, Charity Wanyonyi, Brighton Onyango, Valarie Sang, Lilian Mumina, Josephine Mbuthi, Dr. Neetu Yadav, Traceyann Njeri. Under Webinars and Professional Development. **Confirm** that the client is happy for speakers' certificates to be shown publicly. The descriptions are drafts made from the certificates' own words |
