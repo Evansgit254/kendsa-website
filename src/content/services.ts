@@ -81,6 +81,59 @@ Topics in 2024:`,
       "Use of Case Studies in Management, Training and Practice",
       "Drug – Nutrient Interaction",
     ],
+    // Certificates of appreciation for webinar speakers, from George Omollo
+    // (forwarded on WhatsApp), uploaded to Cloudinary by Evans on 15 Dec 2026.
+    // Oldest first. Each description is made from the certificate's own words.
+    photos: [
+      {
+        id: "56a85226-db24-49a5-98e5-8ca30e349848",
+        alt: draft(
+          "Certificate of appreciation for Jeniffer Munanie, a panelist in the panel discussion \u201cFrom the First Latch to the Last Drop, Let\u2019s Talk Lactation: Myths, Science And Support\u201d, 5 August 2025",
+        ),
+      },
+      {
+        id: "f8608e76-fb24-4180-a804-3dc117d0519d",
+        alt: draft(
+          "Certificate of appreciation for Charity Wanyonyi, a guest speaker in the webinar \u201cNourishing Through Lactation\u201d, 7 August 2025",
+        ),
+      },
+      {
+        id: "bac7a167-b8a9-42fb-9504-b22738bf7f38",
+        alt: draft(
+          "Certificate of appreciation for Brighton Onyango, a guest speaker in the webinar \u201cManagement of Medical Complications in Severe Acute Malnutrition\u201d, 10 August 2025",
+        ),
+      },
+      {
+        id: "1c4070dc-4feb-47d0-b41a-ea3784367c5a",
+        alt: draft(
+          "Certificate of appreciation for Valarie Sang, a guest speaker in the webinar \u201cThe Power of Food: Equity, Resilience and Nutrition\u201d, 16 October 2025",
+        ),
+      },
+      {
+        id: "c6c699e4-90ac-46b6-85e4-af9a89d298da",
+        alt: draft(
+          "Certificate of appreciation for Lilian Mumina, a guest speaker in the webinar \u201cRefeeding Syndrome\u201d, 25 October 2025",
+        ),
+      },
+      {
+        id: "02dfabf9-3345-431c-8f93-ec939fe9e38d",
+        alt: draft(
+          "Certificate of appreciation for Josephine Mbuthi, a guest speaker in the webinar \u201cBeyond the Clinic: TB Unmasked - Optimising Care Through Nutrition & Patient-Centred Approaches\u201d, 24 March 2026",
+        ),
+      },
+      {
+        id: "2a12b62a-653b-4c85-8aa0-fd62b4cb6023",
+        alt: draft(
+          "Certificate of appreciation for Dr. Neetu Yadav, a guest speaker in the webinar series \u201cThe Impactful World of Public Health Community Nutrition\u201d, 15 June 2026",
+        ),
+      },
+      {
+        id: "64294b4e-e092-4795-8a9d-14c37e8eeb13",
+        alt: draft(
+          "Certificate of appreciation for Traceyann Njeri, a guest speaker in the webinar \u201cFrom Passion to Profit: Nutri-preneurship Consulting & Thriving in Tomorrow\u2019s Nutrition Landscape\u201d, 13 July 2026",
+        ),
+      },
+    ],
   },
   {
     slug: "research",
