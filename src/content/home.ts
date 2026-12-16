@@ -13,6 +13,13 @@ import type { Home } from "./types";
 // client's own registration form, which Evans sent on 9 December 2026 (spec
 // section 7.2). Its wording is a draft. Its last sentence is out of date
 // after 28 December 2026, and all of it after the conference.
+// The 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards,
+// Kisii University, 3 and 4 March 2027 (Evans, 16 December 2026). The client
+// gave no start time, so the countdown runs to the start of 3 March in Nairobi
+// and stops at the end of 4 March. Change these two lines for another event.
+export const conferenceStart = "2027-03-03T00:00:00+03:00";
+export const conferenceEnd = "2027-03-05T00:00:00+03:00";
+
 export const home: Home = {
   hero: {
     headline: "The Pulse of Kenya’s Future Nutritionists",
