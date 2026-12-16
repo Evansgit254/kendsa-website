@@ -51,6 +51,7 @@ export const ui = {
   leadershipStructure: "Leadership structure",
   readBiography: "Read biography",
   committees: "Standing committees",
+  nationalOfficer: "National Officer",
   partners: "Partners",
   sponsors: "Sponsors",
   officials: "Officials 2024/2025",

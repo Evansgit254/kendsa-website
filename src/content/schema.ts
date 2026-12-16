@@ -443,6 +443,26 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         group("Committee", {
           name: requiredText("Name", 80),
           points: list("What it does", "point", text("Point", 240), 8),
+          officer: group(
+            "National Officer",
+            {
+              name: requiredText("Name", 80),
+              note: text("Line under the name", 120, {
+                help: "Optional. For example, the person's position and year of service.",
+              }),
+              image: image("Photo", {
+                optional: { offValue: "missing", switchLabel: "Show a photo" },
+              }),
+              bio: markdown("Biography", 6000),
+            },
+            {
+              optional: {
+                offValue: "missing",
+                switchLabel: "Name the National Officer",
+              },
+              help: "Name a person, and show their photo and biography, only with their agreement. The biography opens when a visitor chooses Read biography.",
+            },
+          ),
         }),
         8,
       ),

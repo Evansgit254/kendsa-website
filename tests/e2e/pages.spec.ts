@@ -125,7 +125,14 @@ test.describe("About Us", () => {
     ).toBeVisible();
     await expect(
       main.locator("#committees").getByRole("heading", { level: 3 }),
-    ).toHaveCount(3);
+    ).toHaveCount((about.committees ?? []).length);
+    // Tara Wangui Njoroge is the National Officer of Maternal, Infant and
+    // Child Nutrition, with a portrait and a biography under her name.
+    await expect(
+      main
+        .locator("#committees")
+        .getByText("Tara Wangui Njoroge", { exact: true }),
+    ).toBeVisible();
     // Every partner is named. Each logo sits in its partner's card, and the
     // partners with a logo come first.
     const partners = about.partners ?? [];

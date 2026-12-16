@@ -893,6 +893,33 @@ Hilda encourages every student to be part of KENDSA because:
         "Strengthened awareness of the importance of the first 1,000 days of life.",
         "Promoted interdisciplinary dialogue and visibility of student-led maternal and child health advocacy.",
       ],
+      // George Omollo sent Tara's biography (a Word file) and portrait (a PDF)
+      // on 15 Dec 2026, and Evans uploaded the portrait. The biography is as
+      // she wrote it. The portrait is page 1 of that PDF, made into a picture
+      // in Cloudinary, 1000px wide.
+      officer: {
+        name: "Tara Wangui Njoroge",
+        note: "Kenyatta University, 2026 year of service",
+        image: {
+          id: "tara-wangui-njoroge-portrait",
+          alt: draft("Portrait of Tara Wangui Njoroge"),
+        },
+        bio: `My name is Tara Wangui Njoroge. I am a Year 2 student at Kenyatta University and a National Officer for Maternal, Infant and Child Nutrition in KENDSA, serving in the 2026 year of service.
+
+I am also the current Second Year Class Representative at Kenyatta University and the Second Year Representative in KUNDSA.
+
+As a National Officer, I successfully conducted Breastfeeding Week 2026, an achievement I am proud of as part of our work to promote the nutrition of mothers, infants and children.
+
+What I like about KENDSA is that it brings together nutrition and dietetics students from across the country. It gives us a platform to turn what we learn in class into real action, from community outreach to awareness campaigns, while growing in leadership, teamwork and service. Serving as a national officer has strengthened my passion for improving maternal, infant and child nutrition in Kenya.`,
+      },
+    },
+    // George Omollo said on 15 Dec 2026 that this committee was missing. He
+    // has not yet said what it does, so its points are a placeholder.
+    {
+      name: "Public Health",
+      points: [
+        "[[TODO: what the Public Health standing committee does, in the client's words]]",
+      ],
     },
   ],
   // The first eight, with what each partnership covers, are the client's of

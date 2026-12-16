@@ -202,7 +202,12 @@ export type About = {
   /** The history timeline, oldest first. */
   events?: AboutEvent[];
   roles?: AboutRole[];
-  committees?: { name: string; points: string[] }[];
+  committees?: {
+    name: string;
+    points: string[];
+    /** The committee's National Officer, shown under its points. */
+    officer?: AboutHolder;
+  }[];
   partners?: AboutPartner[];
   /** Sponsors, in a part of their own after the partners. */
   sponsors?: AboutPartner[];

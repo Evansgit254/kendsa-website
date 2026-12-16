@@ -276,7 +276,10 @@ export default async function AboutPage() {
             </h2>
             <ul className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
               {committees.map((committee) => (
-                <li key={committee.name}>
+                <li
+                  key={committee.name}
+                  className={cx(committee.officer && widensWhenBiographyOpen)}
+                >
                   <Card tone="plain" className="h-full">
                     <h3 className="text-h3">{committee.name}</h3>
                     <ul className="mt-4 space-y-2.5 text-text-muted">
@@ -290,6 +293,25 @@ export default async function AboutPage() {
                         </li>
                       ))}
                     </ul>
+                    {/* The committee's National Officer, under its points,
+                        with a portrait if they have agreed to one. */}
+                    {committee.officer && (
+                      <div className="mt-6">
+                        {committee.officer.image && (
+                          <HolderPortrait
+                            image={committee.officer.image}
+                            className="mb-5"
+                          />
+                        )}
+                        <p className="text-sm font-semibold text-primary">
+                          {ui.nationalOfficer}
+                        </p>
+                        <OfficeHolder
+                          holder={committee.officer}
+                          className="mt-2"
+                        />
+                      </div>
+                    )}
                   </Card>
                 </li>
               ))}
