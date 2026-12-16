@@ -877,6 +877,17 @@ Hilda encourages every student to be part of KENDSA because:
         "Empower students and communities with knowledge on preventive nutrition.",
         "Enhance student participation in health advocacy activities.",
       ],
+      // George Omollo sent Lavyne's biography (a Word file) on 15 Dec 2026,
+      // with no photo yet. It is as she wrote it, without the heading lines.
+      officer: {
+        name: "Lavyne Nambuye Wasike",
+        note: "Technical University of Kenya, Year 4",
+        bio: `Lavyne Nambuye Wasike is a fourth-year Human Nutrition and Dietetics student at the Technical University of Kenya and has served in KENDSA for two years. She currently serves as the National Officer for the Standing Committee on Lifestyle Diseases and HIV, having previously served as a Local Officer for Maternal, Infant and Child Nutrition (MICN).
+
+During her service, Lavyne has contributed to student and professional nutrition engagement through health education initiatives, webinars, nutrition awareness activities and medical camp participation. Her contributions include supporting discussions and activities on hypertension, type 2 diabetes and renal nutrition; participating in the organisation of Renal Nutrition Week activities; contributing to KENDSA's annual 'From Farm to Plate' event; taking part in the Africa Nutrition Quiz; and participating in four medical camps. She has also been involved in student-led nutrition engagement through the establishment and leadership of the Technical University of Kenya Nutrition and Dietetics Students Association (TUKNDSA).
+
+What she values most about KENDSA is the opportunity to learn beyond the classroom, connect with nutrition and dietetics students and professionals from different institutions, and translate nutrition knowledge into practical community service. She appreciates the organisation's platform for leadership development, professional networking, teamwork, knowledge sharing and meaningful contribution to public health.`,
+      },
     },
     {
       name: "Nutrition Education",
@@ -885,6 +896,34 @@ Hilda encourages every student to be part of KENDSA because:
         "Hosted nutrition webinars reaching over 100 participants locally and internationally.",
         "Promoted informed dialogue on national nutrition issues.",
       ],
+      // Nicole's biography (a Word file) and photo (a PDF) came from George
+      // Omollo on 15 Dec 2026. The biography is as written, with her
+      // headings turned into small headings. The portrait is page 1 of the
+      // PDF, made into a picture in Cloudinary.
+      officer: {
+        name: "Nicole Stacy Ojiambo",
+        note: "Kenyatta University, 2026/2027 year of service",
+        image: {
+          id: "nicole-stacy-ojiambo-portrait",
+          alt: draft("Portrait of Nicole Stacy Ojiambo"),
+        },
+        bio: `Nicole Stacy Ojiambo is a third-year student at Kenyatta University, where she is pursuing her academic and leadership journey with a strong interest in nutrition education, advocacy and service. She currently serves as the National Officer for the Standing Committee on Nutrition Education (SCONE). In addition, she holds several student leadership roles: the 9th Female Delegate of the School of Public Health and Applied Sciences and the Vice Chairperson of the Kenyatta University Western Students Association.
+
+During the 2026/2027 KENDSA year of service, Nicole has been committed to strengthening nutrition education, encouraging student participation and creating opportunities for learning and collaboration. Her work through SCONE has focused on making nutrition knowledge accessible, practical and relevant to students and the wider community.
+
+#### Leadership and key achievements
+
+- **Weekly SCONE webinars and awareness posters:** Organised and facilitated weekly webinars exploring a variety of nutrition-related topics accompanied by awareness posters with similar information, with reports compiled and presented monthly to document discussions, learning and progress.
+- **Collaborative learning initiatives:** Organised joint webinars with other committees, including an Integrated Management of Acute Malnutrition (IMAM) webinar conducted in collaboration with the Maternal and Infant and Young Child Nutrition Committee.
+- **Community nutrition outreaches:** Organised SCONE outreaches in partnership with KUNDSA during the Kenyatta University Culture Week Festival. These outreaches strengthened opportunities for one-on-one nutrition education and direct engagement with students.
+- **Student mobilisation and recruitment:** Mobilised and tried convincing first- and second-year students into KENDSA in her capacity as a School Delegate, helping to build awareness, participation and continuity within the association.
+
+#### What I love about KENDSA
+
+What Nicole values most about KENDSA is the opportunity it provides to translate theoretical nutrition knowledge into meaningful practical action. The association creates room to apply what one learns in class, gain new knowledge and grow professionally within the nutrition field. It also offers an interactive environment in which members can exchange ideas, collaborate and build meaningful networks with fellow students and emerging professionals.
+
+Through her roles and experiences, Nicole remains passionate about promoting nutrition education, empowering students and contributing to initiatives that make a positive difference in the university community and beyond.`,
+      },
     },
     {
       name: "Maternal, Infant & Child Nutrition",
@@ -920,6 +959,46 @@ What I like about KENDSA is that it brings together nutrition and dietetics stud
       points: [
         "[[TODO: what the Public Health standing committee does, in the client's words]]",
       ],
+      // Daniel's portfolio (a PDF) and passport photo (a PDF) came from
+      // George Omollo on 15 Dec 2026. The text is as written, in short parts.
+      // Where it named KENDSA as the "Kenya Nutritionists and Dietitians
+      // Students Association", that is KNDI's kind of name, so it is
+      // given here as KENDSA's own name.
+      officer: {
+        name: "Daniel Mutua Muthui",
+        note: "Kenyatta University, 2026 year of service",
+        image: {
+          id: "daniel-mutua-portrait",
+          alt: draft("Portrait of Daniel Mutua Muthui"),
+        },
+        bio: `Daniel Mutua Muthui is a fourth-year BSc Food, Nutrition and Dietetics student at Kenyatta University and the National Standing Officer for Public Health in KENDSA, in the 2026 year of service.
+
+#### Leadership roles and responsibilities
+
+I serve as the National Standing Officer for Public Health at the Kenya Nutrition and Dietetics Students Association (KENDSA), where I lead the Public Health Committee. My responsibilities include coordinating national public health nutrition initiatives, spearheading educational webinars, facilitating professional discussions and promoting nutrition awareness and health advocacy among students and the wider community.
+
+I also serve as the Organizing Secretary of the Kenyatta University Nutrition and Dietetics Students Association (KUNDSA).
+
+#### Key achievements and contributions at KENDSA
+
+As a key coordinator, I have played an instrumental role in planning, organizing and delivering several national educational webinars covering diverse areas of nutrition and public health, including:
+
+- Iron Banking
+- Interdisciplinary Care: Nutrition in Integrated Care
+- Food for Joints: A Nutritional Approach to Arthritis
+- Geriatric Nutrition: Preventing Malnutrition and Promoting Healthy Ageing
+- Neuronutrition and Cognitive Reserve: The MIND Diet
+- Obesity: The Silent Driver of Lifestyle Diseases
+- Global Protein Security
+
+I also played a key coordination role in the World Diabetes Day national panel discussion, bringing together experienced nutrition professionals to explore the often-overlooked challenges of diabetes management.
+
+Beyond my leadership responsibilities, I was featured in the KENDSA Student Spotlight in recognition of my contributions to nutrition advocacy. I was also part of the Team Kenya delegation at the Pan-African Nutrition Quiz Competition, where we emerged as runners-up. I am passionate about translating nutrition science into practical public health interventions and creating platforms that connect students with experienced professionals.
+
+#### What I love about KENDSA
+
+I love KENDSA because it provides a platform for professional growth, leadership development, mentorship, networking and collaboration. Most importantly, it creates opportunities for nutrition and dietetics students to move beyond classroom knowledge, develop their leadership potential and actively contribute to improving public health in our communities.`,
+      },
     },
   ],
   // The first eight, with what each partnership covers, are the client's of
