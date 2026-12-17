@@ -442,7 +442,7 @@ export const contentSchema: Record<ContentKey, DocumentSchema> = {
         "committee",
         group("Committee", {
           name: requiredText("Name", 80),
-          points: list("What it does", "point", text("Point", 240), 8),
+          points: list("What it does", "point", text("Point", 240), 10),
           officer: group(
             "National Officer",
             {
