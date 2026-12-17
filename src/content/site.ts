@@ -4,8 +4,8 @@ import type { Site } from "./types";
 // section 1. The tagline and description are the client's wording.
 //
 // KENDSA has no physical office (Evans, 5 December 2026), so there is no
-// address to visit and no map. Whether it has a postal address is still to
-// confirm. Its social media handles differ between its documents, so no
+// address to visit and no map. Its postal address came from George Omollo on
+// 16 December 2026. Its social media handles differ between its documents, so no
 // profile is linked until Evans has each link from the client.
 export const site: Site = {
   name: "Kenya Nutrition and Dietetics Students Association",
@@ -16,7 +16,7 @@ export const site: Site = {
   phones: ["+254 733 973 038"],
   email: "kendsaofficial@gmail.com",
   physicalAddress: [],
-  postalAddress: "[[TODO: postal address, or nothing if there is none]]",
+  postalAddress: "P.O Box 43844-00100, Nairobi, Kenya - Kenyatta University",
   mapUrl: "",
   socials: [],
 };

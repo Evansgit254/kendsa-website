@@ -952,12 +952,21 @@ As a National Officer, I successfully conducted Breastfeeding Week 2026, an achi
 What I like about KENDSA is that it brings together nutrition and dietetics students from across the country. It gives us a platform to turn what we learn in class into real action, from community outreach to awareness campaigns, while growing in leadership, teamwork and service. Serving as a national officer has strengthened my passion for improving maternal, infant and child nutrition in Kenya.`,
       },
     },
-    // George Omollo said on 15 Dec 2026 that this committee was missing. He
-    // has not yet said what it does, so its points are a placeholder.
+    // George Omollo said on 15 Dec 2026 that this committee was missing, and
+    // sent its ten roles on 16 Dec 2026. They are as he wrote them.
     {
       name: "Public Health",
       points: [
-        "[[TODO: what the Public Health standing committee does, in the client's words]]",
+        "Advocate for nutrition sensitive policies",
+        "Build strategic partnerships",
+        "Promote public nutrition awareness",
+        "Improve community food environments",
+        "Coordinate public health nutrition campaigns",
+        "Promote preventive healthcare",
+        "Organize public health education programmes",
+        "Support community based nutrition interventions",
+        "Promote research and evidence based practice",
+        "Strengthen public health advocacy and collaboration among nutrition professionals",
       ],
       // Daniel's portfolio (a PDF) and passport photo (a PDF) came from
       // George Omollo on 15 Dec 2026. The text is as written, in short parts.
