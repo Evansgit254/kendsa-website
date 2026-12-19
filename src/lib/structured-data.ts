@@ -33,6 +33,21 @@ export function organizationLd(site: Site, siteUrl: string): Json {
   });
 }
 
+/**
+ * The home page: the site's name and its short name, which lets a search
+ * engine show "KENDSA" as the site's name in its results.
+ */
+export function websiteLd(site: Site, siteUrl: string): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.shortName,
+    alternateName: site.name,
+    url: siteUrl,
+    inLanguage: "en-KE",
+  };
+}
+
 /** Inner pages: the trail from the home page to this one. */
 export function breadcrumbLd(
   trail: { label: string; href: string }[],

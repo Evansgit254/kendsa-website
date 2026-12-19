@@ -5,6 +5,7 @@ import {
   breadcrumbLd,
   newsArticleLd,
   organizationLd,
+  websiteLd,
 } from "@/lib/structured-data";
 
 const site: Site = {
@@ -46,6 +47,19 @@ describe("organizationLd", () => {
     const data = organizationLd({ ...site, socials: [], phones: [] }, url);
     expect(data).not.toHaveProperty("sameAs");
     expect(data).not.toHaveProperty("telephone");
+  });
+});
+
+describe("websiteLd", () => {
+  it("names the site by its short name, so a search engine can show it", () => {
+    expect(websiteLd(site, url)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "ESA",
+      alternateName: "Example Students Association",
+      url,
+      inLanguage: "en-KE",
+    });
   });
 });
 

@@ -11,7 +11,7 @@ import { Values } from "@/components/home/values";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getContent } from "@/lib/data";
 import { getSiteUrl, pageMetadata, realText } from "@/lib/seo";
-import { organizationLd } from "@/lib/structured-data";
+import { organizationLd, websiteLd } from "@/lib/structured-data";
 
 // The home page's title is the organisation's name and its tagline (spec
 // section 11.1), without the " | KENDSA" that other pages end with.
@@ -37,6 +37,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationLd(site, getSiteUrl())} />
+      <JsonLd data={websiteLd(site, getSiteUrl())} />
       <Hero hero={home.hero} />
       <ImageBand band={home.band} />
       <Callout callout={home.callout} />
