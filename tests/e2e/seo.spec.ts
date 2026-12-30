@@ -14,19 +14,19 @@ const jsonLd = (page: Page) =>
     );
 
 test.describe("page titles, descriptions and share previews", () => {
-  test("the home page is titled with the organisation's name, then its tagline", async ({
+  test("the home page is titled with the short name, then the full name", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(
-      /^Kenya Nutrition and Dietetics Students Association( \| [^|]+)?$/,
+      "KENDSA | Kenya Nutrition and Dietetics Students Association",
     );
   });
 
   for (const [route, name] of [
-    ["/about", "About Us"],
-    ["/services", pages.services.title],
-    ["/news", "News & Notices"],
+    ["/about", pages.about.searchTitle ?? ""],
+    ["/services", pages.services.searchTitle ?? ""],
+    ["/news", pages.news.searchTitle ?? ""],
     ["/news/page/2", "News & Notices, page 2"],
     ["/downloads", "Downloads"],
     ["/contact", "Contact Us"],
@@ -77,7 +77,7 @@ test.describe("page titles, descriptions and share previews", () => {
   }) => {
     const route = "/news/call-for-abstracts-2027";
     await page.goto(route);
-    await expect(page).toHaveTitle(/^Call for abstracts: .* \| KENDSA$/);
+    await expect(page).toHaveTitle(/^Call for abstracts: .*KENDSA.* 2027$/);
     expect(await meta(page, 'meta[name="description"]')).toContain(
       "Abstracts are invited",
     );
@@ -123,6 +123,25 @@ test.describe("structured data", () => {
     expect(
       trail.itemListElement.map((item: { name: string }) => item.name),
     ).toEqual(["Home", "Downloads"]);
+  });
+
+  test("the conference notice describes the event, with an image that loads", async ({
+    page,
+  }) => {
+    await page.goto("/news/conference-theme-2027");
+    const data = await jsonLd(page);
+    expect(data.find((item) => item["@type"] === "Event")).toMatchObject({
+      startDate: "2027-03-03",
+      endDate: "2027-03-04",
+      location: { name: "Kisii University" },
+    });
+    // The image an article names must be one that can be fetched.
+    const article = data.find((item) => item["@type"] === "NewsArticle");
+    expect((await page.request.get(article.image)).status()).toBe(200);
+
+    await page.goto("/news/call-for-abstracts-2027");
+    const other = await jsonLd(page);
+    expect(other.some((item) => item["@type"] === "Event")).toBe(false);
   });
 
   test("a notice is a news article with its headline and dates", async ({

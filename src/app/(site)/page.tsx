@@ -10,15 +10,14 @@ import { TrustCards } from "@/components/home/trust-cards";
 import { Values } from "@/components/home/values";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getContent } from "@/lib/data";
-import { getSiteUrl, pageMetadata, realText } from "@/lib/seo";
+import { getSiteUrl, pageMetadata } from "@/lib/seo";
 import { organizationLd, websiteLd } from "@/lib/structured-data";
 
-// The home page's title is the organisation's name and its tagline (spec
-// section 11.1), without the " | KENDSA" that other pages end with.
+// The home page's title is the short name, then the full name (spec section
+// 11.1). Both are what people search for, and together they fit in a result.
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getContent();
-  const tagline = realText(site.tagline);
-  const title = tagline ? `${site.name} | ${tagline}` : site.name;
+  const title = `${site.shortName} | ${site.name}`;
   return {
     ...pageMetadata({
       title,

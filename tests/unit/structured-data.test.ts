@@ -3,6 +3,7 @@ import type { Site } from "@/content/types";
 import type { Notice } from "@/lib/data/types";
 import {
   breadcrumbLd,
+  eventLd,
   newsArticleLd,
   organizationLd,
   websiteLd,
@@ -84,19 +85,19 @@ describe("breadcrumbLd", () => {
   });
 });
 
-describe("newsArticleLd", () => {
-  const notice: Notice = {
-    slug: "a-notice",
-    title: "A notice",
-    category: "Notice",
-    publishedAt: "2026-12-01T06:00:00.000Z",
-    updatedAt: "2026-12-02T06:00:00.000Z",
-    excerpt: "What it says.",
-    body: "The body.",
-    attachmentUrl: null,
-    attachmentLabel: null,
-  };
+const notice: Notice = {
+  slug: "a-notice",
+  title: "A notice",
+  category: "Notice",
+  publishedAt: "2026-12-01T06:00:00.000Z",
+  updatedAt: "2026-12-02T06:00:00.000Z",
+  excerpt: "What it says.",
+  body: "The body.",
+  attachmentUrl: null,
+  attachmentLabel: null,
+};
 
+describe("newsArticleLd", () => {
   it("carries the headline, the dates and the publisher", () => {
     const data = newsArticleLd(notice, site, url);
     expect(data).toMatchObject({
@@ -105,10 +106,41 @@ describe("newsArticleLd", () => {
       datePublished: "2026-12-01T06:00:00.000Z",
       dateModified: "2026-12-02T06:00:00.000Z",
       url: "https://example.org/news/a-notice",
-      image: "https://example.org/news/a-notice/opengraph-image",
+      image: "https://example.org/opengraph-image",
     });
     expect(data.publisher).toMatchObject({
       name: "Example Students Association",
+    });
+  });
+});
+
+describe("eventLd", () => {
+  it("gives the days, the place and the organiser, with the poster", () => {
+    const poster = "https://res.cloudinary.com/demo/image/upload/poster.jpg";
+    const data = eventLd(
+      {
+        noticeSlug: "a-notice",
+        name: "An example conference",
+        firstDay: "2027-03-03",
+        lastDay: "2027-03-04",
+        venue: "Example University",
+        country: "KE",
+      },
+      { ...notice, attachmentUrl: poster },
+      site,
+      url,
+    );
+    expect(data).toMatchObject({
+      "@type": "Event",
+      startDate: "2027-03-03",
+      endDate: "2027-03-04",
+      location: {
+        name: "Example University",
+        address: { addressCountry: "KE" },
+      },
+      image: poster,
+      url: "https://example.org/news/a-notice",
+      organizer: { name: "Example Students Association" },
     });
   });
 });

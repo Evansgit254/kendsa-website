@@ -142,6 +142,9 @@ const pageText = (label: string): ObjectField =>
     title: requiredText("Title", 60, {
       help: "The heading of the page, and its name in the menu.",
     }),
+    searchTitle: text("Name in search results", 60, {
+      help: "Optional. Shown in search results and the browser tab in place of the title, with the short name after it. Use the words people search for.",
+    }),
     intro: text("Introduction", 200, { help: "One line under the heading." }),
     description: text("Description for search engines", 300, {
       rows: 2,

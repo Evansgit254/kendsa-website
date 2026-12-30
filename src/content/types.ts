@@ -47,8 +47,13 @@ export type Footer = {
 
 /** The text every inner page needs for its header, metadata and search. */
 export type PageText = {
-  /** The H1, the breadcrumb label and the first part of the page title. */
+  /** The H1, the breadcrumb label and the page's name in the menu. */
   title: string;
+  /**
+   * The page's name in search results, share previews and the browser tab,
+   * where "About Us" alone says too little. Without it, `title` is used.
+   */
+  searchTitle?: string;
   /** One line under the H1. */
   intro?: string;
   /** One sentence for search engines, share previews and site search. */
@@ -62,6 +67,18 @@ export type Pages = {
   downloads: PageText;
   contact: PageText;
   search: PageText;
+};
+
+/** A conference, as search engines are told about it. Days as 2027-03-03. */
+export type ConferenceEvent = {
+  /** The notice whose page is about the conference. */
+  noticeSlug: string;
+  name: string;
+  firstDay: string;
+  lastDay: string;
+  venue: string;
+  /** Two letters, such as KE. */
+  country: string;
 };
 
 export type Home = {

@@ -1,5 +1,5 @@
 import { draft } from "./draft";
-import type { Home } from "./types";
+import type { ConferenceEvent, Home } from "./types";
 
 // From docs/CONTENT_BRIEF.md, section 2. Text with no wrapper is the client's
 // own wording, from its two presentations and its conference posters. Text
@@ -16,9 +16,21 @@ import type { Home } from "./types";
 // The 4th Annual KENDSA Scientific Food and Nutrition Conference & Awards,
 // Kisii University, 3 and 4 March 2027 (Evans, 16 December 2026). The client
 // gave no start time, so the countdown runs to the start of 3 March in Nairobi
-// and stops at the end of 4 March. Change these two lines for another event.
+// and stops at the end of 4 March. Change these two lines,
+// and `conference` under them, for another event.
 export const conferenceStart = "2027-03-03T00:00:00+03:00";
 export const conferenceEnd = "2027-03-05T00:00:00+03:00";
+
+// The same conference for search engines, which can list it as an event (spec
+// section 11.2). It goes on the page of the notice named here.
+export const conference: ConferenceEvent = {
+  noticeSlug: "conference-theme-2027",
+  name: "4th Annual KENDSA Scientific Food and Nutrition Conference & Awards",
+  firstDay: "2027-03-03",
+  lastDay: "2027-03-04",
+  venue: "Kisii University",
+  country: "KE",
+};
 
 export const home: Home = {
   hero: {

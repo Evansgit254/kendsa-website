@@ -10,21 +10,26 @@ import type { Pages } from "./types";
 export const pages: Pages = {
   about: {
     title: "About Us",
+    searchTitle: draft(
+      "About the Nutrition and Dietetics Students Association",
+    ),
     description: draft(
       "Who KENDSA is, why it exists and what it works towards: the student-led national association of nutrition and dietetics students in Kenya.",
     ),
   },
   services: {
     title: draft("What We Do"),
+    searchTitle: draft("Nutrition Student Conferences, Webinars and Research"),
     intro: draft(
       "What KENDSA does for students of nutrition and dietetics, and what they do together.",
     ),
     description: draft(
-      "The annual scientific conference, webinars, research, leadership development, advocacy, community outreach, committees and partnerships of the Kenya Nutrition and Dietetics Students Association (KENDSA).",
+      "KENDSA’s annual scientific conference, webinars, research, leadership development, advocacy and outreach for nutrition and dietetics students in Kenya.",
     ),
   },
   news: {
     title: "News & Notices",
+    searchTitle: draft("Nutrition and Dietetics Student News and Notices"),
     intro: "The latest news and notices from KENDSA.",
     description:
       "News and notices from the Kenya Nutrition and Dietetics Students Association (KENDSA).",

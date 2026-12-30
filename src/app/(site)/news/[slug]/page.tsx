@@ -15,12 +15,13 @@ import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
+import { conference } from "@/content/home";
 import { ui } from "@/content/ui";
 import { getAllNoticeSlugs, getContent, getNoticeBySlug } from "@/lib/data";
 import { formatDate, isImageUrl } from "@/lib/format";
 import { cloudinaryDisplayUrl, isRemoteUrl } from "@/lib/images";
 import { getSiteUrl, pageMetadata } from "@/lib/seo";
-import { newsArticleLd } from "@/lib/structured-data";
+import { eventLd, newsArticleLd } from "@/lib/structured-data";
 
 // Each notice is a complete, cached page. A notice added after the last build
 // is built on its first visit, and an unknown, unpublished or future-dated
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!found) return {};
   const { notice } = found;
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: notice.title,
     siteName: site.name,
     description: notice.excerpt,
@@ -56,6 +57,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: notice.updatedAt,
     },
   });
+  // A title that names KENDSA already does not need it again at the end.
+  return notice.title.includes(site.shortName)
+    ? { ...metadata, title: { absolute: notice.title } }
+    : metadata;
 }
 
 const neighbourLink =
@@ -76,6 +81,9 @@ export default async function NoticePage({ params }: Props) {
   return (
     <article className="flex flex-1 flex-col">
       <JsonLd data={newsArticleLd(notice, site, getSiteUrl())} />
+      {notice.slug === conference.noticeSlug && (
+        <JsonLd data={eventLd(conference, notice, site, getSiteUrl())} />
+      )}
       <PageHeader
         narrow
         title={notice.title}
